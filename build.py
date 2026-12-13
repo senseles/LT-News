@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""Build the static news site from issues/*.json into site/.
+
+Usage:
+  python3 build.py            build the whole site
+  python3 build.py --check F  validate one issue file and exit
+"""
+import json
+import pathlib
+import sys
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from html import escape
+
+ROOT = pathlib.Path(__file__).parent
+ISSUES = ROOT / "issues"
+SITE = ROOT / "site"
+BASE_URL = "https://senseles.github.io/naujienos/"
+SITE_NAME = "Naujienos"
+
+MONTHS = ["sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio",
+          "liepos", "rugpjūčio", "rugsėjo", "spalio", "lapkričio", "gruodžio"]
+
+
+class IssueError(ValueError):
+    pass
+
+
+def need(cond, msg):
+    if not cond:
+        raise IssueError(msg)
+
+
+def is_str(v):
+    return isinstance(v, str) and v.strip() != ""
+
+
+def validate(issue, filename):
+    need(isinstance(issue, dict), "issue must be an object")
+    need(is_str(issue.get("date")), "date missing")
+    datetime.strptime(issue["date"], "%Y-%m-%d")
+    need(issue["date"] == filename.stem, f"date {issue['date']} must match file name {filename.name}")
+    need(issue.get("kind") in ("daily", "weekly"), "kind must be daily or weekly")
+    need(is_str(issue.get("title")), "title missing")
+    need(is_str(issue.get("period")), "period missing")
+    top = issue.get("top")
+    need(isinstance(top, list) and 3 <= len(top) <= 7 and all(is_str(t) for t in top), "top must be 3-7 strings")
+    sections = issue.get("sections")
+    need(isinstance(sections, list) and sections, "sections must be a non-empty list")
+    for s in sections:
+        need(is_str(s.get("title")), "section title missing")
+        items = s.get("items", [])
+        need(isinstance(items, list), "items must be a list")
+        need(items or s.get("table"), f"section {s.get('title')} is empty")
+        for it in items:
+            need(is_str(it.get("text")), f"item text missing in {s['title']}")
+            for k in ("label", "why", "opinion"):
+                need(k not in it or is_str(it[k]), f"{k} must be a non-empty string")
+        if "table" in s:
+            t = s["table"]
+            need(isinstance(t.get("head"), list) and isinstance(t.get("rows"), list), "table needs head and rows")
+            for r in t["rows"]:
+                need(isinstance(r, list) and len(r) == len(t["head"]), "table row length must match head")
+    for w in issue.get("watch", []):
+        need(is_str(w.get("when")) and is_str(w.get("text")), "watch entries need when and text")
+    need(all(is_str(u) for u in issue.get("unverified", [])), "unverified must be strings")
+    sources = issue.get("sources")
+    need(isinstance(sources, list) and sources, "sources must be a non-empty list")
+    for g in sources:
+        need(is_str(g.get("group")), "source group missing")
+        for l in g.get("links", []):
+            need(is_str(l.get("title")), "source title missing")
+            need(isinstance(l.get("url"), str) and l["url"].startswith("https://"), f"source url must start with https://: {l.get('url')}")
+
+
+def load_issues():
+    out = []
+    for f in sorted(ISSUES.glob("*.json")):
+        issue = json.loads(f.read_text(encoding="utf-8"))
+        validate(issue, f)
+        out.append(issue)
+    out.sort(key=lambda i: i["date"], reverse=True)
+    return out
+
+
+def lt_date(d):
+    dt = datetime.strptime(d, "%Y-%m-%d")
+    return f"{dt.year} m. {MONTHS[dt.month - 1]} {dt.day} d."
+
+
+CSS = """
+:root{--bg:#f6f8f7;--surface:#fff;--fg:#17211d;--muted:#56645e;--line:#d9e1dd;--accent:#0f6b4a;--accent-soft:#e2f0ea;--warn:#8a5a00;--warn-soft:#fbf1dc;
+--display:"Literata",Georgia,"Times New Roman",serif;--body:"Source Sans 3",-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#101614;--surface:#17201c;--fg:#e4ebe7;--muted:#9aaba3;--line:#2a3832;--accent:#5cc79a;--accent-soft:#1b3329;--warn:#e3b55a;--warn-soft:#33290f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:grid;gap:36px}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:15px}
+nav .brand{font-family:var(--display);font-weight:700;font-size:20px;color:var(--fg);text-decoration:none;margin-right:auto}
+nav a{color:var(--accent);text-decoration:none}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+header{display:grid;gap:8px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.new{background:var(--accent);color:var(--bg);border-radius:4px;padding:1px 6px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;font-size:23px;margin:0 0 12px;text-wrap:balance}
+section{min-width:0}
+ul,ol{margin:0;padding-left:20px;display:grid;gap:10px}
+li::marker{color:var(--accent)}
+b{font-weight:600}
+.why{display:block;color:var(--muted);font-size:15px}
+.top{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.top li::marker{font-family:var(--mono)}
+.tbl{overflow-x:auto;margin:4px 0 14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}
+caption{text-align:left;font-weight:600;padding-bottom:6px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.opinion{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:4px;margin-right:4px;vertical-align:2px}
+.unverified{background:var(--warn-soft);border-radius:10px;padding:18px 22px}
+.unverified h2{color:var(--warn)}
+.when{font-family:var(--mono);font-size:14px;color:var(--accent);margin-right:6px}
+.src{font-size:15px;color:var(--muted);display:grid;gap:12px}
+.src h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px;color:var(--fg);font-weight:500}
+.src a{color:var(--accent);text-decoration:none;margin-right:12px;display:inline-block}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.archive{list-style:none;padding:0;gap:0}
+.archive li{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:14px;flex-wrap:wrap}
+.archive a{color:var(--fg);font-weight:600;text-decoration:none}
+.archive a:hover{color:var(--accent)}
+.archive .d{font-family:var(--mono);font-size:14px;color:var(--muted);min-width:100px}
+.sub{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;display:grid;gap:10px}
+.sub code{font-family:var(--mono);font-size:14px;background:var(--accent-soft);padding:2px 6px;border-radius:4px;word-break:break-all}
+.btn{font:inherit;font-size:15px;background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:6px 14px;cursor:pointer;justify-self:start}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+"""
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700'
+         '&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">')
+
+NEW_BADGE_JS = """<script>
+(function(){try{var k='naujienos-last-seen',d=document.body.dataset.latest,s=localStorage.getItem(k);
+if(s&&d>s){var b=document.getElementById('new');if(b)b.hidden=false}
+localStorage.setItem(k,d)}catch(e){}})();
+</script>"""
+
+
+def page(title, body, rel, latest_date):
+    return f"""<!doctype html>
+<html lang="lt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{escape(title)}</title>
+<link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{rel}feed.xml">
+{FONTS}<style>{CSS}</style></head>
+<body data-latest="{escape(latest_date)}"><div class="wrap">
+<nav><a class="brand" href="{rel}index.html">{SITE_NAME}</a><a href="{rel}archyvas.html">Archyvas</a><a href="{rel}prenumerata.html">Prenumeruoti</a></nav>
+{body}
+<footer>Kasdien atnaujinama apie 7 val. Lietuvos laiku. Faktai tikrinami keliuose šaltiniuose, prognozės pažymėtos „Mano vertinimas“. Parengė Claude.</footer>
+</div>{NEW_BADGE_JS}</body></html>
+"""
+
+
+def render_item(it):
+    parts = []
+    if "label" in it:
+        parts.append(f"<b>{escape(it['label'])}.</b> ")
+    parts.append(escape(it["text"]))
+    if "opinion" in it:
+        parts.append(f' <span class="opinion">Mano vertinimas</span>{escape(it["opinion"])}')
+    if "why" in it:
+        parts.append(f'<span class="why">{escape(it["why"])}</span>')
+    return "<li>" + "".join(parts) + "</li>"
+
+
+def render_issue(issue, is_latest):
+    kind = "Savaitės apžvalga" if issue["kind"] == "weekly" else "Dienos naujienos"
+    badge = '<span class="new" id="new" hidden>Nauja</span>' if is_latest else ""
+    h = [f'<header><div class="kicker"><span>{kind} · {escape(lt_date(issue["date"]))}</span>{badge}</div>'
+         f'<h1>{escape(issue["title"])}, {escape(issue["period"])}</h1></header>']
+    h.append('<section class="top"><h2>Trumpai</h2><ol>' +
+             "".join(f"<li>{escape(t)}</li>" for t in issue["top"]) + "</ol></section>")
+    for s in issue["sections"]:
+        h.append(f'<section><h2>{escape(s["title"])}</h2>')
+        if "table" in s:
+            t = s["table"]
+            cap = f"<caption>{escape(t['caption'])}</caption>" if t.get("caption") else ""
+            head = "".join(f"<th>{escape(c)}</th>" for c in t["head"])
+            rows = "".join("<tr>" + "".join(f"<td>{escape(str(c))}</td>" for c in r) + "</tr>" for r in t["rows"])
+            h.append(f'<div class="tbl"><table>{cap}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+        if s.get("items"):
+            h.append("<ul>" + "".join(render_item(it) for it in s["items"]) + "</ul>")
+        h.append("</section>")
+    if issue.get("watch"):
+        h.append("<section><h2>Ką stebėti</h2><ul>" + "".join(
+            f'<li><span class="when">{escape(w["when"])}</span>{escape(w["text"])}</li>' for w in issue["watch"]) + "</ul></section>")
+    if issue.get("unverified"):
+        h.append('<section class="unverified"><h2>Nepatvirtinta</h2><ul>' +
+                 "".join(f"<li>{escape(u)}</li>" for u in issue["unverified"]) + "</ul></section>")
+    src = ['<section class="src"><h2>Šaltiniai</h2>']
+    for g in issue["sources"]:
+        links = "".join(f'<a href="{escape(l["url"])}" rel="noopener">{escape(l["title"])}</a>' for l in g.get("links", []))
+        src.append(f"<div><h3>{escape(g['group'])}</h3>{links}</div>")
+    src.append("</section>")
+    h.append("".join(src))
+    return "\n".join(h)
+
+
+def render_archive(issues):
+    rows = "".join(
+        f'<li><span class="d">{escape(i["date"])}</span><a href="i/{escape(i["date"])}.html">'
+        f'{escape(i["title"])}, {escape(i["period"])}</a></li>' for i in issues)
+    return f'<header><h1>Archyvas</h1></header><section><ul class="archive">{rows}</ul></section>'
+
+
+def render_subscribe():
+    feed = BASE_URL + "feed.xml"
+    return f"""<header><h1>Prenumeruoti</h1></header>
+<section class="sub"><h2>RSS skaitytuvu</h2>
+<p>Įklijuokite šį adresą į bet kurį RSS skaitytuvą, pavyzdžiui Feedly, Inoreader ar NetNewsWire. Naujas numeris atsiras kiekvieną rytą.</p>
+<code id="feed">{escape(feed)}</code>
+<button class="btn" id="copy" type="button">Kopijuoti adresą</button></section>
+<section class="sub"><h2>Naršyklėje</h2>
+<p>Išsisaugokite šį puslapį žymėse. Grįžus, prie naujo numerio matysite žymą „Nauja“.</p></section>
+<script>
+document.getElementById('copy').addEventListener('click',function(){{var t=document.getElementById('feed').textContent,b=this;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){{b.textContent='Nukopijuota'}},function(){{
+var r=document.createRange();r.selectNodeContents(document.getElementById('feed'));var s=getSelection();s.removeAllRanges();s.addRange(r)}})}});
+</script>"""
+
+
+def render_feed(issues):
+    items = []
+    for i in issues[:30]:
+        dt = datetime.strptime(i["date"], "%Y-%m-%d").replace(hour=5, tzinfo=timezone.utc)
+        url = f"{BASE_URL}i/{i['date']}.html"
+        desc = "<ol>" + "".join(f"<li>{escape(t)}</li>" for t in i["top"]) + "</ol>"
+        items.append(
+            f"<item><title>{escape(i['title'])}, {escape(i['period'])}</title><link>{url}</link>"
+            f"<guid isPermaLink=\"true\">{url}</guid><pubDate>{format_datetime(dt)}</pubDate>"
+            f"<description>{escape(desc)}</description></item>")
+    now = format_datetime(datetime.now(timezone.utc))
+    return (f'<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel><title>{SITE_NAME}</title>'
+            f"<link>{BASE_URL}</link><description>Kasdienės naujienos lietuviškai: pasaulis, Lietuva, namų ūkis, rinkos ir AI.</description>"
+            f"<language>lt</language><lastBuildDate>{now}</lastBuildDate>{''.join(items)}</channel></rss>\n")
+
+
+def build():
+    issues = load_issues()
+    need(issues, "no issues found")
+    latest = issues[0]
+    (SITE / "i").mkdir(parents=True, exist_ok=True)
+    d = latest["date"]
+    (SITE / "index.html").write_text(page(f"{SITE_NAME}", render_issue(latest, True), "", d), encoding="utf-8")
+    for i in issues:
+        (SITE / "i" / f"{i['date']}.html").write_text(
+            page(f"{i['title']}, {i['period']}", render_issue(i, False), "../", d), encoding="utf-8")
+    (SITE / "archyvas.html").write_text(page(f"Archyvas · {SITE_NAME}", render_archive(issues), "", d), encoding="utf-8")
+    (SITE / "prenumerata.html").write_text(page(f"Prenumeruoti · {SITE_NAME}", render_subscribe(), "", d), encoding="utf-8")
+    (SITE / "feed.xml").write_text(render_feed(issues), encoding="utf-8")
+    (SITE / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"built {len(issues)} issues, latest {d}")
+
+
+if __name__ == "__main__":
+    try:
+        if len(sys.argv) == 3 and sys.argv[1] == "--check":
+            f = pathlib.Path(sys.argv[2])
+            validate(json.loads(f.read_text(encoding="utf-8")), f)
+            print(f"ok {f}")
+        else:
+            build()
+    except (IssueError, ValueError, KeyError) as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        sys.exit(1)

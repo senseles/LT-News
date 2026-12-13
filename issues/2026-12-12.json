@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-12",
+  "kind": "weekly",
+  "title": "Savaitės naujienos",
+  "period": "gruodžio 5–12 d.",
+  "top": [
+    "Rusija ir Ukraina sutarė dėl švenčių paliaubų ir 3 404 belaisvių mainų.",
+    "Netanyahu era baigėsi. Gadi Eisenkot tapo Izraelio premjeru.",
+    "Fed pakėlė palūkanas. ECB tikimasi kels gruodžio 17.",
+    "Lietuvos BVP III ketvirtį krito labiausiai ES.",
+    "VERT ištaisė klaidą: saulės elektrinių procentinis tarifas 2027 bus 38 %, ne 46 %."
+  ],
+  "sections": [
+    {
+      "title": "Pasaulis",
+      "items": [
+        {"label": "Ukraina", "text": "Paliaubos gruodžio 31–sausio 2 ir sausio 6–8. Kremlius patvirtino. Mainai planuojami gruodžio 15–16. Putinas sako, kad karas baigsis tik užėmus visą Donbasą.", "why": "Pirmos sutartos paliaubos, bet stebėjimas ir detalės dar neaiškūs."},
+        {"label": "Izraelis", "text": "Eisenkot prisiekė gruodžio 10, Knesete 58 prieš 50.", "why": "Koalicija plati, bet trapi. Keičiasi Izraelio politika regione."},
+        {"label": "Iranas ir nafta", "text": "JAV Atstovų rūmai 213 prieš 208 priėmė neprivalomą rezoliuciją stabdyti dalyvavimą Irano kare. Brent krito 6 % iki 84,77 USD.", "why": "Žemiausia naftos kaina nuo rugpjūčio. Senatas nebalsavo, paliaubų nėra."},
+        {"label": "Rusija ir Baltija", "text": "Putinas paskelbė papildomas pajėgas Kaliningradui. Estija bent pusmečiui uždarė sienos punktus su Rusija po sabotažo bandymo.", "why": "Lietuvoje srautai per sieną nepasikeitė, bet įtampa regione auga."},
+        {"label": "JAV ir Kinija", "text": "Trumpas sako, kad prekybos paliaubos, baigiančios galioti sausio 10, bus pratęstos. Trumpas ir Xi susitiks G20 Majamyje gruodžio 14–15.", "why": "Sąlygų dar nėra. Nuo to priklauso muitai ir prekių kainos."}
+      ]
+    },
+    {
+      "title": "Lietuva",
+      "items": [
+        {"text": "BVP III ketvirtį −0,8 %, blogiausias rezultatas ES. Vienintelė kita mažėjusi šalis Prancūzija.", "why": "LRT formuluotė painioja ketvirtinį ir metinį pokytį."},
+        {"text": "Seimas priėmė 2027 „Sodros“ biudžetą: 97 už, 0 prieš."},
+        {"text": "Valstybės 2027 biudžeto galutinio balsavimo data nepatvirtinta. Šaltiniai nurodo gruodžio 8 arba 22."},
+        {"text": "Taivano atstovybės pavadinimo ginčas aštrėja. Taipei užsiminė, kad gali biurą uždaryti pats."},
+        {"text": "Užsieniečių darbo kvota 2027: 25 500, 800 daugiau nei šiemet."},
+        {"text": "Magistralėse leis 140 km/h, kai leis sąlygos."},
+        {"text": "Socialdemokratai reitinguose nukrito į trečią vietą."},
+        {"text": "ES ilgalaikio biudžeto derybos atidėtos iki sausio. Jos vyks Lietuvai pirmininkaujant ES nuo sausio 1."}
+      ]
+    },
+    {
+      "title": "Namų ūkiui",
+      "table": {
+        "caption": "Saulės elektrinės 2027, žemoji įtampa",
+        "head": ["Variantas", "2026", "2027", "Pokytis"],
+        "rows": [
+          ["Procentinis, ESO dalis", "37 %", "38 %", "+1 p. p."],
+          ["Už atgautą kWh", "7,26 ct", "8,11 ct", "~+12 %"],
+          ["Už galią, mėn.", "5,03 Eur/kW", "5,95 Eur/kW", "~+18 %"]
+        ]
+      },
+      "items": [
+        {"text": "Lapkričio 30 paskelbti 46 % buvo skaičiavimo klaida. VERT ją ištaisė gruodžio 11."},
+        {"text": "Naujas VIAP mokestis: apie 1,22 ct už kiekvieną į tinklą patiektą kWh."},
+        {"text": "Atsiskaitymo būdą galima keisti iki 2027-01-31. Naujas būdas galioja nuo kito mėnesio 1 d."},
+        {"label": "Palūkanos", "text": "Fed dabar 4,00–4,25 %. ECB tikimasi kels nuo 2,50 iki 2,75 % gruodžio 17. Euro zonos infliacija apie 4 %.", "opinion": "Euribor paskolų įmokos dar augs."}
+      ]
+    },
+    {
+      "title": "Rinkos",
+      "items": [
+        {"text": "S&P 500 per savaitę −3,2 %, penktadienį 7 066. Ketvirtadienį −2,9 %.", "why": "Priežastys: Fed, infliacija, AI infrastruktūros finansavimo baimės."},
+        {"text": "Nafta pigo 6 %.", "opinion": "Degalai turėtų pigti po kelių savaičių."}
+      ]
+    },
+    {
+      "title": "AI ir technologijos",
+      "items": [
+        {"text": "Time metų žmogus: Dario Amodei."},
+        {"text": "Anthropic ir OpenAI modeliai rado teorinę ataką prieš post-kvantinius šifravimo standartus. NIST teigia, kad tiesioginės grėsmės nėra.", "why": "Spaudimas pereiti prie post-kvantinio šifravimo didėja."},
+        {"text": "Anthropic atidarė Claude Duet visiems. Google išleido Gemini Transcribe."},
+        {"text": "Tidal šalina visiškai AI sukurtą muziką."}
+      ]
+    }
+  ],
+  "watch": [
+    {"when": "12-14/15", "text": "Trumpas ir Xi G20 Majamyje."},
+    {"when": "12-15/16", "text": "Rusijos ir Ukrainos belaisvių mainai."},
+    {"when": "12-17", "text": "ECB ir Anglijos banko sprendimai."},
+    {"when": "12-17/18", "text": "ES viršūnių susitikimas sutrumpintas iki vakarienės su Modi."}
+  ],
+  "unverified": [
+    "Ukrainos generolo nužudymas Kyjive gruodžio 11. Šaltinis tik ISW.",
+    "Gerasimovo teiginys apie Orichivą. ISW jį neigia."
+  ],
+  "sources": [
+    {"group": "Pasaulis", "links": [
+      {"title": "US News, paliaubos", "url": "https://www.usnews.com/news/world/articles/2026-12-11/trump-says-russias-putin-has-agreed-to-a-holiday-ceasefire"},
+      {"title": "CBS", "url": "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/"},
+      {"title": "Times of Israel", "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"},
+      {"title": "CNBC, nafta", "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html"},
+      {"title": "Defense Post, Kaliningradas", "url": "https://thedefensepost.com/2026/12/10/russia-strengthen-kaliningrad/"},
+      {"title": "Al Jazeera, JAV ir Kinija", "url": "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china"}
+    ]},
+    {"group": "Lietuva", "links": [
+      {"title": "LRT newsletter", "url": "https://www.lrt.lt/en/news-in-english/19/3140401/lrt-english-newsletter-taiwan-thread-unravels"},
+      {"title": "LRT, BVP", "url": "https://www.lrt.lt/en/news-in-english/19/3137349/lithuania-records-biggest-gdp-decline-in-eu"},
+      {"title": "LRT, Estijos siena", "url": "https://www.lrt.lt/en/news-in-english/19/3141256/lithuania-sees-no-change-in-border-crossings-after-estonia-closes-russian-border-pm-says"},
+      {"title": "LRT, Sodra", "url": "https://www.lrt.lt/naujienos/verslas/4/3140116/seimas-patvirtino-2027-metu-sodros-biudzeta"},
+      {"title": "LRT, ES biudžetas", "url": "https://lrt.lt/naujienos/pasaulyje/6/3140301/es-derybos-del-biudzeto-atidetos-iki-sausio-svarstymai-tesis-pirmininkaujant-lietuvai"}
+    ]},
+    {"group": "Namų ūkiui", "links": [
+      {"title": "ESO 2027 atsiskaitymo būdai", "url": "https://www.eso.lt/namams/elektra/tarifu-planai-kainos-atsiskaitymas/gaminanciu-vartotoju-atsiskaitymo-budai-2027-metais/5221"},
+      {"title": "TV3, VERT korekcija", "url": "https://www.tv3.lt/naujiena/verslas/saules-elektriniu-savininkams-pokyciai-keiciasi-mokescio-tarifas-n1576030"}
+    ]},
+    {"group": "Rinkos ir AI", "links": [
+      {"title": "CEO Economy", "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-11"},
+      {"title": "WSB-TV, Time", "url": "https://www.wsbtv.com/news/trending/time-person-year-who-is-anthropic-ceo-dario-amodei/ODYT3IOMOFDQRFL5RDNLDONSGE/"},
+      {"title": "CyberScoop", "url": "https://cyberscoop.com/anthropic-openai-cryptography-weaknesses-post-quantum-migration/"}
+    ]}
+  ]
+}
