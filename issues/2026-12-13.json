@@ -5,7 +5,7 @@
   "period": "gruodžio 13 d.",
   "top": [
     "ES gruodžio 17–18 d. viršūnių susitikimas neįvyks. Biudžeto derybos nukeltos į sausį.",
-    "Zaporižioje rusų smūgis autobusui nužudė 20 žmonių.",
+    "Zaporižioje rusų smūgiai nužudė 27 žmones. Kyive sprogo automobilis, žuvo generolas.",
     "ECB gruodžio 17 d. tikimasi pakels palūkanas iki 2,75 %.",
     "S&P 500 penktadienį pakilo 0,3 % iki 7 066."
   ],
@@ -13,65 +13,153 @@
     {
       "title": "Pasaulis",
       "items": [
-        {"label": "ES biudžetas", "text": "Gruodžio 17–18 d. ES viršūnių susitikimas neįvyks. Ispanijos laikinasis premjeras Sánchezas teigė, kad teisiškai negali derėtis dėl susitarimo. Derybos nukeltos į antrą sausio pusę. Gruodžio 16 d. vadovai vis tiek susitiks vakarienei su Indijos premjeru Modi.", "why": "Ukrainos 2027 m. finansavimo sprendimas taip pat laukia sausio. Data dar neskelbta."},
-        {"label": "Ukraina", "text": "Gruodžio 11 d. rusų smūgis autobusui Zaporižioje nužudė 20 žmonių, sužeisti 11. Tą dieną Rusija atakavo Kyivą ir 12 regionų. Dėl šventinių paliaubų ir belaisvių mainų žr. vakarykštį numerį. Mainai tikėtini gruodžio 15–16 d.", "why": "Paliaubos prasidės tik gruodžio 31 d. Iki tol atakos tęsiasi."}
+        {
+          "label": "ES biudžetas",
+          "text": "Gruodžio 17–18 d. ES viršūnių susitikimas neįvyks. Ispanijos laikinasis premjeras Sánchezas teigė, kad teisiškai negali derėtis dėl susitarimo. Derybos nukeltos į antrą sausio pusę. Gruodžio 16 d. vadovai vis tiek susitiks vakarienei su Indijos premjeru Modi.",
+          "why": "Ukrainos 2027 m. finansavimo sprendimas taip pat laukia sausio. Data dar neskelbta."
+        },
+        {
+          "label": "Ukraina",
+          "text": "Gruodžio 12 d. Trumpas po pokalbio su Putinu paskelbė paliaubas gruodžio 31–sausio 2 d. ir sausio 6–8 d. Bus keičiama po 1 702 belaisvius. Ušakovas teigė, kad belaisviai grįš gruodžio 15–16 d. Zelenskis patvirtino mainus ir aptarė su Trumpu galimas paliaubas gruodžio 24–26 d. Gruodžio 13 d. jis vėl pakvietė Trumpą atvykti į Ukrainą.",
+          "why": "Tai didžiausi mainai per karą. Iki gruodžio 31 d. atakos tęsiasi."
+        },
+        {
+          "label": "Smūgiai",
+          "text": "Gruodžio 12 d. pranešta, kad rusų smūgiai Zaporižioje nužudė 27 žmones, sužeista 50. Anksčiau skelbta apie 20 žuvusiųjų. Kyive sprogęs automobilis nužudė brigados generolą Serhijų Sirčenką ir tris kitus žmones. Zelenskis teigė, kad įtariamasis nustatytas.",
+          "why": "Skaičius patikslintas pagal naujausią šaltinį."
+        }
       ]
     },
     {
       "title": "Lietuva",
       "items": [
-        {"text": "Premjerė gruodžio 11 d. Taline susitiko su Estijos ir Latvijos vadovais dėl saugumo."},
-        {"text": "Taivano atstovybės ginčas tęsiasi. Atstovas perspėjo dėl biuro Vilniuje statuso sumažinimo."}
+        {
+          "text": "Premjerė gruodžio 11 d. Taline susitiko su Estijos ir Latvijos vadovais dėl saugumo."
+        },
+        {
+          "text": "Taivano atstovybės ginčas tęsiasi. Atstovas perspėjo dėl biuro Vilniuje statuso sumažinimo."
+        }
       ]
     },
     {
       "title": "Namų ūkiui",
       "items": [
-        {"label": "Palūkanos", "text": "Euro zonos infliacija 3,7 %, bazinė 2,4 %. Vakar nurodėme apie 4 %, tai buvo netikslu. Rinkos duoda apie 93 % tikimybę, kad ECB gruodžio 17 d. kels indėlių palūkanas 0,25 punkto iki 2,75 %.", "why": "Euribor ir būsto paskolų įmokos lieka aukštos."}
+        {
+          "label": "Palūkanos",
+          "text": "Euro zonos infliacija 3,7 %, bazinė 2,4 %. Vakar nurodėme apie 4 %, tai buvo netikslu. Rinkos duoda apie 93 % tikimybę, kad ECB gruodžio 17 d. kels indėlių palūkanas 0,25 punkto iki 2,75 %.",
+          "why": "Euribor ir būsto paskolų įmokos lieka aukštos."
+        }
       ]
     },
     {
       "title": "Rinkos",
       "items": [
-        {"text": "Penktadienį S&P 500 pakilo 0,3 % iki 7 066,17. Nasdaq pakilo 1,1 %, Dow nukrito 0,3 %.", "why": "Tai atsigavimas po ketvirtadienio 2,9 % kritimo."}
+        {
+          "text": "Penktadienį S&P 500 pakilo 0,3 % iki 7 066,17. Nasdaq pakilo 1,1 %, Dow nukrito 0,3 %.",
+          "why": "Tai atsigavimas po ketvirtadienio 2,9 % kritimo."
+        }
       ]
     },
     {
       "title": "AI ir technologijos",
       "items": [
-        {"text": "Šią savaitę nė vienas didžiųjų Anthropic ar OpenAI modelių neišleistas. Ryškiausias leidimas buvo Alibaba Qwen4."}
+        {
+          "text": "Šią savaitę nė vienas didžiųjų Anthropic ar OpenAI modelių neišleistas. Ryškiausias leidimas buvo Alibaba Qwen4."
+        }
       ]
     }
   ],
   "watch": [
-    {"when": "12-14/15", "text": "Trumpas ir Xi susitikimas G20 Majamyje."},
-    {"when": "12-15/16", "text": "Tikėtini Rusijos ir Ukrainos belaisvių mainai."},
-    {"when": "12-16", "text": "ES vadovų vakarienė su Modi Briuselyje."},
-    {"when": "12-17", "text": "ECB sprendimas dėl palūkanų."}
+    {
+      "when": "12-14/15",
+      "text": "Trumpas ir Xi susitikimas G20 Majamyje."
+    },
+    {
+      "when": "12-15/16",
+      "text": "Tikėtini Rusijos ir Ukrainos belaisvių mainai."
+    },
+    {
+      "when": "12-16",
+      "text": "ES vadovų vakarienė su Modi Briuselyje."
+    },
+    {
+      "when": "12-17",
+      "text": "ECB sprendimas dėl palūkanų."
+    }
   ],
   "unverified": [
     "Seimo galutinio 2027 m. biudžeto balsavimo data. Finansų ministerija nurodo gruodžio 22 d., bet naujesnio patvirtinimo neradome.",
-    "Brent kaina penktadienį apie 83,80 USD. Tik vienas agreguotas šaltinis, neoficialu."
+    "Brent kaina penktadienį apie 83,80 USD. Tik vienas agreguotas šaltinis, neoficialu.",
+    "Kyivo sprogimo įtariamojo tapatybė ir ryšiai su Rusija. Tik vienas šaltinis, tyrimas tęsiasi."
   ],
   "sources": [
-    {"group": "Pasaulis", "links": [
-      {"title": "Euronews, ES derybos atšauktos", "url": "https://www.euronews.com/2026/12/10/costa-cancels-key-eu-budget-talks-in-summit-after-caretaker-spanish-pm-sanchez-seeks-delay"},
-      {"title": "Al Jazeera, ES derybos nukeltos", "url": "https://aljazeera.com/news/2026/12/10/eu-delays-budget-talks-to-january-as-spain-unable-to-negotiate"},
-      {"title": "Eurointegration, viršūnių susitikimas atidėtas", "url": "https://www.eurointegration.com.ua/eng/news/2026/12/10/7251838/"},
-      {"title": "ITV, smūgis autobusui", "url": "https://www.itv.com/news/2026-12-11/russian-strike-on-a-bus-in-southeastern-ukraine-kills-20"},
-      {"title": "CBS, paliaubos", "url": "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/"}
-    ]},
-    {"group": "Lietuva", "links": [
-      {"title": "LRT, Baltijos premjerai Taline", "url": "https://www.lrt.lt/en/news-in-english/19/3141058/lithuanian-pm-to-meet-baltic-counterparts-in-tallinn-for-security-talks"},
-      {"title": "LRT, Taivano klausimas", "url": "https://www.lrt.lt/en/news-in-english/19/3140401/lrt-english-newsletter-taiwan-thread-unravels"}
-    ]},
-    {"group": "Namų ūkiui ir rinkos", "links": [
-      {"title": "MarketPulse, ECB", "url": "https://marketpulse.com/markets/ecb-set-to-raise-rates-in-december-as-higher-energy-prices-keep-a-march-hike-in-play"},
-      {"title": "MUFG, Europos makro", "url": "https://www.mufgresearch.com/macro/european-macro-11-december-2026/"},
-      {"title": "La Nación, JAV indeksai", "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"}
-    ]},
-    {"group": "AI ir technologijos", "links": [
-      {"title": "Writingmate, savaitės AI apžvalga", "url": "https://writingmate.ai/blog/ai-news-week-of-2026-12-08"}
-    ]}
+    {
+      "group": "Pasaulis",
+      "links": [
+        {
+          "title": "Euronews, ES derybos atšauktos",
+          "url": "https://www.euronews.com/2026/12/10/costa-cancels-key-eu-budget-talks-in-summit-after-caretaker-spanish-pm-sanchez-seeks-delay"
+        },
+        {
+          "title": "Al Jazeera, ES derybos nukeltos",
+          "url": "https://aljazeera.com/news/2026/12/10/eu-delays-budget-talks-to-january-as-spain-unable-to-negotiate"
+        },
+        {
+          "title": "Eurointegration, viršūnių susitikimas atidėtas",
+          "url": "https://www.eurointegration.com.ua/eng/news/2026/12/10/7251838/"
+        },
+        {
+          "title": "ITV, smūgis autobusui",
+          "url": "https://www.itv.com/news/2026-12-11/russian-strike-on-a-bus-in-southeastern-ukraine-kills-20"
+        },
+        {
+          "title": "CBS, paliaubos",
+          "url": "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/"
+        },
+        {
+          "title": "Korea Times, paliaubos ir mainai",
+          "url": "https://koreatimes.co.kr/world/20261213/zelenskyy-renews-invitation-for-trump-to-visit-ukraine-as-holiday-ceasefires-are-set"
+        }
+      ]
+    },
+    {
+      "group": "Lietuva",
+      "links": [
+        {
+          "title": "LRT, Baltijos premjerai Taline",
+          "url": "https://www.lrt.lt/en/news-in-english/19/3141058/lithuanian-pm-to-meet-baltic-counterparts-in-tallinn-for-security-talks"
+        },
+        {
+          "title": "LRT, Taivano klausimas",
+          "url": "https://www.lrt.lt/en/news-in-english/19/3140401/lrt-english-newsletter-taiwan-thread-unravels"
+        }
+      ]
+    },
+    {
+      "group": "Namų ūkiui ir rinkos",
+      "links": [
+        {
+          "title": "MarketPulse, ECB",
+          "url": "https://marketpulse.com/markets/ecb-set-to-raise-rates-in-december-as-higher-energy-prices-keep-a-march-hike-in-play"
+        },
+        {
+          "title": "MUFG, Europos makro",
+          "url": "https://www.mufgresearch.com/macro/european-macro-11-december-2026/"
+        },
+        {
+          "title": "La Nación, JAV indeksai",
+          "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+        }
+      ]
+    },
+    {
+      "group": "AI ir technologijos",
+      "links": [
+        {
+          "title": "Writingmate, savaitės AI apžvalga",
+          "url": "https://writingmate.ai/blog/ai-news-week-of-2026-12-08"
+        }
+      ]
+    }
   ]
 }
