@@ -15,7 +15,7 @@ from html import escape
 ROOT = pathlib.Path(__file__).parent
 ISSUES = ROOT / "issues"
 SITE = ROOT / "site"
-BASE_URL = "https://senseles.github.io/naujienos/"
+BASE_URL = "https://senseles.github.io/LT-News/"
 SITE_NAME = "Naujienos"
 
 MONTHS = ["sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio",
@@ -44,7 +44,7 @@ def validate(issue, filename):
     need(is_str(issue.get("title")), "title missing")
     need(is_str(issue.get("period")), "period missing")
     top = issue.get("top")
-    need(isinstance(top, list) and 3 <= len(top) <= 7 and all(is_str(t) for t in top), "top must be 3-7 strings")
+    need(isinstance(top, list) and 3 <= len(top) <= 9 and all(is_str(t) for t in top), "top must be 3-9 strings")
     sections = issue.get("sections")
     need(isinstance(sections, list) and sections, "sections must be a non-empty list")
     for s in sections:

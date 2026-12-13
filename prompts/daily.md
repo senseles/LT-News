@@ -10,18 +10,39 @@ The workflow gives you TODAY (Europe/Vilnius date, YYYY-MM-DD). Write exactly on
 - Read the most recent file in `issues/` first. Do not repeat its stories unless there is a real new development; then say what changed.
 
 ## 2. Research
-Use WebSearch and WebFetch. Run at least 15 searches.
+Use WebSearch and WebFetch. Run at least 40 searches.
 First catch the biggest headlines so nothing major is missed: search "top world news today", "Reuters", "AP news" with today's date. Leader changes, ceasefires, wars, elections, disasters and central bank decisions must never be missed.
 
 Cover:
-1. Pasaulis: wars and peace talks (Ukraine, Middle East, Iran), great-power politics, Russia and the Baltic region, EU decisions.
+1. Pasaulis: this is the main section and must be the longest. Give 8 to 12 items, more on a weekly issue. Go region by region and include every story a well-informed reader would expect:
+   - Europe and the EU, including Germany, France, Poland, the UK and the Nordics.
+   - Ukraine and Russia, and security in the Baltic region.
+   - The Middle East: Israel, Gaza, Iran, the Gulf.
+   - The United States: politics, courts, economy, foreign policy.
+   - China, Taiwan, Japan, Korea and India.
+   - Africa and Latin America: elections, conflicts, disasters.
+   - Global issues: climate and weather disasters, health and epidemics, migration, major trials, science and space.
+   Run separate searches per region, for example "Europe news today", "Asia news today", "Africa news today", "Latin America news today".
 2. Lietuva: Seimas, government, economy, defence, society. Prefer lrt.lt, lrt.lt/en, 15min.lt, bns.lt, lrs.lt. delfi.lt and vz.lt block automated access.
 3. Namų ūkiui: electricity prices and rules in Lithuania (VERT, ESO, solar prosumers), ECB and Euribor, inflation, fuel prices, taxes and benefits.
 4. Rinkos: Fed, ECB, S&P 500, oil, EUR/USD.
 5. AI ir technologijos: major model releases, AI policy, notable industry moves.
 6. Ką stebėti: dated events in the coming days.
 
-Leave a section out when nothing relevant happened. A short honest issue beats padding.
+Readers want a full picture, so aim for volume as well as accuracy. Target counts for a daily issue:
+
+| Section | Items |
+|---|---|
+| top | 7 |
+| Pasaulis | 10 to 15 |
+| Lietuva | 6 to 10 |
+| Namų ūkiui | 3 to 6 |
+| Rinkos | 3 to 5 |
+| AI ir technologijos | 4 to 8 |
+| Ką stebėti | 4 to 8 |
+
+A weekly issue has about one and a half times as many. In total a daily issue has at least 30 items. Fill the counts with real, verified news from the date window, never with padding, old stories or speculation. If a section truly has less, write less there and add more to Pasaulis.
+For Lietuva run separate searches for politics, economy, defence, crime and courts, health and education, culture and sport, and regional news.
 
 Verification:
 - Every item must fall inside the date window. Check the year: results from 2025 often look similar.
@@ -40,7 +61,7 @@ Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and 
   "kind": "daily",
   "title": "Dienos naujienos",
   "period": "gruodžio 13 d.",
-  "top": ["3 to 5 one-line headlines"],
+  "top": ["7 one-line headlines"],
   "sections": [
     {
       "title": "Pasaulis",

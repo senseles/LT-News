@@ -1,6 +1,6 @@
 # Naujienos
 
-Kasdienės naujienos lietuviškai: https://senseles.github.io/naujienos/
+Kasdienės naujienos lietuviškai: https://senseles.github.io/LT-News/
 
 - `issues/*.json` yra numeriai. Kiekvieną rytą GitHub Actions su Claude parašo naują.
 - `prompts/daily.md` aprašo, kaip renkamos ir tikrinamos naujienos.
