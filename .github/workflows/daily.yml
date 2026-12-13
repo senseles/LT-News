@@ -44,6 +44,49 @@ jobs:
             --max-turns 400
             --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(python3 build.py --check:*)"
 
+      - name: Check issue (pass 1)
+        id: check1
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python3 build.py --check "issues/${TODAY}.json" > check.txt 2>&1 || { cat check.txt; exit 1; }
+
+      - name: Expand issue with Claude (pass 2)
+        if: github.event_name != 'push' && steps.check1.outcome == 'failure'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            TODAY=${{ env.TODAY }}
+            The file issues/${{ env.TODAY }}.json failed the quality check. Read check.txt for the exact error, then read prompts/daily.md for the rules.
+            Do more research and ADD real, verified items from the date window until every section meets its target count. Keep all existing good items. Do not remove items to make it pass.
+            Work section by section with Edit, so no single write gets too large. Run python3 build.py --check issues/${{ env.TODAY }}.json after each section. Stop only when it prints ok.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 400
+            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(python3 build.py --check:*)"
+
+      - name: Check issue (pass 2)
+        id: check2
+        if: github.event_name != 'push' && steps.check1.outcome == 'failure'
+        continue-on-error: true
+        run: python3 build.py --check "issues/${TODAY}.json" > check.txt 2>&1 || { cat check.txt; exit 1; }
+
+      - name: Expand issue with Claude (pass 3)
+        if: github.event_name != 'push' && steps.check2.outcome == 'failure'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            TODAY=${{ env.TODAY }}
+            The file issues/${{ env.TODAY }}.json still fails the quality check. Read check.txt for the exact error and prompts/daily.md for the rules.
+            Research the sections that are short and ADD real, verified items until the check prints ok. Work section by section with Edit.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 300
+            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(python3 build.py --check:*)"
+
       - name: Validate issue
         if: github.event_name != 'push'
         run: python3 build.py --check "issues/${TODAY}.json"

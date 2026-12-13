@@ -101,4 +101,4 @@ Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and 
 Section titles to use, exactly as written and in this order: Pasaulis, Lietuva, Namų ūkiui, Rinkos, Technologijos ir AI, Mokslas, Darbas ir karjera, Sportas, Kultūra, Įdomūs faktai. `table` is optional and only for comparing numbers. Every fact must trace to a link in `sources`. URLs must start with https://.
 
 ## 5. Check
-Run `python3 build.py --check issues/<TODAY>.json`. Fix the file until it prints `ok`. Then stop.
+Write the file section by section: create it with the first sections, then add each further section with Edit, so no single write gets too large. Run `python3 build.py --check issues/<TODAY>.json` after each section. You are not done until it prints `ok`. Then stop.
