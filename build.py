@@ -276,7 +276,7 @@ if __name__ == "__main__":
             items = {s["title"]: len(s.get("items", [])) for s in issue["sections"]}
             total = sum(items.values())
             weekly = issue["kind"] == "weekly"
-            mins = {"Pasaulis": 20, "Lietuva": 10, "Rinkos": 6, "Technologijos ir AI": 8, "Įdomūs faktai": 4}
+            mins = {"Pasaulis": 20, "Lietuva": 10, "Namų ūkiui": 3, "Rinkos": 6, "Technologijos ir AI": 8, "Mokslas": 3, "Darbas ir karjera": 4, "Sportas": 3, "Kultūra": 2, "Įdomūs faktai": 4}
             need(total >= (110 if weekly else 75), f"only {total} items, need at least {110 if weekly else 75}: {items}")
             for name, n in mins.items():
                 need(items.get(name, 0) >= n, f"{name} has {items.get(name, 0)} items, need at least {n}")
