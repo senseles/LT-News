@@ -13,19 +13,20 @@ The workflow gives you TODAY (Europe/Vilnius date, YYYY-MM-DD). Write exactly on
 ## 2. Research
 Use WebSearch and WebFetch. Make at least 40 research calls before you write the file, and keep count.
 
-The Guardian is the main source for world news. Start by opening these pages with WebFetch and listing every story from the date window:
-- https://www.theguardian.com/world
-- https://www.theguardian.com/world/europe-news
-- https://www.theguardian.com/world/ukraine
-- https://www.theguardian.com/world/middleeast
-- https://www.theguardian.com/us-news
-- https://www.theguardian.com/world/asia
-- https://www.theguardian.com/world/africa
-- https://www.theguardian.com/world/americas
-- https://www.theguardian.com/environment
-- https://www.theguardian.com/business
-- https://www.theguardian.com/technology
-Open the individual articles you use. Confirm big claims with a second outlet such as Reuters, AP, BBC or LRT.
+These sites block your access, so never use them: theguardian.com, bbc.com, reuters.com, apnews.com, dw.com, politico.eu, delfi.lt, vz.lt.
+
+For world news, start by opening these section pages with WebFetch and listing every story from the date window:
+- https://www.aljazeera.com/news/
+- https://www.euronews.com/news/europe
+- https://www.euronews.com/news/international
+- https://www.france24.com/en/europe/
+- https://www.france24.com/en/americas/
+- https://www.france24.com/en/asia-pacific/
+- https://www.france24.com/en/africa/
+- https://www.france24.com/en/middle-east/
+- https://kyivindependent.com/
+Use other open outlets too, for example cnbc.com, cbsnews.com, abcnews.com, usnews.com, timesofisrael.com, scmp.com and kyivpost.com.
+Open the individual articles you use. Confirm big claims with a second independent outlet.
 For Lithuania, open https://www.lrt.lt/en/news-in-english and https://www.lrt.lt/naujienos/lietuvoje.
 First catch the biggest headlines so nothing major is missed: search "top world news today", "Reuters", "AP news" with today's date. Leader changes, ceasefires, wars, elections, disasters and central bank decisions must never be missed.
 
