@@ -4,29 +4,67 @@
   "title": "Dienos naujienos",
   "period": "gruodžio 13 d.",
   "top": [
-    "ES gruodžio 17–18 d. viršūnių susitikimas neįvyks. Biudžeto derybos nukeltos į sausį.",
-    "Zaporižioje rusų smūgiai nužudė 27 žmones. Kyive sprogo automobilis, žuvo generolas.",
-    "ECB gruodžio 17 d. tikimasi pakels palūkanas iki 2,75 %.",
-    "S&P 500 penktadienį pakilo 0,3 % iki 7 066."
+    "Putinas sutiko su dviem švenčių paliaubomis. Kijevas jas remia, Kalėdų paliaubų dar nėra.",
+    "Rusijos ir Ukrainos belaisvių mainai planuojami gruodžio 15–16 d.",
+    "Fed pakėlė palūkanas iki 4,00–4,25 % ir signalizuoja apie naujus kėlimus.",
+    "Naftos kaina nukrito iki 84 USD. Biržos po AI išpardavimo atsigavo.",
+    "Xi vyksta į G20 Majamyje. Trumpas tikisi pratęsti prekybos paliaubas.",
+    "VSD ir NKVC įspėja apie rusiškus „Telegram“ kanalus, renkančius duomenis apie kariuomenę.",
+    "Lietuvoje iškrito iki 20 cm sniego. Antradienį orai keisis."
   ],
   "sections": [
     {
       "title": "Pasaulis",
       "items": [
         {
-          "label": "ES biudžetas",
-          "text": "Gruodžio 17–18 d. ES viršūnių susitikimas neįvyks. Ispanijos laikinasis premjeras Sánchezas teigė, kad teisiškai negali derėtis dėl susitarimo. Derybos nukeltos į antrą sausio pusę. Gruodžio 16 d. vadovai vis tiek susitiks vakarienei su Indijos premjeru Modi.",
-          "why": "Ukrainos 2027 m. finansavimo sprendimas taip pat laukia sausio. Data dar neskelbta."
-        },
-        {
           "label": "Ukraina",
-          "text": "Gruodžio 12 d. Trumpas po pokalbio su Putinu paskelbė paliaubas gruodžio 31–sausio 2 d. ir sausio 6–8 d. Bus keičiama po 1 702 belaisvius. Ušakovas teigė, kad belaisviai grįš gruodžio 15–16 d. Zelenskis patvirtino mainus ir aptarė su Trumpu galimas paliaubas gruodžio 24–26 d. Gruodžio 13 d. jis vėl pakvietė Trumpą atvykti į Ukrainą.",
-          "why": "Tai didžiausi mainai per karą. Iki gruodžio 31 d. atakos tęsiasi."
+          "text": "Putinas sutiko su paliaubomis gruodžio 31–sausio 2 d. ir sausio 6–8 d. Kremlius sako, kad iniciatyva buvo Putino. Zelenskis po pokalbio su Trumpu paramą paliaubų idėjai pareiškė. Kalėdų paliaubų gruodžio 24–26 d. Rusija viešai nepatvirtino.",
+          "why": "Per ankstesnes paliaubas Ukrainos generalinis štabas fiksavo tūkstančius pažeidimų."
         },
         {
-          "label": "Smūgiai",
-          "text": "Gruodžio 12 d. pranešta, kad rusų smūgiai Zaporižioje nužudė 27 žmones, sužeista 50. Anksčiau skelbta apie 20 žuvusiųjų. Kyive sprogęs automobilis nužudė brigados generolą Serhijų Sirčenką ir tris kitus žmones. Zelenskis teigė, kad įtariamasis nustatytas.",
-          "why": "Skaičius patikslintas pagal naujausią šaltinį."
+          "label": "Belaisvių mainai",
+          "text": "Ukraina sako ruošianti didžiausius karo belaisvių mainus. Jie planuojami apie gruodžio 15–16 d.",
+          "why": "Mainų dydį abi pusės dar turi patvirtinti."
+        },
+        {
+          "label": "Izraelis ir Iranas",
+          "text": "Eisenkoto vyriausybė gavo Knesete 58 balsus prieš 50. Tai mažumos vyriausybė. Gynybos ministras Katzas kaltina Eisenkotą skubėjus, kad išvengtų bendro Izraelio ir JAV smūgio Iranui. Šaltiniai nesutaria, ar Eisenkotas smūgį palaiko.",
+          "why": "Vyriausybės pozicija Iranui nulems, ar karas atsinaujins."
+        },
+        {
+          "label": "JAV ir Kinija",
+          "text": "Kinija patvirtino, kad Xi dalyvaus G20 vadovų susitikime Majamyje gruodžio 14–15 d. Xi Floridoje bus gruodžio 13–16 d. Tai būtų ketvirtas Trumpo ir Xi susitikimas šiemet.",
+          "why": "SCMP rašo, kad proveržio nesitikima."
+        },
+        {
+          "label": "Japonija ir Kinija",
+          "text": "Lowy instituto analizė G20 susitikimą vadina galimybe atšildyti santykius tarp Tokijo ir Pekino. Kinija iki lapkričio reikalavo, kad Japonija ištaisytų pareiškimus apie Taivaną.",
+          "why": "Santykiai nuo 2025 m. lapkričio įtempti."
+        },
+        {
+          "label": "Rusijos sabotažas",
+          "text": "Serbijos prokurorai Subotycoje apkaltino septynis asmenis. Jie kaltinami gabenę iš Rusijos į ES sprogmenis ir kovinius dronus. Šeši sulaikyti, vienas ieškomas.",
+          "why": "Grupė veikė nuo 2025 m. gruodžio iki 2026 m. spalio."
+        },
+        {
+          "label": "Dirbtinio intelekto išpardavimas",
+          "text": "Ketvirtadienį S&P 500 smuko 2,9 %. Penktadienį biržos atsigavo, o Japonijos indeksas dieną prieš tai krito 3,8 %, Pietų Korėjos 5,4 %.",
+          "why": "Investuotojai abejoja duomenų centrų finansavimu."
+        },
+        {
+          "label": "JAV, Fed",
+          "text": "Fed pirmininkas yra Kevinas Warshas. Fed pakėlė palūkanas, nepaisydamas Trumpo spaudimo. Daugiau kėlimų signalizuojama kitiems metams.",
+          "why": "Tai antras Fed kėlimas šiemet."
+        },
+        {
+          "label": "JAV ir Iranas",
+          "text": "JAV Atstovų rūmų balsavimas prieš Irano karą ir Netanyahu pasitraukimas sumažino geopolitinę riziką. Nafta toliau teka, nors karas tęsiasi.",
+          "why": "Tai viena iš naftos kainos kritimo priežasčių."
+        },
+        {
+          "label": "Baltijos regionas",
+          "text": "Estija uždarė sieną su Rusija. Lietuvos premjeras sako, kad kirtimų per Lietuvos sieną skaičius nepasikeitė.",
+          "why": "Regione įtampa išlieka."
         }
       ]
     },
@@ -34,10 +72,39 @@
       "title": "Lietuva",
       "items": [
         {
-          "text": "Premjerė gruodžio 11 d. Taline susitiko su Estijos ir Latvijos vadovais dėl saugumo."
+          "text": "Sniego Lietuvoje kai kur iškrito iki 20 cm. Daugiausia rytuose ir pietuose. Be elektros liko apie 6 300 vartotojų. Eismo sąlygos sunkios."
         },
         {
-          "text": "Taivano atstovybės ginčas tęsiasi. Atstovas perspėjo dėl biuro Vilniuje statuso sumažinimo."
+          "text": "Sekmadienį daug kur snigs. Antradienį šaltis trauksis, sniegą keis šlapdriba ir lietus. Antradienio vakarą ir trečiadienį prognozuojama lyjanti šaltis, kelias slidus."
+        },
+        {
+          "text": "VSD ekspertai parengė rekomendacijas Lietuvos gynybos pramonės įmonėms. Jos apima 11 saugumo sričių. Priešiškos žvalgybos vis dažniau taikosi į įmones ir jų darbuotojus."
+        },
+        {
+          "text": "NKVC ir VSD: Rusijos ir Baltarusijos žvalgybos „Telegram“ kanalai kviečia filmuoti Lietuvos karius. Daugiausia dėmesio Kaliningrado pasieniui. Skelbiama rusakalbiams.",
+          "why": "Tokio konkretumo pareigūnai anksčiau nebuvo matę."
+        },
+        {
+          "text": "Premjeras Sinkevičius sako, kad Lietuva svarstytų pagalbą Serbijai, jei ši paprašytų. Serbijoje sprogimai sukrėtė sprogmenų gamyklą."
+        },
+        {
+          "text": "Nacionalinis muziejus perspėja: jei Gedimino kalno keltuvo rekonstrukcija atidedama, jis veiktų tik nuo 2032 m. Šiemet keltuvas neveikė apie 90 dienų, nukentėjo apie 63 000 lankytojų."
+        },
+        {
+          "text": "Premjeras Tallinne susitiko su Estijos ir Latvijos premjerais. Aptarė regiono saugumą ir paramą Ukrainai. Susitikimas gruodžio 11 d. baigė Estijos pirmininkavimą Baltijos Ministrų Tarybai."
+        },
+        {
+          "text": "Lietuva ES Tarybai pirmininks nuo sausio iki birželio. Prioritetai: plėtra, saugumas, konkurencingumas, ilgalaikis ES biudžetas ir parama Ukrainai."
+        },
+        {
+          "text": "Valdančioji koalicija pasiūlė laikinį 33 % mokestį naftos sektoriaus netikėtam pelnui 2026 ir 2027 m. Seimas jam pritarė pirmuoju svarstymu. „Orlen Lietuva“ vadovas sako, kad mokestis galėtų kainuoti apie 150 darbo vietų.",
+          "why": "Galutinio balsavimo dar nebuvo."
+        },
+        {
+          "text": "Tyrėjas LRT sako, kad pastaruoju metu Lietuvoje registruojama daugiau neapykantos nusikaltimų."
+        },
+        {
+          "text": "Kaune statybvietėje rasta nesprogusi aviacinė bomba."
         }
       ]
     },
@@ -45,18 +112,65 @@
       "title": "Namų ūkiui",
       "items": [
         {
-          "label": "Palūkanos",
-          "text": "Euro zonos infliacija 3,7 %, bazinė 2,4 %. Vakar nurodėme apie 4 %, tai buvo netikslu. Rinkos duoda apie 93 % tikimybę, kad ECB gruodžio 17 d. kels indėlių palūkanas 0,25 punkto iki 2,75 %.",
-          "why": "Euribor ir būsto paskolų įmokos lieka aukštos."
+          "label": "ECB",
+          "text": "Gruodžio 17 d. tikimasi ECB palūkanų kėlimo 25 bazinių punktų iki 2,75 %. MUFG ir MarketPulse prognozuoja tą patį. Kai kurie bankai laukia dar vieno kėlimo kovą."
+        },
+        {
+          "label": "Euribor",
+          "text": "Lapkričio 26 d. 3 mėnesių Euribor buvo apie 2,81 %, 6 mėnesių 3,07 %, 12 mėnesių 3,33 %. Naujesnių duomenų nepavyko patikrinti.",
+          "opinion": "Paskolų su kintama palūkanų norma įmokos greičiausiai dar augs."
+        },
+        {
+          "label": "Infliacija JAV",
+          "text": "Fed pakėlė palūkanas gruodžio 9 d. Infliacija artima 4 %. Šaltiniai nurodo 3,7 ir 3,8 %.",
+          "why": "JAV infliacija veikia euro ir naftos kainas."
         }
       ]
     },
     {
       "title": "Rinkos",
+      "table": {
+        "caption": "Gruodžio 11 d., penktadienis",
+        "head": [
+          "Rodiklis",
+          "Reikšmė"
+        ],
+        "rows": [
+          [
+            "Brent nafta",
+            "84,25 USD, −6,6 %"
+          ],
+          [
+            "10 metų JAV obligacijų pelningumas",
+            "4,86 %"
+          ],
+          [
+            "S&P 500, dienos viduryje",
+            "apie 7 098, +0,7 %"
+          ],
+          [
+            "Nasdaq, dienos viduryje",
+            "apie 23 592, +1,1 %"
+          ]
+        ]
+      },
       "items": [
         {
-          "text": "Penktadienį S&P 500 pakilo 0,3 % iki 7 066,17. Nasdaq pakilo 1,1 %, Dow nukrito 0,3 %.",
-          "why": "Tai atsigavimas po ketvirtadienio 2,9 % kritimo."
+          "text": "Brent pigo iki 84,25 USD. Tai pirmas uždarymas žemiau 85 USD per keturis mėnesius. Ankstesniame numeryje buvo nurodyta 84,77 USD.",
+          "why": "IEA teigia, kad naftos paklausa gali mažėti."
+        },
+        {
+          "text": "Aviakompanijos šoko į viršų: United 10,4 %, Southwest daugiau nei 10 %. Exxon ir Chevron krito daugiau nei 5 %."
+        },
+        {
+          "text": "Fed palūkanos 4,00–4,25 %. Fed projekcijos rodo dar apie 0,5 punkto kėlimą kitąmet. Sausio kėlimo tikimybė apie du trečdaliai.",
+          "opinion": "Brangi skola toliau spaus technologijų įmonių vertinimus."
+        },
+        {
+          "text": "Indeksų uždarymo lygių patvirtinti nepavyko. Pateikti duomenys yra dienos viduryje."
+        },
+        {
+          "text": "10 metų JAV obligacijų pelningumas nukrito iki 4,86 %. Prieš savaitę jis buvo 5,08 %."
         }
       ]
     },
@@ -64,7 +178,14 @@
       "title": "AI ir technologijos",
       "items": [
         {
-          "text": "Šią savaitę nė vienas didžiųjų Anthropic ar OpenAI modelių neišleistas. Ryškiausias leidimas buvo Alibaba Qwen4."
+          "text": "Nscale sustabdė „Monarch“ duomenų centro statybas Vakarų Virdžinijoje. Centras skirtas Anthropic. Finansavimą tikimasi užbaigti pirmąjį 2027 m. ketvirtį.",
+          "why": "Anthropic yra pasižadėjusi iki 45 mlrd. USD išlaidų „Nvidia“ lustams."
+        },
+        {
+          "text": "„Nvidia“ įspėjo investuotojus, kad jos partneriai gali vėluoti pritraukti kapitalą ir baigti statybas laiku. Nscale nurodė, kad „Nvidia“ kredito laidavimas dar nesuderintas."
+        },
+        {
+          "text": "AI duomenų centrų finansavimo abejonės buvo viena iš ketvirtadienio biržų kritimo priežasčių."
         }
       ]
     }
@@ -72,53 +193,79 @@
   "watch": [
     {
       "when": "12-14/15",
-      "text": "Trumpas ir Xi susitikimas G20 Majamyje."
+      "text": "G20 vadovų susitikimas Majamyje. Tikimasi Trumpo ir Xi pokalbio."
     },
     {
       "when": "12-15/16",
-      "text": "Tikėtini Rusijos ir Ukrainos belaisvių mainai."
+      "text": "Planuojami Rusijos ir Ukrainos belaisvių mainai."
     },
     {
-      "when": "12-16",
-      "text": "ES vadovų vakarienė su Modi Briuselyje."
+      "when": "12-15/17",
+      "text": "Lietuvoje antradienį sniegą keis šlapdriba. Vakare ir trečiadienį galima lyjanti šalta dulksna."
     },
     {
       "when": "12-17",
-      "text": "ECB sprendimas dėl palūkanų."
+      "text": "ECB sprendimas dėl palūkanų. Tikimasi 2,75 %."
+    },
+    {
+      "when": "12-31",
+      "text": "Prasideda pirmosios švenčių paliaubos Ukrainoje."
+    },
+    {
+      "when": "01-01",
+      "text": "Lietuva pradeda pirmininkauti ES Tarybai."
     }
   ],
   "unverified": [
-    "Seimo galutinio 2027 m. biudžeto balsavimo data. Finansų ministerija nurodo gruodžio 22 d., bet naujesnio patvirtinimo neradome.",
-    "Brent kaina penktadienį apie 83,80 USD. Tik vienas agreguotas šaltinis, neoficialu.",
-    "Kyivo sprogimo įtariamojo tapatybė ir ryšiai su Rusija. Tik vienas šaltinis, tyrimas tęsiasi."
+    "Sprogimai Serbijos sprogmenų gamykloje „Prva Iskra“ Bariče gruodžio 12 d. Mažiausiai 7 žuvę, daugiau nei 1 300 sužeistų. Duomenys tik iš LRT, kitų šaltinių rasti nepavyko.",
+    "Kalėdų paliaubos gruodžio 24–26 d. Rusija jų viešai nepatvirtino.",
+    "VERT: visuomeninė elektra nuo sausio brangs 5,5 ct. Radau tik pavadinimą, detalių nepatikrinau.",
+    "Valstybės 2027 m. biudžeto galutinio balsavimo data. Finansų ministerijos pranešimas nurodo gruodžio 22 d., bet kito patvirtinimo nėra.",
+    "Nano Banana 3 ir „Interoperable Context“ pranešimai gruodžio 8–9 d. Šaltinis tik santraukų puslapis."
   ],
   "sources": [
     {
       "group": "Pasaulis",
       "links": [
         {
-          "title": "Euronews, ES derybos atšauktos",
-          "url": "https://www.euronews.com/2026/12/10/costa-cancels-key-eu-budget-talks-in-summit-after-caretaker-spanish-pm-sanchez-seeks-delay"
+          "title": "Kyiv Independent, paliaubos",
+          "url": "https://kyivindependent.com/putin-agreed-to-holiday-ceasefire-over-new-year-and-orthodox-christmas-trump-says-despite-russias-repeated-truce-violations/"
         },
         {
-          "title": "Al Jazeera, ES derybos nukeltos",
-          "url": "https://aljazeera.com/news/2026/12/10/eu-delays-budget-talks-to-january-as-spain-unable-to-negotiate"
+          "title": "The Star, paliaubos",
+          "url": "https://www.thestar.com.my/news/world/2026/12/12/russia039s-putin-agrees-to-a-holiday-ceasefire-in-ukraine"
         },
         {
-          "title": "Eurointegration, viršūnių susitikimas atidėtas",
-          "url": "https://www.eurointegration.com.ua/eng/news/2026/12/10/7251838/"
+          "title": "Liga, Zelenskis ir Trumpas",
+          "url": "https://news.liga.net/en/politics/news/zelenskyy-and-trump-spoke-by-phone"
         },
         {
-          "title": "ITV, smūgis autobusui",
-          "url": "https://www.itv.com/news/2026-12-11/russian-strike-on-a-bus-in-southeastern-ukraine-kills-20"
+          "title": "Al Jazeera, Eisenkotas",
+          "url": "https://www.aljazeera.com/news/2026/12/10/netanyahu-out-eisenkot-in-what-changes-for-iran"
         },
         {
-          "title": "CBS, paliaubos",
-          "url": "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/"
+          "title": "Business Today, Xi G20",
+          "url": "https://www.businesstoday.com.my/2026/12/11/china-confirms-xis-attendance-to-g20-summit-in-miami/"
         },
         {
-          "title": "Korea Times, paliaubos ir mainai",
-          "url": "https://koreatimes.co.kr/world/20261213/zelenskyy-renews-invitation-for-trump-to-visit-ukraine-as-holiday-ceasefires-are-set"
+          "title": "SCMP, Trumpas ir Xi",
+          "url": "https://scmp.com/news/china/diplomacy/article/3377240/what-expect-when-xi-jinping-and-donald-trump-meet-4th-time-2026"
+        },
+        {
+          "title": "Lowy, Japonija ir Kinija",
+          "url": "https://www.lowyinstitute.org/the-interpreter/when-it-comes-to-japan-china-finds-it-hard-to-think-straight"
+        },
+        {
+          "title": "United24, Serbijos kaltinimai",
+          "url": "https://united24media.com/world/serbia-charges-seven-over-alleged-smuggling-of-explosives-and-combat-drones-from-russia-into-eu-25045"
+        },
+        {
+          "title": "LBC, Serbijos kaltinimai",
+          "url": "https://www.lbc.co.uk/article/serbia-indicts-seven-for-smuggling-russian-explosives-and-drones-to-eu-5Hjdp9n_2/"
+        },
+        {
+          "title": "LRT English, Estijos siena",
+          "url": "https://www.lrt.lt/en/news-in-english/19/3141256/lithuania-sees-no-change-in-border-crossings-after-estonia-closes-russian-border-pm-says"
         }
       ]
     },
@@ -126,17 +273,49 @@
       "group": "Lietuva",
       "links": [
         {
-          "title": "LRT, Baltijos premjerai Taline",
+          "title": "LRT, sniegas",
+          "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3143011/lietuvoje-kai-kur-prisnigo-net-20-centimetru-bet-sinoptike-jau-zada-oru-permainas"
+        },
+        {
+          "title": "LRT, VSD rekomendacijos",
+          "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3142184/vsd-ekspertai-parenge-rekomendacijas-lietuvos-gynybos-pramones-imonems"
+        },
+        {
+          "title": "LRT, NKVC ir Telegram",
+          "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3141434/nkvc-rusijos-ir-baltarusijos-zvalgybos-telegram-kviecia-rinkti-duomenis-apie-kariuomene"
+        },
+        {
+          "title": "LRT, Serbija",
+          "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3142137/premjeras-lietuva-svarstytu-pagalba-sprogimu-sukrestai-serbijai-jei-si-to-paprasytu"
+        },
+        {
+          "title": "LRT, Gedimino kalno keltuvas",
+          "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3143014/muziejus-atidejus-gedimino-kalno-keltuvo-rekonstrukcija-jis-veiktu-tik-2032-m"
+        },
+        {
+          "title": "LRT English, Baltijos premjerai",
           "url": "https://www.lrt.lt/en/news-in-english/19/3141058/lithuanian-pm-to-meet-baltic-counterparts-in-tallinn-for-security-talks"
         },
         {
-          "title": "LRT, Taivano klausimas",
-          "url": "https://www.lrt.lt/en/news-in-english/19/3140401/lrt-english-newsletter-taiwan-thread-unravels"
+          "title": "LRT English, ES pirmininkavimas",
+          "url": "https://www.lrt.lt/en/news-in-english/19/3140295/eu-security-and-ukraine-s-accession-to-top-lithuania-s-2027-presidency-agenda"
+        },
+        {
+          "title": "LRT English, Orlen",
+          "url": "https://www.lrt.lt/en/news-in-english/19/3139106/orlen-lietuva-chief-says-windfall-tax-could-threaten-solvency-lead-to-mass-layoffs"
+        },
+        {
+          "title": "LRT, neapykantos nusikaltimai",
+          "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3141408/tyrejas-pastaruoju-metu-lietuvoje-registruojama-daugiau-neapykantos-nusikaltimu"
+        },
+        {
+          "title": "LRT English, Kauno bomba",
+          "url": "https://www.lrt.lt/en/news-in-english/19/3141212/unexploded-aerial-bomb-found-at-construction-site-in-kaunas"
         }
       ]
     },
     {
-      "group": "Namų ūkiui ir rinkos",
+      "group": "Namų ūkiui",
       "links": [
         {
           "title": "MarketPulse, ECB",
@@ -147,8 +326,25 @@
           "url": "https://www.mufgresearch.com/macro/european-macro-11-december-2026/"
         },
         {
-          "title": "La Nación, JAV indeksai",
-          "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+          "title": "Al Jazeera, Fed",
+          "url": "https://www.aljazeera.com/news/2026/12/10/why-is-the-us-fed-raising-interest-rates-and-will-it-curb-inflation"
+        },
+        {
+          "title": "Foreign Policy, Fed",
+          "url": "https://foreignpolicy.com/2026/12/09/federal-reserve-raises-interest-rates-trump-kevin-warsh-inflation/"
+        }
+      ]
+    },
+    {
+      "group": "Rinkos",
+      "links": [
+        {
+          "title": "ADN, AP rinkos",
+          "url": "https://www.adn.com/business-economy/2026/12/11/stocks-hold-steadier-as-oil-prices-ease-and-ai-stocks-stop-selling-off-at-least-for-now/"
+        },
+        {
+          "title": "Korea Times, Volstritas",
+          "url": "https://koreatimes.co.kr/world/20261212/wall-st-bounces-back-as-oil-price-slump-powers-ai-recovery"
         }
       ]
     },
@@ -156,8 +352,12 @@
       "group": "AI ir technologijos",
       "links": [
         {
-          "title": "Writingmate, savaitės AI apžvalga",
-          "url": "https://writingmate.ai/blog/ai-news-week-of-2026-12-08"
+          "title": "TechCrunch, Nscale",
+          "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/"
+        },
+        {
+          "title": "Techzine, Nscale",
+          "url": "https://www.techzine.eu/news/infrastructure/146503/nscale-unable-to-secure-funding-for-anthropic-data-center/"
         }
       ]
     }
