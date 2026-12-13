@@ -7,10 +7,26 @@ The workflow gives you TODAY (Europe/Vilnius date, YYYY-MM-DD). Write exactly on
 ## 1. Mode
 - If TODAY is a Saturday: `"kind": "weekly"`, `"title": "Savaitės naujienos"`, cover the last 7 days.
 - Otherwise: `"kind": "daily"`, `"title": "Dienos naujienos"`, cover the time since the previous issue, normally the last 24 hours.
-- Read the most recent file in `issues/` first. Do not repeat its stories unless there is a real new development; then say what changed.
+- If `issues/<TODAY>.json` already exists, it is an earlier draft: ignore its content and write the whole issue again from fresh research.
+- Read the most recent issue dated BEFORE today. Do not repeat its stories unless there is a real new development; then say what changed.
 
 ## 2. Research
-Use WebSearch and WebFetch. Run at least 40 searches.
+Use WebSearch and WebFetch. Make at least 40 research calls before you write the file, and keep count.
+
+The Guardian is the main source for world news. Start by opening these pages with WebFetch and listing every story from the date window:
+- https://www.theguardian.com/world
+- https://www.theguardian.com/world/europe-news
+- https://www.theguardian.com/world/ukraine
+- https://www.theguardian.com/world/middleeast
+- https://www.theguardian.com/us-news
+- https://www.theguardian.com/world/asia
+- https://www.theguardian.com/world/africa
+- https://www.theguardian.com/world/americas
+- https://www.theguardian.com/environment
+- https://www.theguardian.com/business
+- https://www.theguardian.com/technology
+Open the individual articles you use. Confirm big claims with a second outlet such as Reuters, AP, BBC or LRT.
+For Lithuania, open https://www.lrt.lt/en/news-in-english and https://www.lrt.lt/naujienos/lietuvoje.
 First catch the biggest headlines so nothing major is missed: search "top world news today", "Reuters", "AP news" with today's date. Leader changes, ceasefires, wars, elections, disasters and central bank decisions must never be missed.
 
 Cover:

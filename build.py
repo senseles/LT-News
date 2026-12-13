@@ -266,8 +266,17 @@ if __name__ == "__main__":
     try:
         if len(sys.argv) == 3 and sys.argv[1] == "--check":
             f = pathlib.Path(sys.argv[2])
-            validate(json.loads(f.read_text(encoding="utf-8")), f)
-            print(f"ok {f}")
+            issue = json.loads(f.read_text(encoding="utf-8"))
+            validate(issue, f)
+            # New issues must be full: these minimums apply to --check only, not to old issues.
+            items = {s["title"]: len(s.get("items", [])) for s in issue["sections"]}
+            total = sum(items.values())
+            weekly = issue["kind"] == "weekly"
+            need(total >= (40 if weekly else 30), f"only {total} items, need at least {40 if weekly else 30}: {items}")
+            need(items.get("Pasaulis", 0) >= (12 if weekly else 10), f"Pasaulis has {items.get('Pasaulis', 0)} items, need at least {12 if weekly else 10}")
+            need(items.get("Lietuva", 0) >= 6, f"Lietuva has {items.get('Lietuva', 0)} items, need at least 6")
+            need(len(issue["top"]) >= 7, "top needs 7 headlines")
+            print(f"ok {f}: {total} items {items}")
         else:
             build()
     except (IssueError, ValueError, KeyError) as e:
