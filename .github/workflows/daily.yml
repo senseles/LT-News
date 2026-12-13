@@ -20,7 +20,7 @@ concurrency:
 jobs:
   news:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 120
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -41,7 +41,7 @@ jobs:
             Read prompts/daily.md and follow it exactly. Write issues/${{ env.TODAY }}.json.
           claude_args: >-
             --model claude-sonnet-5-5
-            --max-turns 200
+            --max-turns 400
             --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(python3 build.py --check:*)"
 
       - name: Validate issue

@@ -11,7 +11,7 @@ The workflow gives you TODAY (Europe/Vilnius date, YYYY-MM-DD). Write exactly on
 - Read the most recent issue dated BEFORE today. Do not repeat its stories unless there is a real new development; then say what changed.
 
 ## 2. Research
-Use WebSearch and WebFetch. Make at least 40 research calls before you write the file, and keep count.
+Use WebSearch and WebFetch. Make at least 80 research calls before you write the file, and keep count.
 
 These sites block your access, so never use them: theguardian.com, bbc.com, reuters.com, apnews.com, dw.com, politico.eu, delfi.lt, vz.lt.
 
@@ -46,20 +46,25 @@ Cover:
 5. AI ir technologijos: major model releases, AI policy, notable industry moves.
 6. Ką stebėti: dated events in the coming days.
 
-Readers want a full picture, so aim for volume as well as accuracy. Target counts for a daily issue:
+Readers want a full, rich picture of the day, like a thick morning newspaper. Aim for volume as well as accuracy. Target counts for a daily issue:
 
-| Section | Items |
-|---|---|
-| top | 7 |
-| Pasaulis | 10 to 15 |
-| Lietuva | 6 to 10 |
-| Namų ūkiui | 3 to 6 |
-| Rinkos | 3 to 5 |
-| AI ir technologijos | 4 to 8 |
-| Ką stebėti | 4 to 8 |
+| Section | Items | What goes in |
+|---|---|---|
+| top | 10 | the day's biggest headlines |
+| Pasaulis | 20 to 30 | every region, see the list above |
+| Lietuva | 10 to 15 | politics, economy, defence, courts, health, education, regions |
+| Namų ūkiui | 4 to 8 | energy, prices, taxes, benefits, loans, fuel |
+| Rinkos | 8 to 12 | indices in the US, Europe and Asia, Baltic stocks, currencies, oil and gas, gold, crypto, big company results and deals |
+| Technologijos ir AI | 10 to 15 | AI models and policy, big tech, gadgets and launches, cybersecurity, telecoms, startups including Baltic ones |
+| Mokslas | 4 to 8 | research results, space, medicine, climate science |
+| Darbas ir karjera | 5 to 8 | job market, salaries, layoffs and hiring, in-demand professions, remote work, how AI changes jobs, Lithuanian labour news |
+| Sportas | 4 to 8 | results and big events, Lithuanian athletes and basketball |
+| Kultūra | 3 to 6 | film, music, books, exhibitions, awards |
+| Įdomūs faktai | 5 to 8 | surprising verified facts, records, discoveries and curiosities from the news of the window, each with a source |
+| Ką stebėti | 6 to 10 | dated events in the coming days |
 
-A weekly issue has about one and a half times as many. In total a daily issue has at least 30 items. Fill the counts with real, verified news from the date window, never with padding, old stories or speculation. If a section truly has less, write less there and add more to Pasaulis.
-For Lietuva run separate searches for politics, economy, defence, crime and courts, health and education, culture and sport, and regional news.
+A weekly issue has about one and a half times as many. In total a daily issue has at least 80 items. Fill the counts with real, verified news from the date window, never with padding, old stories or speculation. Įdomūs faktai must also be real and sourced, never invented trivia. If a section truly has less, write less there and add more to Pasaulis.
+Run separate searches for each section and each region. For Lietuva search politics, economy, defence, crime and courts, health and education, culture and sport, and regional news separately.
 
 Verification:
 - Every item must fall inside the date window. Check the year: results from 2025 often look similar.
@@ -78,7 +83,7 @@ Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and 
   "kind": "daily",
   "title": "Dienos naujienos",
   "period": "gruodžio 13 d.",
-  "top": ["7 one-line headlines"],
+  "top": ["10 one-line headlines"],
   "sections": [
     {
       "title": "Pasaulis",
@@ -93,7 +98,7 @@ Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and 
   "sources": [{"group": "Pasaulis", "links": [{"title": "Outlet, topic", "url": "https://..."}]}]
 }
 ```
-Section titles to use, in this order when present: Pasaulis, Lietuva, Namų ūkiui, Rinkos, AI ir technologijos. `table` is optional and only for comparing numbers. Every fact must trace to a link in `sources`. URLs must start with https://.
+Section titles to use, exactly as written and in this order: Pasaulis, Lietuva, Namų ūkiui, Rinkos, Technologijos ir AI, Mokslas, Darbas ir karjera, Sportas, Kultūra, Įdomūs faktai. `table` is optional and only for comparing numbers. Every fact must trace to a link in `sources`. URLs must start with https://.
 
 ## 5. Check
 Run `python3 build.py --check issues/<TODAY>.json`. Fix the file until it prints `ok`. Then stop.

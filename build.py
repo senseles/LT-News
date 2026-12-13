@@ -44,7 +44,7 @@ def validate(issue, filename):
     need(is_str(issue.get("title")), "title missing")
     need(is_str(issue.get("period")), "period missing")
     top = issue.get("top")
-    need(isinstance(top, list) and 3 <= len(top) <= 9 and all(is_str(t) for t in top), "top must be 3-9 strings")
+    need(isinstance(top, list) and 3 <= len(top) <= 12 and all(is_str(t) for t in top), "top must be 3-12 strings")
     sections = issue.get("sections")
     need(isinstance(sections, list) and sections, "sections must be a non-empty list")
     for s in sections:
@@ -132,6 +132,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius
 .sub{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;display:grid;gap:10px}
 .sub code{font-family:var(--mono);font-size:14px;background:var(--accent-soft);padding:2px 6px;border-radius:4px;word-break:break-all}
 .btn{font:inherit;font-size:15px;background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:6px 14px;cursor:pointer;justify-self:start}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{font-size:15px;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface)}.toc a:hover,.toc a:focus-visible{border-color:var(--accent);color:var(--accent)}.toc span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+section{scroll-margin-top:12px}
 footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
 """
 
@@ -180,8 +182,10 @@ def render_issue(issue, is_latest):
          f'<h1>{escape(issue["title"])}, {escape(issue["period"])}</h1></header>']
     h.append('<section class="top"><h2>Trumpai</h2><ol>' +
              "".join(f"<li>{escape(t)}</li>" for t in issue["top"]) + "</ol></section>")
-    for s in issue["sections"]:
-        h.append(f'<section><h2>{escape(s["title"])}</h2>')
+    toc = [(f"s{n}", s["title"], len(s.get("items", []))) for n, s in enumerate(issue["sections"])]
+    h.append('<nav class="toc">' + "".join(f'<a href="#{a}">{escape(t)} <span>{c}</span></a>' for a, t, c in toc) + "</nav>")
+    for n, s in enumerate(issue["sections"]):
+        h.append(f'<section id="s{n}"><h2>{escape(s["title"])}</h2>')
         if "table" in s:
             t = s["table"]
             cap = f"<caption>{escape(t['caption'])}</caption>" if t.get("caption") else ""
@@ -272,10 +276,11 @@ if __name__ == "__main__":
             items = {s["title"]: len(s.get("items", [])) for s in issue["sections"]}
             total = sum(items.values())
             weekly = issue["kind"] == "weekly"
-            need(total >= (40 if weekly else 30), f"only {total} items, need at least {40 if weekly else 30}: {items}")
-            need(items.get("Pasaulis", 0) >= (12 if weekly else 10), f"Pasaulis has {items.get('Pasaulis', 0)} items, need at least {12 if weekly else 10}")
-            need(items.get("Lietuva", 0) >= 6, f"Lietuva has {items.get('Lietuva', 0)} items, need at least 6")
-            need(len(issue["top"]) >= 7, "top needs 7 headlines")
+            mins = {"Pasaulis": 20, "Lietuva": 10, "Rinkos": 6, "Technologijos ir AI": 8, "Įdomūs faktai": 4}
+            need(total >= (110 if weekly else 75), f"only {total} items, need at least {110 if weekly else 75}: {items}")
+            for name, n in mins.items():
+                need(items.get(name, 0) >= n, f"{name} has {items.get(name, 0)} items, need at least {n}")
+            need(len(issue["top"]) >= 8, "top needs at least 8 headlines")
             print(f"ok {f}: {total} items {items}")
         else:
             build()
