@@ -4,6 +4,9 @@ on:
   schedule:
     # 05:07 UTC = 07:07 Vilnius in winter, 08:07 in summer
     - cron: "7 5 * * *"
+    # backups in case GitHub drops a scheduled run; they skip if the issue exists
+    - cron: "41 5 * * *"
+    - cron: "23 6 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -30,8 +33,13 @@ jobs:
       - name: Set date
         run: echo "TODAY=$(TZ=Europe/Vilnius date +%F)" >> "$GITHUB_ENV"
 
+      - name: Skip if today's issue exists
+        id: done
+        run: |
+          if [ "${{ github.event_name }}" = schedule ] && [ -f "issues/${TODAY}.json" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+
       - name: Write issue with Claude
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -46,12 +54,12 @@ jobs:
 
       - name: Check issue (pass 1)
         id: check1
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         continue-on-error: true
         run: python3 build.py --check "issues/${TODAY}.json" > check.txt 2>&1 || { cat check.txt; exit 1; }
 
       - name: Expand issue with Claude (pass 2)
-        if: github.event_name != 'push' && steps.check1.outcome == 'failure'
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true' && steps.check1.outcome == 'failure'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -68,12 +76,12 @@ jobs:
 
       - name: Check issue (pass 2)
         id: check2
-        if: github.event_name != 'push' && steps.check1.outcome == 'failure'
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true' && steps.check1.outcome == 'failure'
         continue-on-error: true
         run: python3 build.py --check "issues/${TODAY}.json" > check.txt 2>&1 || { cat check.txt; exit 1; }
 
       - name: Expand issue with Claude (pass 3)
-        if: github.event_name != 'push' && steps.check2.outcome == 'failure'
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true' && steps.check2.outcome == 'failure'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -88,11 +96,11 @@ jobs:
             --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(python3 build.py --check:*)"
 
       - name: Validate issue
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: python3 build.py --check "issues/${TODAY}.json"
 
       - name: Commit issue
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
