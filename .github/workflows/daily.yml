@@ -38,6 +38,14 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = schedule ] && [ -f "issues/${TODAY}.json" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
 
+      - name: Download feeds
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        env:
+          GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
+        run: |
+          HOURS=36; [ "$(TZ=Europe/Vilnius date +%u)" = 6 ] && HOURS=170
+          python3 fetch_feeds.py "$HOURS"
+
       - name: Write issue with Claude
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         uses: anthropics/claude-code-action@v1

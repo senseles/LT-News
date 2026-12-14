@@ -11,9 +11,15 @@ The workflow gives you TODAY (Europe/Vilnius date, YYYY-MM-DD). Write exactly on
 - Read the most recent issue dated BEFORE today. Do not repeat its stories unless there is a real new development; then say what changed.
 
 ## 2. Research
+First read `prompts/saltiniai.md`: it lists the preferred outlets in priority order. Prefer higher outlets when several cover the same story, and use them for the item `url`.
+Then read `feeds.md`. The workflow downloaded it just before you started. It holds recent headlines, summaries and links from outlets that block your WebFetch, such as The Guardian, Reuters, The Economist, BBC and Verslo žinios. Each line is `time | title | summary | link`.
+- Go through every story in feeds.md and decide which belong in the issue.
+- Guardian entries include the start of the article body. Treat that as the article text: you may state facts from it and use its link as the item `url`.
+- Reuters links in feeds.md are Google News redirects. Never use them as a url. Find the reuters.com article address with WebSearch, or use another outlet's article.
+- For other feed entries, the summary is only a lead. Confirm the facts in an article you can open, then use the preferred outlet's link as `url`.
 Use WebSearch and WebFetch. Make at least 80 research calls before you write the file, and keep count.
 
-These sites block your access, so never use them: theguardian.com, bbc.com, reuters.com, apnews.com, dw.com, politico.eu, delfi.lt, vz.lt.
+These sites block WebFetch, so never try to open them: theguardian.com, bbc.com, reuters.com, economist.com, apnews.com, dw.com, politico.eu, delfi.lt, vz.lt, lrytas.lt, 15min.lt. Use their stories through feeds.md and their links as described above.
 
 For world news, start by opening these section pages with WebFetch and listing every story from the date window:
 - https://www.aljazeera.com/news/
