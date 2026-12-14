@@ -67,7 +67,7 @@ jobs:
           prompt: |
             TODAY=${{ env.TODAY }}
             The file issues/${{ env.TODAY }}.json failed the quality check. Read check.txt for the exact error, then read prompts/daily.md for the rules.
-            Do more research and ADD real, verified items from the date window until every section meets its target count. Keep all existing good items. Do not remove items to make it pass.
+            Do more research and ADD real, verified items from the date window until every section meets its target count. If items lack url, open their articles and add the direct link. Keep all existing good items. Do not remove items to make it pass.
             Work section by section with Edit, so no single write gets too large. Run python3 build.py --check issues/${{ env.TODAY }}.json after each section. Stop only when it prints ok.
           claude_args: >-
             --model claude-sonnet-5-5
@@ -89,7 +89,7 @@ jobs:
           prompt: |
             TODAY=${{ env.TODAY }}
             The file issues/${{ env.TODAY }}.json still fails the quality check. Read check.txt for the exact error and prompts/daily.md for the rules.
-            Research the sections that are short and ADD real, verified items until the check prints ok. Work section by section with Edit.
+            Research the sections that are short and ADD real, verified items, and add any missing item url, until the check prints ok. Work section by section with Edit.
           claude_args: >-
             --model claude-sonnet-5-5
             --max-turns 300

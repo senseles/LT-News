@@ -6,6 +6,7 @@ Usage:
   python3 build.py --check F  validate one issue file and exit
 """
 import json
+import urllib.parse
 import pathlib
 import sys
 from datetime import datetime, timezone
@@ -56,6 +57,7 @@ def validate(issue, filename):
             need(is_str(it.get("text")), f"item text missing in {s['title']}")
             for k in ("label", "why", "opinion"):
                 need(k not in it or is_str(it[k]), f"{k} must be a non-empty string")
+            need("url" not in it or (is_str(it["url"]) and it["url"].startswith("https://")), f"item url must start with https://: {it.get('url')}")
         if "table" in s:
             t = s["table"]
             need(isinstance(t.get("head"), list) and isinstance(t.get("rows"), list), "table needs head and rows")
@@ -109,6 +111,8 @@ ul,ol{margin:0;padding-left:20px;display:grid;gap:10px}
 li::marker{color:var(--accent)}
 b{font-weight:600}
 .why{display:block;color:var(--muted);font-size:15px}
+.more{display:block;width:fit-content;font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;margin-top:2px}
+.more:hover{text-decoration:underline}
 .top{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
 .top li::marker{font-family:var(--mono)}
 .tbl{overflow-x:auto;margin:4px 0 14px}
@@ -172,6 +176,10 @@ def render_item(it):
         parts.append(f' <span class="opinion">Mano vertinimas</span>{escape(it["opinion"])}')
     if "why" in it:
         parts.append(f'<span class="why">{escape(it["why"])}</span>')
+    if "url" in it:
+        host = urllib.parse.urlsplit(it["url"]).hostname or ""
+        host = host.removeprefix("www.")
+        parts.append(f'<a class="more" href="{escape(it["url"])}" target="_blank" rel="noopener">Skaityti daugiau: {escape(host)} →</a>')
     return "<li>" + "".join(parts) + "</li>"
 
 
@@ -280,6 +288,8 @@ if __name__ == "__main__":
             need(total >= (110 if weekly else 75), f"only {total} items, need at least {110 if weekly else 75}: {items}")
             for name, n in mins.items():
                 need(items.get(name, 0) >= n, f"{name} has {items.get(name, 0)} items, need at least {n}")
+            nourl = [s["title"] for s in issue["sections"] for it in s.get("items", []) if "url" not in it]
+            need(not nourl, f"{len(nourl)} items have no url, every item needs a link to its main article: {sorted(set(nourl))}")
             need(len(issue["top"]) >= 8, "top needs at least 8 headlines")
             print(f"ok {f}: {total} items {items}")
         else:

@@ -88,7 +88,7 @@ Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and 
     {
       "title": "Pasaulis",
       "items": [
-        {"label": "optional short topic", "text": "the facts", "why": "optional one line on why it matters", "opinion": "optional forecast, shown as Mano vertinimas"}
+        {"label": "optional short topic", "text": "the facts", "why": "optional one line on why it matters", "opinion": "optional forecast, shown as Mano vertinimas", "url": "https://link to the main article for this item"}
       ],
       "table": {"caption": "optional", "head": ["A", "B"], "rows": [["1", "2"]]}
     }
@@ -99,6 +99,7 @@ Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and 
 }
 ```
 Section titles to use, exactly as written and in this order: Pasaulis, Lietuva, Namų ūkiui, Rinkos, Technologijos ir AI, Mokslas, Darbas ir karjera, Sportas, Kultūra, Įdomūs faktai. `table` is optional and only for comparing numbers. Every fact must trace to a link in `sources`. URLs must start with https://.
+Every item needs `url`: the direct link to the article you opened for that item, not a section or home page. Readers click it to read more. Prefer an open outlet the reader can read without a paywall.
 
 ## 5. Check
 Write the file section by section: create it with the first sections, then add each further section with Edit, so no single write gets too large. Run `python3 build.py --check issues/<TODAY>.json` after each section. You are not done until it prints `ok`. Then stop.
