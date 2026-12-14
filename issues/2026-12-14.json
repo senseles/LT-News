@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-14",
+  "kind": "daily",
+  "title": "Dienos naujienos",
+  "period": "gruodžio 13–14 d.",
+  "top": [
+    "Majamyje vyksta G20. Putinas dalyvauja per nuotolį, Zelenskis nekviestas.",
+    "Šiaurės vakarų Kinijoje Gansu provincijoje žemės drebėjimas nusinešė bent 39 gyvybes. Vėliau valstybinė žiniasklaida minėjo 61.",
+    "Iranas teigia smogęs JAV bazei Kuveite. Trumpas kalba apie galimą puolimą.",
+    "Serbijoje po sprogimų gamykloje žuvo 13–14 žmonių. Skelbiamas trijų dienų gedulas.",
+    "Izraelio vyriausybė tvirtina valstybinę komisiją 2023 m. spalio 7 d. išpuoliui tirti.",
+    "Rusija per naktį paleido 105 dronus į Ukrainą. Trumpas skelbia šventines paliaubas, Maskva jų nepriima.",
+    "Indijoje po sprogimo anglies kasykloje įstrigę apie 40 šachtininkų.",
+    "Prancūzijos žalieji palaikė Mélenchoną prezidento rinkimuose.",
+    "ECB ketvirtadienį turėtų kelti palūkanas iki 2,75 %.",
+    "Lietuvoje sniegą keis lietus. Pirmadienio rytą be elektros buvo apie 13 tūkst. vartotojų."
+  ],
+  "sections": [
+    {
+      "title": "Pasaulis",
+      "items": [
+        {"label": "G20 Majamyje", "text": "G20 vadovų susitikimas Majamyje vyksta gruodžio 14–15 d. Putinas jungiasi vaizdo ryšiu. Rusijos delegaciją Majamyje veda Lavrovas. Ukraina nekviesta.", "why": "Trumpas rengia susitikimą, kuriame Rusija dalyvauja, o Kyjivas ne.", "opinion": "Susitikime greičiausiai dominuos dvišaliai pokalbiai, o ne bendra deklaracija."},
+        {"label": "ES ir Kinija", "text": "Ursula von der Leyen ir Antonio Costa prašo Xi Jinpingo konkrečių prekybos rezultatų. Prekybos paliaubos lieka trapios."},
+        {"label": "Dirbtinis intelektas G20", "text": "Australijos premjeras Albanese susitinka su dirbtinio intelekto bendrovių vadovais, tarp jų su Anthropic vadovu. Jis siekia žmogaus priežiūros ir atsakomybės už DI vykdomas kibernetines atakas."},
+        {"label": "Iranas ir Kuveitas", "text": "Irano Islamo revoliucijos sargybiniai teigia smogę Kuveito Ali al Salemo aviacijos bazei. Pasak jų, taikinys buvo JAV dronų centras. Kuveito kariuomenė sako naikinanti atskriejančius dronus. Trumpas pareiškė, kad JAV gali pereiti prie puolimo ir viską baigti."},
+        {"label": "Hormuzas", "text": "Irano sargybiniai anksčiau skelbė, kad tanklaiviai užplaukė ant minų Hormuzo sąsiauryje. Times of Israel praneša apie nežinomą sviedinį, kuris trenkė tanklaiviui prie Omano. Nepriklausomo patvirtinimo nėra."},
+        {"label": "Jemenas", "text": "Husiai paleido keturias raketas į Marebo provinciją. Tai nurodo Al Jazeera tiesioginė transliacija."},
+        {"label": "Saudo Arabija", "text": "Trumpas žurnalistams G20 susitikime sakė tikįs, kad Saudo Arabija prisijungs prie Abraomo susitarimų, tikėtina greitai. Pasak Times of Israel, jis nesiejo to viešai su civiline branduoline sutartimi."},
+        {"label": "Kinija", "text": "Gansu provincijoje, Huining apskrityje, gruodžio 14 d. 5.13 val. vietos laiku įvyko žemės drebėjimas. Kinijos duomenimis, jo stipris 5,8, JAV geologijos tarnybos 5,4. Al Jazeera nurodė bent 39 žuvusiuosius. Vėliau valstybinė žiniasklaida pranešė apie 61. Po griuvėsiais liko dar apie 41 žmogus. Gelbėjimą stabdo sniegas ir šaltis."},
+        {"label": "Serbija", "text": "Po sprogimų sprogmenų gamykloje Baričiuje žuvo 13–14 žmonių, sužeista daugiau nei 1 700. Serbija skelbia trijų dienų gedulą. Kyiv Independent teigia, kad gruodžio 13 d. rasti dar trys kūnai. Gaisrai suvaldyti."},
+        {"label": "Indija", "text": "Po sprogimo anglies kasykloje Indijoje manoma, kad įstrigo apie 40 šachtininkų. Gelbėjimo darbai tęsiasi. Aukų skaičius kol kas nežinomas."},
+        {"label": "Izraelis", "text": "Premjeras Gadi Eisenkotas teigia, kad vyriausybė pirmadienį patvirtins valstybinę komisiją 2023 m. spalio 7 d. išpuoliui tirti. Komisijos pirmininką ir narius skirs Aukščiausiojo Teismo pirmininkas. Eisenkotas taip pat kviečia ES atsisakyti planuotų sankcijų Izraeliui."},
+        {"label": "Izraelio diplomatija", "text": "Naujasis užsienio reikalų ministras Yairas Lapidas pavadino padėtį didžiausia diplomatine krize Izraelio istorijoje. Jis sako, kad žmonių kančia Gazoje nesaugo Izraelio. Pasak Euronews, Izraelis ruošiasi grąžinti ambasadorių į Ispaniją. Eisenkotas JAV ambasadoriumi skiria Roną Prosorą po to, kai pasitraukė Netanyahu paskirtas Leiteris."},
+        {"label": "Izraelio protestai", "text": "Tel Avive dešinieji protestuotojai penkias valandas blokavo greitkelį, sulaikyti 32 žmonės. Kitą dieną sulaikyti dar 16. Netanyahu žada kovoti su vyriausybe be smurto."},
+        {"label": "Gaza", "text": "Gazos civilinė gynyba praneša, kad sekmadienį per Izraelio smūgius žuvo septyni palestiniečiai, tarp jų vaikas. Ugnies nutraukimas galioja jau metus."},
+        {"label": "Ukraina, atakos", "text": "Per parą Rusija paleido 105 dronus. Žuvo du žmonės, sužeisti 23. Rusijos smūgiai toliau daro žalą Ukrainos energetikai, kai kur nėra elektros."},
+        {"label": "Ukraina, atsakas", "text": "Ukraina smogė Taganroge. Pranešama apie gaisrą Voronežo srities chemijos gamykloje. Generalinis štabas teigia gruodžio 12 d. pataikęs į gamyklą Veliky Novgorode, gaminančią Iskander ir Kinzhal komponentus."},
+        {"label": "Paliaubos", "text": "Trumpas paskelbė paliaubas Naujųjų metų dienai ir Rusijos stačiatikių Kalėdoms, sausio 6–8 d. Maskva atmeta Kyjivo siūlymą nedelsiant nutraukti ugnį ir reikalauja Donecko bei Luhansko dalių."},
+        {"label": "Lenkija ir NATO", "text": "Lenkijos užsienio reikalų ministras Sikorskis ragina NATO numušti Rusijos raketas ir dronus virš Ukrainos. Jo žodžiais, tai būtų savigyna."},
+        {"label": "Sarmat", "text": "Putinas teigia, kad tarpžemyninė raketa Sarmat pradėjo tarnybą. Kyiv Independent primena, kad programa metų metus vėlavo, o bandymai žlugo. Teiginys nepatikrintas."},
+        {"label": "Rusijos nuostoliai", "text": "Žiniasklaidos tyrimas nustatė beveik 292 tūkst. Ukrainoje žuvusių Rusijos karių. Nuo lapkričio pabaigos pridėta 2 793 pavardės."},
+        {"label": "Prancūzija", "text": "Prancūzijos žalieji palaikė kairiųjų radikalų lyderį Jeaną Lucą Mélenchoną prezidento rinkimuose. Lyderė Marine Tondelier pasitraukė iš kovos. Cannes meras Davidas Lisnard surengė pirmą savo kampanijos mitingą."},
+        {"label": "Lenkija ir Vokietija", "text": "Sikorskis sukritikavo AfD lyderę Alice Weidel už komentarus apie Antrąjį pasaulinį karą."},
+        {"label": "Migracija", "text": "Prie Lansarotės krantų Kanarų salose išgelbėta 73 migrantai."},
+        {"label": "Australija", "text": "Australija pažymėjo metines nuo Bondi paplūdimio išpuolio. Albanese teigia, kad antisemitizmui reikia daugiau pastangų. Vėliavos nuleistos iki pusės stiebo."},
+        {"label": "Kanada", "text": "Mirė buvęs Kanados premjeras Paulas Martinas, 88 metų. Jis buvo finansų ministras 1993–2002 m. ir vienas G20 formato pradininkų."},
+        {"label": "JAV, Los Andželas", "text": "Los Andželo meru pradeda dirbti demokratinė socialistė Nithya Raman. Ji nugalėjo Karen Bass."},
+        {"label": "JAV, teismas", "text": "JAV teisėjas sustabdė Trumpo planus perplanuoti Rytų Potomako golfo aikštyną Vašingtone."},
+        {"label": "JAV, kredito kortelės", "text": "Bankai priešinasi pasiūlymui riboti kredito kortelių palūkanas JAV."},
+        {"label": "Indonezija", "text": "Indonezijoje per karinių pratybų paramos skrydį sudužo sraigtasparnis. Žuvo šeši kariai, vienas sužeistas."},
+        {"label": "Pataisa dėl Milvokio", "text": "Ankstesnėje apžvalgoje rašėme apie nušautą sargybinį Milvokio mečetėje. Policija sako, kad užpuolikas nužudė vieną žmogų ir sužeidė kitą. Pats 19 metų užpuolikas buvo nukautas ginkluoto asmens. Tapatybė viešai nepatvirtinta."}
+      ]
+    },
+    {
+      "title": "Lietuva",
+      "items": [
+        {"label": "Orai", "text": "Pirmadienį Lietuvoje ramu, vietomis rūkas ir plikledis. Temperatūra nuo 0 iki 4 laipsnių šalčio. Antradienį daug kur snigs. Trečiadienį sniegą pradės tirpdyti lietus, dieną bus 2–7 laipsniai šilumos. Likusią savaitės dalį temperatūra daugiausia liks teigiama."},
+        {"label": "Elektra", "text": "Pirmadienio rytą po gausaus sniego be elektros buvo apie 13 tūkst. vartotojų. Tai rodė ESO gedimų žemėlapis."},
+        {"label": "Tranzitas į Kaliningradą", "text": "Vidaus reikalų ministras Martynas Katelinas siūlo leisti tranzitą tik dviem maršrutais, per Medininkus ir Šalčininkus. Kirsti šalį reikėtų per 24 valandas. Seimo narys Arvydas Anušauskas laiko 24 valandas per ilgu laiku ir siūlo 5 valandas. Pradžios data nenustatyta."},
+        {"label": "Viršpelnio mokestis", "text": "Premjeras Mindaugas Sinkevičius susitiks su „Orlen“ prieš tai, kai Vyriausybė svarstys naftos įmonių viršpelnio mokestį. Gruodžio 9 d. „Orlen Lietuva“ vadovas perspėjo, kad mokestis gali kelti nemokumo grėsmę ir masinius atleidimus."},
+        {"label": "Autobuso avarija", "text": "Vokietijoje sudužo tolimojo susisiekimo autobusas. Žuvo du žmonės, sužeista apie 27. LRT nurodo maršrutą Vilnius–Paryžius, Euronews rašo apie kelionę į Hamburgą. Tarp keleivių buvo trys ukrainiečiai."},
+        {"label": "Saugumas", "text": "Britų vadovaujamo NATO aljanso generolas teigia, kad Baltijos šalis būtų galima ginti dar prieš taikant 5 straipsnį. Tai nurodo LRT."},
+        {"label": "Kaliningradas", "text": "Britų atsargos pulkininkas LRT sakė, kad NATO neplanuoja užimti Kaliningrado. Jo teigimu, regionas savaime netektų reikšmės."},
+        {"label": "Prekyba", "text": "Kalėdų mugių prekeiviai sako, kad pirkėjai skanėstams negaili pinigų. Užsieniečiai perka daug dovanų. Tai LRT verslo naujienų duomenys."},
+        {"label": "Darbo jėga", "text": "Vyriausybė 2027 m. kvotą trečiųjų šalių darbuotojams padidino iki 25 500. Tai 800 daugiau nei šiemet. Šių metų kvota išnaudota rugsėjo 7 d."},
+        {"label": "Oro gynyba", "text": "Ekonomikos ir inovacijų ministerija iš 10 pasiūlymų pasirinko tris komandas oro gynybos prototipams kurti. Tarp jų yra „Aktyvus Photonics“ ir „IT Logika“ vadovaujami konsorciumai. Kiekviena gaus 233 tūkst. eurų, sistemas reikės išbandyti per keturis mėnesius."}
+      ]
+    },
+    {
+      "title": "Namų ūkiui",
+      "items": [
+        {"label": "Degalai", "text": "Lapkričio 30 d. 95 markės benzino vidutinė kaina Lietuvoje buvo 1,68 euro už litrą. Dyzelino kaina siekė 2,13 euro. Per mėnesį benzinas atpigo nuo 1,76 euro."},
+        {"label": "Infliacija", "text": "Metinė infliacija Lietuvoje spalį siekė 6,7 %. Tai aukščiausias lygis nuo 2023 m. liepos. Lapkričio duomenų neradome."},
+        {"label": "Euribor ir ECB", "text": "Trijų mėnesių Euribor gruodžio 7 d. buvo 2,735 %. ECB gruodžio 17 d. numatomas 0,25 punkto pakėlimas. Indėlių norma tada pasiektų 2,75 %. Tai svarbu kintamų palūkanų paskolų turėtojams."},
+        {"label": "Elektros nutrūkimai", "text": "Gruodžio 12 d. dėl sniego ir plikledžio be elektros buvo likę iki 3 700 vartotojų. Pirmadienio rytą ESO žemėlapis rodė jau apie 13 tūkst. Nutrūkimų priežastis yra sniegas.", "why": "Antradienį prognozuojamas naujas snygis."},
+        {"label": "Kuras ir mokesčiai", "text": "Jei viršpelnio mokestis bus patvirtintas, jis paliestų daugiausia „Orlen Lietuva“. Premjeras anksčiau minėjo iki 70 mln. eurų įplaukų. Finansų ministerija skaičiavo iki 46 mln. eurų."}
+      ]
+    },
+    {
+      "title": "Rinkos",
+      "items": [
+        {"label": "JAV ateities sandoriai", "text": "Sekmadienį JAV akcijų ateities sandoriai kilo po nuostolingos savaitės. Tai nurodė CNBC."},
+        {"label": "ECB", "text": "Gruodžio 17 d. ECB posėdyje rinka vertina 25 baziniais punktais pakėlimo tikimybę maždaug 93 %. Indėlių norma pakiltų nuo 2,50 % iki 2,75 %. Tai penultinė Christine Lagarde spaudos konferencija ECB prezidentės poste.", "opinion": "Po šio pakėlimo ECB tikriausiai rengsis pauzei, nors MUFG laukia dar vieno pakėlimo kovą."},
+        {"label": "Euribor", "text": "Trijų mėnesių Euribor spalio 29 d. buvo 2,643 %. Lapkričio 26 d. jis siekė 2,811 %, gruodžio 7 d. 2,735 %."},
+        {"label": "Fed", "text": "Fed gruodžio 9 d. pakėlė palūkanas 0,25 punkto. Kitus pakėlimus pareigūnai pripažįsta tikėtinais. Rinka vertina sausio pakėlimo tikimybę apie 80 %."},
+        {"label": "Dirbtinio intelekto burbulas", "text": "Al Jazeera rašo, kad baimės dėl DI burbulo atslūgo, bet neišnyko. Nuotaikas pablogino „Nscale“ sustabdytas duomenų centro projektas Vakarų Virdžinijoje."},
+        {"label": "Nafta", "text": "Rinkoje liko Hormuzo rizika. Iranas teigia, kad tanklaiviai užplaukė ant minų. JAV centrinė vadovybė sako, kad pagrindiniai laivybos keliai švarūs. Brent gruodžio pradžioje buvo apie 95 USD už barelį."},
+        {"label": "Orlen", "text": "Lietuvos viršpelnio mokestis 33 % tarifu galiotų 2026 ir 2027 m. Pajamos skiriamos gynybai. Mokestis paliestų daugiausia „Orlen Lietuva“, Mažeikių naftos perdirbimo gamyklą."}
+      ]
+    },
+    {
+      "title": "Technologijos ir AI",
+      "items": [
+        {"label": "Albanese ir DI", "text": "Albanese sako, kad sparti DI plėtra yra svarbi pasaulinio kibernetinių incidentų augimo dalis. Jis susitinka su Anthropic, Google ir OpenAI vadovais G20 susitikime. Pasak jo, Australijoje išpuolių mėginama kas šešias minutes."},
+        {"label": "Anthropic rizika", "text": "Anthropic gruodžio 11 d. paskelbė, kad katastrofiškos DI rizikos nuo praėjusio vertinimo išaugo. Vertinimo detales skaitykite Al Jazeera straipsnyje."},
+        {"label": "DI burbulas", "text": "Al Jazeera analizė teigia, kad prieš 2027 m. baimės dėl DI burbulo sumažėjo, bet nedingo."},
+        {"label": "Kibernetinis saugumas", "text": "Izraelio startuolis „Kora Security“ išėjo iš šešėlio su 20 mln. dolerių pradiniu finansavimu. Jis kuria DI agentus saugumo komandoms."},
+        {"label": "Rival", "text": "Startuolis „Rival“ lapkričio 30 d. išėjo iš šešėlio su 10 mln. dolerių finansavimu. Jis kuria DI agentų spiečius."},
+        {"label": "Corma", "text": "DI kibernetinio saugumo startuolis „Corma“ lapkričio viduryje pritraukė 125 mln. dolerių. Jo vertė siekia milijardą dolerių, praėjus trims mėnesiams po produkto pristatymo."},
+        {"label": "Ukrainos dronai", "text": "Ukraina teigia pirmą kartą kovoje sėkmingai panaudojusi „Klyn“ dronų spiečių technologiją. Teiginys paremtas Ukrainos pranešimu."},
+        {"label": "Branduolinis kuras", "text": "Ukraina pradėjo projektuoti savo branduolinio kuro gamyklą. Apie tai rašo Kyiv Independent."}
+      ]
+    },
+    {
+      "title": "Mokslas",
+      "items": [
+        {"label": "Alpės", "text": "Euronews pranešė, kad Alpėse buvo karščiausias vasaros pusmetis per stebėjimų istoriją. Sniego dangos mažėja. Pranešimas datuotas gruodžio 9 d."},
+        {"label": "Terra palydovas", "text": "NASA palydovas Terra nuo gruodžio 1 d. nebesurenka mokslinių duomenų. Jis dirbo 27 metus ir stebėjo atmosferą, sausumą, vandenynus ir gyvybę."},
+        {"label": "Kuiperio juosta", "text": "NASA mokslininkai ištyrė 12 dulkių dalelių, surinktų stratosferoje. Jose rasta mineralų, susidariusių vandeniui sąveikaujant su dulkėmis. Tai rodo ledinį rezervuarą už Neptūno. Skelbta lapkričio 18 d."}
+      ]
+    },
+    {
+      "title": "Darbas ir karjera",
+      "items": [
+        {"label": "Užsienio darbuotojai", "text": "Vyriausybė 2027 m. kvotą trečiųjų šalių darbuotojams padidino iki 25 500. Verslas prašė didesnės kvotos. Šių metų kvota išnaudota rugsėjo 7 d."},
+        {"label": "Atleidimai", "text": "„Orlen Lietuva“ vadovas perspėjo, kad viršpelnio mokestis gali sukelti atleidimus. Anot kitų pranešimų, galėtų būti atleista apie 150 darbuotojų."},
+        {"label": "Jaunesnieji specialistai", "text": "„Baltic Assist“ teigia, kad jaunesniųjų specialistų samda per trejus metus sumažėjo maždaug perpus. Rutinines užduotis perima programinė įranga."},
+        {"label": "Samdymas", "text": "Pasak „Revelio Labs“, samdymo dažnis Lietuvoje spalį nukrito 0,7 procentinio punkto iki 40,7 %. Darbuotojų išėjimo dažnis pakilo iki 40,9 %."},
+        {"label": "Nedarbas", "text": "Lietuvos banko duomenimis, nedarbas pirmąjį 2026 m. pusmetį siekė 6,8 %. TVF pažymi, kad nuo 2018 m. nedarbas laikosi apie 7 %."}
+      ]
+    },
+    {
+      "title": "Sportas",
+      "items": [
+        {"label": "Krepšinis, NBA", "text": "LRT rašo, kad Matas Buzelis lemiamais momentais pelnė taškus ir blokavo metimus. „Bulls“ laimėjo dar vieną rungtynes."},
+        {"label": "G lyga", "text": "LRT pranešimu, Kasparas Jakučionis NBA G lygos rungtynėse pelnė 40 taškų. Tai jo karjeros rezultatas. Duomenų iš kito šaltinio neradome."},
+        {"label": "Žalgiris", "text": "Gruodžio 10 d. Kauno „Žalgiris“ namuose pralaimėjo „Baskonia“ 93:107. Trečiąjį kėlinį varžovai laimėjo 35 taškais. Gruodžio 4 d. Kaune su 90:109 pralaimėta Dubajaus klubui."},
+        {"label": "Futbolas", "text": "LRT praneša, kad „Manchester United“ pralaimėjo lentelės autsaideriui. Madrido „Real“ penkis kartus pramušė vidutiniokui."},
+        {"label": "Buriavimas", "text": "Lietuvos buriuotojai pasaulio taurės finale užėmė ketvirtą vietą. Pradžią sutrikdė valties gedimas."}
+      ]
+    },
+    {
+      "title": "Kultūra",
+      "items": [
+        {"label": "Teatras", "text": "Teatro profesorei Irenai Vaišytei sukako 100 metų. LRT paskelbė jos portretą."},
+        {"label": "Muzika", "text": "Vilniuje įvyko tradicinis Šv. Lucijos koncertas. Bažnyčios skliautus apšvietė tik žvakės."},
+        {"label": "Paveldas", "text": "Atnaujintas seniausios Kauno bažnyčios, Vytauto bažnyčios, interjeras."},
+        {"label": "Madridas", "text": "Madride atidaryta imersinė paroda apie Cervantesą. Ji naudoja virtualias technologijas."},
+        {"label": "Paryžius", "text": "Orsė muziejus 40 metų jubiliejų pažymėjo aštuntojo dešimtmečio stiliaus šokiais."}
+      ]
+    },
+    {
+      "title": "Įdomūs faktai",
+      "items": [
+        {"label": "Somalio avialinijos", "text": "Somalio avialinijos grįžo į dangų po 35 metų pertraukos. Reisai vyksta iš Mogadišo. Tikslas yra pagyvinti ekonomiką ir ryšius su diaspora."},
+        {"label": "Šikšnosparniai", "text": "Krokuvos savivaldybės sargybiniai išgelbėjo 160 šikšnosparnių, rastų ant balkonų."},
+        {"label": "Santos šaltyje", "text": "Budapešte per šaltį vyko labdaros renginys, kuriame dalyvavo pusnuogiai Kalėdų seneliai."},
+        {"label": "G20 pradininkas", "text": "Paulas Martinas, miręs gruodžio 13 d., kaip finansų ministras panaikino Kanados deficitą ir pasiekė penkerius metus iš eilės biudžeto perteklių."},
+        {"label": "Tigras", "text": "Indijos pareigūnai po aštuonių dienų paieškos pagaliau sugavo tigrą."}
+      ]
+    }
+  ],
+  "watch": [
+    {"when": "12-14", "text": "Izraelio vyriausybė turėtų patvirtinti valstybinę komisiją spalio 7 d. išpuoliui tirti."},
+    {"when": "12-14", "text": "G20 vadovų susitikimas Majamyje tęsiasi iki gruodžio 15 d."},
+    {"when": "12-15", "text": "Kauno „Žalgiris“ žaidžia Eurolygoje pagal tvarkaraštį."},
+    {"when": "12-16", "text": "Lietuvoje trečiadienį sniegą turėtų tirpdyti lietus. Naktį galimas lijundra."},
+    {"when": "12-17", "text": "ECB sprendimas dėl palūkanų. Rinka tikisi 0,25 punkto pakėlimo."},
+    {"when": "12-17", "text": "Puigdemontas žada pristatyti naują Katalonijos nepriklausomybės pasiūlymą."},
+    {"when": "12-21", "text": "Kitą savaitę Trumpas žada priimti Eisenkotą Mar a Lago."}
+  ],
+  "unverified": [
+    "Popiežius Leonas XIV esą paskyrė pirmuosius kardinolus, tarp jų Paryžiaus arkivyskupą. Tai randama tik viename France 24 puslapyje.",
+    "Nigerijos kandidatas Atiku Abubakaras esą išgyveno pasikėsinimą. Tai tvirtina jo partija. Nepriklausomo patvirtinimo neradome.",
+    "Tanklaivio, kurį prie Omano esą pataikė nežinomas sviedinys, incidentas paremtas viena Times of Israel žinute.",
+    "Sarmat raketos tarnybos pradžia remiasi tik Putino žodžiais.",
+    "Iranas teigia smogęs JAV dronų centrui Kuveite. Žalos ir aukų duomenų nepatvirtino nepriklausomas šaltinis."
+  ],
+  "sources": [
+    {"group": "Pasaulis", "links": [
+      {"title": "Al Jazeera, pagrindiniai pranešimai", "url": "https://www.aljazeera.com/news/"},
+      {"title": "Al Jazeera, žemės drebėjimas Kinijoje", "url": "https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39"},
+      {"title": "Al Jazeera, Irano karas tiesiogiai", "url": "https://www.aljazeera.com/news/liveblog/2026/12/14/iran-war-live-araghchi-urges-talks-houthis-fire-four-missiles-at-marib"},
+      {"title": "Local10, žemės drebėjimas Gansu", "url": "https://www.local10.com/news/world/2026/12/14/death-toll-rises-to-61-in-earthquake-that-struck-chinas-gansu-province/"},
+      {"title": "Euronews, Europa", "url": "https://www.euronews.com/news/europe"},
+      {"title": "Euronews, tarptautinės naujienos", "url": "https://www.euronews.com/news/international"},
+      {"title": "France 24, Europa", "url": "https://www.france24.com/en/europe/"},
+      {"title": "France 24, Amerika", "url": "https://www.france24.com/en/americas/"},
+      {"title": "France 24, Azijos ir Ramiojo vandenyno regionas", "url": "https://www.france24.com/en/asia-pacific/"},
+      {"title": "France 24, Artimieji Rytai", "url": "https://www.france24.com/en/middle-east/"},
+      {"title": "Kyiv Independent, pagrindinis puslapis", "url": "https://kyivindependent.com/"},
+      {"title": "Kyiv Independent, Sarmat ir paliaubos", "url": "https://kyivindependent.com/ukraine-war-latest-russias-most-powerful-missile-sarmat-enters-active-service-putin-claims/"},
+      {"title": "Times of Israel, pagrindinis puslapis", "url": "https://www.timesofisrael.com/"},
+      {"title": "Times of Israel, Bondi metinės", "url": "https://www.timesofisrael.com/australian-pm-says-more-can-be-done-on-antisemitism-ahead-of-bondi-attack-anniversary/"},
+      {"title": "Euronews, žalieji ir Mélenchonas", "url": "https://www.euronews.com/2026/12/01/green-leader-backs-hard-left-france-unbowed-candidate-jean-luc-melenchon-ahead-of-presiden"},
+      {"title": "WUSF, Milvokio mečetės apšaudymas", "url": "https://www.wusf.org/2026-12-11/milwaukee-mosque-was-targeted-in-shooting-by-a-19-year-old-gunman-authorities-say"},
+      {"title": "Fox LA, Nithya Raman inauguracija", "url": "https://www.foxla.com/news/nithya-raman-la-mayoral-inauguration-schedule-priorities-2026"},
+      {"title": "Paul Martin, biografija", "url": "https://en.wikipedia.org/wiki/Paul_Martin"},
+      {"title": "Devdiscourse, Albanese ir DI vadovai", "url": "https://www.devdiscourse.com/article/international/4019866-australia-pm-to-meet-ai-ceos-as-cyberattack-surge-threatens-economy"}
+    ]},
+    {"group": "Lietuva", "links": [
+      {"title": "LRT, naujienos Lietuvoje", "url": "https://www.lrt.lt/naujienos/lietuvoje"},
+      {"title": "LRT, orų prognozė", "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3144011/i-lietuva-atkeliauja-siltesni-orai-sniega-pamazu-keis-lietus"},
+      {"title": "LRT, tranzitas į Kaliningradą", "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3143053/anusaukas-ivertino-katelyno-siulyma-del-tranzito-i-kaliningrada-ka-jie-cia-veiks-24-val"},
+      {"title": "LRT, verslas", "url": "https://www.lrt.lt/naujienos/verslas"},
+      {"title": "LRT, pasaulyje", "url": "https://www.lrt.lt/naujienos/pasaulyje"},
+      {"title": "LRT English, užsienio darbuotojų kvota", "url": "https://www.lrt.lt/en/news-in-english/19/3140236/lithuania-s-government-raises-2027-foreign-worker-quota-to-25-500"},
+      {"title": "LRT English, oro gynybos prototipai", "url": "https://www.lrt.lt/en/news-in-english/19/3138389/lithuania-selects-three-teams-to-develop-air-defence-prototypes"},
+      {"title": "LRT English, Orlen Lietuva ir viršpelnio mokestis", "url": "https://www.lrt.lt/en/news-in-english/19/3139106/orlen-lietuva-chief-says-windfall-tax-could-threaten-solvency-lead-to-mass-layoffs"},
+      {"title": "Kyiv Independent, autobuso avarija Vokietijoje", "url": "https://kyivindependent.com/"}
+    ]},
+    {"group": "Namų ūkiui ir Rinkos", "links": [
+      {"title": "Fuel Prices EU, Lietuvos degalų kainos", "url": "https://www.fuel-prices.eu/news/lithuania-petrol-below-1-70-eur-2026-11-30/"},
+      {"title": "Trading Economics, Lietuvos infliacija", "url": "https://tradingeconomics.com/lithuania/inflation-cpi"},
+      {"title": "FXStreet, ECB peržiūra", "url": "https://www.fxstreet.com/analysis/ecb-set-to-hike-rates-one-more-time-202612091404"},
+      {"title": "Morningstar, ECB gruodžio posėdis", "url": "https://global.morningstar.com/en-gb/economy/is-ecb-done-cutting-rates-what-expect-december-2026"},
+      {"title": "MUFG, Europos makroekonomika", "url": "https://www.mufgresearch.com/macro/european-macro-11-december-2026/"},
+      {"title": "CNBC, pasaulio rinkos", "url": "https://www.cnbc.com/world/?region=world"}
+    ]},
+    {"group": "Technologijos ir AI", "links": [
+      {"title": "Al Jazeera, Anthropic rizikos vertinimas", "url": "https://www.aljazeera.com/amp/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment"},
+      {"title": "SiliconANGLE, Kora Security", "url": "https://siliconangle.com/2026/12/07/kora-security-launches-with-20m-to-build-and-run-ai-agents-for-security-teams/"},
+      {"title": "Forbes, Rival", "url": "https://www.forbes.com/sites/timkeary/2026/11/30/ai-agent-swarm-startup-rival-exits-stealth-with-10-million-in-funding/"},
+      {"title": "AI Today, Corma", "url": "https://aitoday.it/en/articles/corma-ai-cybersecurity-startup-1-billion-series-a/"}
+    ]},
+    {"group": "Mokslas, darbas, sportas, kultūra", "links": [
+      {"title": "NASA, Kuiperio juostos ledas", "url": "https://science.nasa.gov/blogs/science-news/2026/11/18/nasa-scientists-find-clues-to-ancient-ice-beyond-neptune/"},
+      {"title": "NASA, mokslo naujienos", "url": "https://science.nasa.gov/blogs/science-news"},
+      {"title": "IT Brief, Baltic Assist", "url": "https://itbrief.co.uk/story/baltic-assist-says-ai-cuts-junior-jobs-in-lithuania"},
+      {"title": "Revelio Labs, Lietuvos darbo rinka", "url": "https://www.reveliolabs.com/public-labor-statistics/lt"},
+      {"title": "LRT, sportas", "url": "https://www.lrt.lt/naujienos/sportas"},
+      {"title": "Sofascore, Baskonia ir Žalgiris", "url": "https://sofascore.com/news/baskonia-beat-zalgiris-107-93-after-a-35-point-third-quarter"},
+      {"title": "LRT, kultūra", "url": "https://www.lrt.lt/naujienos/kultura"}
+    ]}
+  ]
+}
