@@ -68,10 +68,11 @@ Readers want a full, rich picture of the day, like a thick morning newspaper. Ai
 | Darbas ir karjera | 5 to 8 | job market, salaries, layoffs and hiring, in-demand professions, remote work, how AI changes jobs, Lithuanian labour news |
 | Sportas | 4 to 8 | results and big events, Lithuanian athletes and basketball |
 | Kultūra | 3 to 6 | film, music, books, exhibitions, awards |
+| Gerosios naujienos | 4 to 6 | real positive news from the window: medical and science breakthroughs, conservation and climate wins, rescues, records, communities and people helping others, good news from Lithuania; each a verified fact with a source |
 | Įdomūs faktai | 5 to 8 | surprising verified facts, records, discoveries and curiosities from the news of the window, each with a source |
 | Ką stebėti | 6 to 10 | dated events in the coming days |
 
-A weekly issue has about one and a half times as many. In total a daily issue has at least 80 items. Fill the counts with real, verified news from the date window, never with padding, old stories or speculation. Įdomūs faktai must also be real and sourced, never invented trivia. If a section truly has less, write less there and add more to Pasaulis.
+A weekly issue has about one and a half times as many. In total a daily issue has at least 80 items. Fill the counts with real, verified news from the date window, never with padding, old stories or speculation. Įdomūs faktai must also be real and sourced, never invented trivia. Gerosios naujienos follow the same verification rules as any other section: real events from the date window, no feel-good fluff, no advertising, no recycled old stories, and no exaggerating a small study into a cure. Search for them separately, for example "good news today", "breakthrough", "rescued", "conservation success", and Lithuanian sources for local good news. If a section truly has less, write less there and add more to Pasaulis.
 Run separate searches for each section and each region. For Lietuva search politics, economy, defence, crime and courts, health and education, culture and sport, and regional news separately.
 
 Verification:
@@ -123,7 +124,7 @@ Each of the 10 `top` entries is an object with `text`, `body` and `url`. On the 
   "sources": [{"group": "Pasaulis", "links": [{"title": "Outlet, topic", "url": "https://..."}]}]
 }
 ```
-Section titles to use, exactly as written and in this order: Pasaulis, Lietuva, Namų ūkiui, Rinkos, Technologijos ir AI, Mokslas, Darbas ir karjera, Sportas, Kultūra, Įdomūs faktai. `table` is optional and only for comparing numbers. Every fact must trace to a link in `sources`. URLs must start with https://.
+Section titles to use, exactly as written and in this order: Pasaulis, Lietuva, Namų ūkiui, Rinkos, Technologijos ir AI, Mokslas, Darbas ir karjera, Sportas, Kultūra, Gerosios naujienos, Įdomūs faktai. `table` is optional and only for comparing numbers. Every fact must trace to a link in `sources`. URLs must start with https://.
 Every item needs `url`: the direct link to the article you opened for that item, not a section or home page. Readers click it to read more. Prefer an open outlet the reader can read without a paywall.
 
 ## 6. Check

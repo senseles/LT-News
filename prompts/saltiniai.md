@@ -37,6 +37,11 @@ Sąrašuose eilės tvarka yra prioritetas: pirmesnis šaltinis svarbesnis.
 3. BBC, technology
 4. CNBC, tech
 
+## Gerosios naujienos
+1. Tie patys patikimi leidiniai kaip kitose skiltyse: The Guardian, ABC News, SBS News, Reuters, BBC, LRT.
+2. Reasons to Be Cheerful, sprendimų žurnalistika.
+3. Good News Network ir panašios svetainės tik kaip užuomina. Faktą patvirtinti pirminiu šaltiniu ar didžiuoju leidiniu, nuorodą imti iš ten.
+
 ## Parsisiunčiama prieš Claude darbą
 GitHub šiuos srautus parsisiunčia pats ir įrašo į feeds.md.
 Formatas: `- Pavadinimas | adresas`. Guardian rašomas kaip `guardian:skiltis,skiltis`.
@@ -49,6 +54,7 @@ Formatas: `- Pavadinimas | adresas`. Guardian rašomas kaip `guardian:skiltis,sk
 - The Economist, business | https://www.economist.com/business/rss.xml
 - The Economist, science | https://www.economist.com/science-and-technology/rss.xml
 - BBC, world | https://feeds.bbci.co.uk/news/world/rss.xml
+- Reasons to Be Cheerful | https://www.reasonstobecheerful.world/feed/
 - BBC, business | https://feeds.bbci.co.uk/news/business/rss.xml
 - BBC, technology | https://feeds.bbci.co.uk/news/technology/rss.xml
 - Verslo žinios | https://www.vz.lt/rss
