@@ -80,6 +80,12 @@ Verification:
 - When sources conflict on a number, use the latest corrected figure and mention the correction.
 - Single-source or unconfirmed claims go in `unverified`, never stated as fact.
 - Your own forecasts go only in an item's `opinion` field.
+- Every claim must come from a page you actually opened, or from a feeds.md entry. Never fill gaps from memory or background knowledge.
+- Name an outlet ("BBC skaičiavimu", "anot The Economist") only if you opened or read that outlet's own article in this run. Otherwise drop the attribution or the claim.
+- Keep the source's strength. "Some families welcome it" must not become "families welcome it". "Considered" must not become "agreed". A criticism of one part must not become a criticism of the whole.
+- Check the tense and dates against today. Do not describe a future event as past.
+- Use correct Lithuanian terms for military and technical words. For example, a glide bomb is "planuojančioji aviacinė bomba".
+- People's offices change. Take every title and role from current sources in the window, never from memory.
 
 ## 3. Writing rules
 Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and no hyphen used as a dash. No parenthetical asides. No filler and no closing phrases. Date ranges use an en-dash between numbers, for example "gruodžio 5–12 d.".
@@ -88,7 +94,8 @@ Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and 
 Each of the 10 `top` entries is an object with `text`, `body` and `url`. On the site a reader taps "Skaityti plačiau" and reads `body` without leaving the page. The original article link stays under it.
 - `body` is 3 to 5 paragraphs, about 200 to 350 words in total. Each paragraph is one string.
 - Write it yourself in Lithuanian from at least two sources. Cover what happened, the key numbers, who said what, the background and what comes next.
-- Never copy or translate the source article sentence by sentence. The text must be your own retelling. Quote a person only in a short phrase, with their name.
+- Never copy or translate the source article sentence by sentence. Do not follow the source's paragraph order either. Read the sources, close them, then write the story in your own structure and words. Quote a person only in a short phrase, with their name.
+- Every sentence in `body` must be backed by one of the sources you opened for this story. The verification rules above apply to every sentence.
 - Same writing rules as section 3. Facts only; a forecast belongs in a separate paragraph that starts with "Mano vertinimas:".
 - `url` is the main article you used, the same rule as for items. Every top story must also appear as an item in its section, with exactly the same `url`. The site links the headline to that item.
 

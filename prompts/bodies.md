@@ -15,8 +15,13 @@ Work file by file. Read one chunk, write all its bodies, save it with Write, the
 - 3 to 5 paragraphs, about 150 to 250 words in total. A small item may be closer to 120 words.
 - Cover what happened, the key numbers, who said what, the background and what comes next.
 - Use the item text, the article at `url`, and `feeds.md`. Open the article with WebFetch when it is on an open site. The sites listed as blocked in `prompts/daily.md` block WebFetch: use `feeds.md` and other open outlets for those stories.
-- Only facts you found in the sources. Never invent numbers, quotes or details. If you know little beyond the item text, write 3 shorter paragraphs rather than padding.
-- Your own words. Never copy or translate the source article sentence by sentence. Quote a person only in a short phrase, with their name.
+- Only facts you found in the sources you opened in this run. Never invent numbers, quotes or details, and never fill gaps from memory. If you know little beyond the item text, write 3 shorter paragraphs rather than padding.
+- Your own words and your own structure. Never copy or translate the source article sentence by sentence, and do not follow its paragraph order. Quote a person only in a short phrase, with their name.
+- Name an outlet ("BBC skaičiavimu", "anot The Economist") only if you opened or read that outlet's own article in this run. Otherwise drop the attribution or the claim.
+- Keep the source's strength. "Some families welcome it" must not become "families welcome it". "Considered" must not become "agreed". A criticism of one part must not become a criticism of the whole.
+- Check the tense and dates against today. Do not describe a future event as past.
+- Use correct Lithuanian terms for military and technical words. For example, a glide bomb is "planuojančioji aviacinė bomba".
+- People's offices change. Take every title and role from current sources in the window, never from memory.
 - A forecast goes only in a final paragraph that starts with "Mano vertinimas:".
 
 ## Writing rules

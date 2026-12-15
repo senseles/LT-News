@@ -4,6 +4,7 @@
   python3 bodies.py prepare issues/<date>.json   split the items into work/bodies/*.json chunks with empty bodies
   python3 bodies.py check                        report which chunks are still incomplete or invalid
   python3 bodies.py merge issues/<date>.json     copy finished bodies into the issue
+  python3 bodies.py guard BEFORE AFTER           fail if the fact check changed structure, labels, urls or sources
 
 Claude fills only the "body" lists in the chunk files. The merge matches each chunk entry to its item by
 section, index and text, so a miscounted or edited entry is skipped instead of landing on the wrong item.
@@ -75,8 +76,26 @@ def merge(path):
     print(f"merged {done} bodies, skipped {skipped}, {total} items in the issue")
 
 
+def shape(issue):
+    """Everything the fact checker must not change: sections, item count, labels, urls, top urls."""
+    return ([(s["title"], [(it.get("label"), it.get("url")) for it in s.get("items", [])]) for s in issue["sections"]],
+            [t.get("url") if isinstance(t, dict) else None for t in issue["top"]],
+            issue.get("sources"))
+
+
+def guard(before, after):
+    a = json.loads(before.read_text(encoding="utf-8"))
+    b = json.loads(after.read_text(encoding="utf-8"))
+    if shape(a) != shape(b):
+        sys.exit("guard: the fact check changed sections, items, labels, urls or sources")
+    print("guard: structure unchanged")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "guard" and len(sys.argv) == 4:
+        guard(pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]))
+        sys.exit(0)
     if cmd == "prepare" and len(sys.argv) == 3:
         prepare(pathlib.Path(sys.argv[2]))
     elif cmd == "check":

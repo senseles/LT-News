@@ -28,7 +28,7 @@ concurrency:
 jobs:
   news:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 300
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -141,13 +141,36 @@ jobs:
             --max-turns 500
             --allowedTools "WebSearch,WebFetch,Read,Write,Glob,Bash(python3 bodies.py check:*)"
 
+      # An independent Claude run checks the claims against the sources and fixes or removes unsupported ones.
+      - name: Fact check with Claude
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 70
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            TODAY=${{ env.TODAY }}
+            Read prompts/verify.md and follow it exactly.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 400
+            --allowedTools "WebSearch,WebFetch,Read,Edit,Write,Glob,Bash(python3 build.py --check:*),Bash(python3 bodies.py check:*)"
+
       - name: Merge longer texts
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: |
+          echo "--- fact check log ---"; cat work/verify-log.md 2>/dev/null || echo "no fact check log"
+          if ! python3 bodies.py guard issue-backup.json "issues/${TODAY}.json" || ! python3 build.py --check "issues/${TODAY}.json"; then
+            echo "the fact check broke the issue, restoring the version before it"
+            cp issue-backup.json "issues/${TODAY}.json"
+          fi
+          cp "issues/${TODAY}.json" issue-checked.json
           python3 bodies.py merge "issues/${TODAY}.json"
           if ! python3 build.py --check "issues/${TODAY}.json"; then
-            echo "merged issue failed the check, restoring the issue without longer texts"
-            cp issue-backup.json "issues/${TODAY}.json"
+            echo "merged issue failed the check, publishing it without longer texts"
+            cp issue-checked.json "issues/${TODAY}.json"
           fi
 
       - name: Commit issue
