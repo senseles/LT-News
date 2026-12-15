@@ -1,4 +1,4 @@
 {
-  "worker": "",
-  "vapid_public": ""
+  "worker": "https://naujienos-push.rod-daniel1992.workers.dev",
+  "vapid_public": "BDKTHmZt7Xg6cYtd3pAJZFjvvPofqNq5ldTq6bLwXVU5ddzkYH1F8RLtt-d68Lbzg-plkOEwcPSR88sNZzAknXM"
 }

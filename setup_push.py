@@ -38,12 +38,12 @@ def main():
         sys.exit("push is already set up. New keys would cut off every subscriber. Use --force to redo it anyway.")
     toml_path = WORKER / "wrangler.toml"
     toml = toml_path.read_text()
-    if 'id = ""' in toml:
+    if "kv_namespaces" not in toml:
         out = run(["npx", "wrangler", "kv", "namespace", "create", "SUBS"], cwd=WORKER)
         m = re.search(r'"?id"?\s*[=:]\s*"([0-9a-f]{32})"', out)
         if not m:
             sys.exit(f"could not find the namespace id in wrangler output:\n{out}")
-        toml_path.write_text(toml.replace('id = ""', f'id = "{m.group(1)}"'))
+        toml_path.write_text(toml + f'\n[[kv_namespaces]]\nbinding = "SUBS"\nid = "{m.group(1)}"\n')
         print("KV namespace created")
 
     out = run(["npx", "wrangler", "deploy"], cwd=WORKER)
