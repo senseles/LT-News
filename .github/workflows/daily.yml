@@ -33,7 +33,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # Always build from the newest main, so a queued older run cannot deploy a stale issue.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set date
         run: echo "TODAY=$(TZ=Europe/Vilnius date +%F)" >> "$GITHUB_ENV"
