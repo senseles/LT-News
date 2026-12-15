@@ -82,14 +82,24 @@ Verification:
 ## 3. Writing rules
 Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and no hyphen used as a dash. No parenthetical asides. No filler and no closing phrases. Date ranges use an en-dash between numbers, for example "gruodžio 5–12 d.".
 
-## 4. JSON format
+## 4. Top stories: Skaityti plačiau
+Each of the 10 `top` entries is an object with `text`, `body` and `url`. On the site a reader taps "Skaityti plačiau" and reads `body` without leaving the page. The original article link stays under it.
+- `body` is 3 to 5 paragraphs, about 200 to 350 words in total. Each paragraph is one string.
+- Write it yourself in Lithuanian from at least two sources. Cover what happened, the key numbers, who said what, the background and what comes next.
+- Never copy or translate the source article sentence by sentence. The text must be your own retelling. Quote a person only in a short phrase, with their name.
+- Same writing rules as section 3. Facts only; a forecast belongs in a separate paragraph that starts with "Mano vertinimas:".
+- `url` is the main article you used, the same rule as for items.
+
+## 5. JSON format
 ```json
 {
   "date": "<TODAY>",
   "kind": "daily",
   "title": "Dienos naujienos",
   "period": "gruodžio 13 d.",
-  "top": ["10 one-line headlines"],
+  "top": [
+    {"text": "one-line headline", "body": ["paragraph 1", "paragraph 2", "paragraph 3"], "url": "https://main article"}
+  ],
   "sections": [
     {
       "title": "Pasaulis",
@@ -107,5 +117,5 @@ Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and 
 Section titles to use, exactly as written and in this order: Pasaulis, Lietuva, Namų ūkiui, Rinkos, Technologijos ir AI, Mokslas, Darbas ir karjera, Sportas, Kultūra, Įdomūs faktai. `table` is optional and only for comparing numbers. Every fact must trace to a link in `sources`. URLs must start with https://.
 Every item needs `url`: the direct link to the article you opened for that item, not a section or home page. Readers click it to read more. Prefer an open outlet the reader can read without a paywall.
 
-## 5. Check
+## 6. Check
 Write the file section by section: create it with the first sections, then add each further section with Edit, so no single write gets too large. Run `python3 build.py --check issues/<TODAY>.json` after each section. You are not done until it prints `ok`. Then stop.

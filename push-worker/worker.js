@@ -1,0 +1,85 @@
+// Stores Web Push subscriptions for the Naujienos site in Workers KV.
+// The site posts to /subscribe and /unsubscribe. The GitHub workflow reads /list with PUSH_TOKEN
+// and sends the notifications itself with pywebpush (see notify.py).
+
+const ORIGIN = 'https://senseles.github.io';
+const PUSH_HOSTS = [
+  'fcm.googleapis.com',
+  'updates.push.services.mozilla.com',
+  'web.push.apple.com',
+  '.notify.windows.com',
+];
+
+const cors = {
+  'Access-Control-Allow-Origin': ORIGIN,
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+const reply = (status, body = '') =>
+  new Response(typeof body === 'string' ? body : JSON.stringify(body), { status, headers: cors });
+
+async function keyFor(endpoint) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint));
+  return 'sub:' + [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function validEndpoint(e) {
+  try {
+    const u = new URL(e);
+    return u.protocol === 'https:' && PUSH_HOSTS.some(h => (h.startsWith('.') ? u.hostname.endsWith(h) : u.hostname === h));
+  } catch {
+    return false;
+  }
+}
+
+async function readJson(req) {
+  const text = await req.text();
+  if (text.length > 4096) throw new Error('too large');
+  return JSON.parse(text);
+}
+
+function authorized(req, env) {
+  return env.PUSH_TOKEN && req.headers.get('Authorization') === `Bearer ${env.PUSH_TOKEN}`;
+}
+
+export default {
+  async fetch(req, env) {
+    const { pathname } = new URL(req.url);
+    if (req.method === 'OPTIONS') return reply(204);
+
+    if (req.method === 'POST' && pathname === '/subscribe') {
+      let sub;
+      try { sub = await readJson(req); } catch { return reply(400, 'bad json'); }
+      if (!validEndpoint(sub.endpoint) || !sub.keys?.p256dh || !sub.keys?.auth) return reply(400, 'bad subscription');
+      const clean = { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } };
+      await env.SUBS.put(await keyFor(sub.endpoint), JSON.stringify(clean));
+      return reply(201);
+    }
+
+    if (req.method === 'POST' && pathname === '/unsubscribe') {
+      let body;
+      try { body = await readJson(req); } catch { return reply(400, 'bad json'); }
+      if (typeof body.endpoint !== 'string') return reply(400, 'endpoint missing');
+      await env.SUBS.delete(await keyFor(body.endpoint));
+      return reply(204);
+    }
+
+    if (req.method === 'GET' && pathname === '/list') {
+      if (!authorized(req, env)) return reply(401);
+      const subs = [];
+      let cursor;
+      do {
+        const page = await env.SUBS.list({ prefix: 'sub:', cursor });
+        for (const k of page.keys) {
+          const v = await env.SUBS.get(k.name);
+          if (v) subs.push(JSON.parse(v));
+        }
+        cursor = page.list_complete ? undefined : page.cursor;
+      } while (cursor);
+      return reply(200, subs);
+    }
+
+    return reply(404);
+  },
+};

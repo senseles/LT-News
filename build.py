@@ -6,6 +6,7 @@ Usage:
   python3 build.py --check F  validate one issue file and exit
 """
 import json
+import shutil
 import urllib.parse
 import pathlib
 import sys
@@ -16,6 +17,8 @@ from html import escape
 ROOT = pathlib.Path(__file__).parent
 ISSUES = ROOT / "issues"
 SITE = ROOT / "site"
+STATIC = ROOT / "static"
+PUSH = json.loads((ROOT / "push.json").read_text(encoding="utf-8"))
 BASE_URL = "https://senseles.github.io/LT-News/"
 SITE_NAME = "Naujienos"
 
@@ -36,6 +39,24 @@ def is_str(v):
     return isinstance(v, str) and v.strip() != ""
 
 
+def top_text(t):
+    return t if isinstance(t, str) else t["text"]
+
+
+def is_story(t):
+    return isinstance(t, dict) and "body" in t
+
+
+def validate_top(t):
+    if isinstance(t, str):
+        return is_str(t)
+    if not (isinstance(t, dict) and is_str(t.get("text"))):
+        return False
+    if "body" in t and not (isinstance(t["body"], list) and 2 <= len(t["body"]) <= 6 and all(is_str(b) for b in t["body"])):
+        return False
+    return "url" not in t or (is_str(t["url"]) and t["url"].startswith("https://"))
+
+
 def validate(issue, filename):
     need(isinstance(issue, dict), "issue must be an object")
     need(is_str(issue.get("date")), "date missing")
@@ -45,7 +66,9 @@ def validate(issue, filename):
     need(is_str(issue.get("title")), "title missing")
     need(is_str(issue.get("period")), "period missing")
     top = issue.get("top")
-    need(isinstance(top, list) and 3 <= len(top) <= 12 and all(is_str(t) for t in top), "top must be 3-12 strings")
+    need(isinstance(top, list) and 3 <= len(top) <= 12, "top must have 3-12 entries")
+    for t in top:
+        need(validate_top(t), f"top entry must be a string or {{text, body: 2-6 paragraphs, url}}: {str(t)[:80]}")
     sections = issue.get("sections")
     need(isinstance(sections, list) and sections, "sections must be a non-empty list")
     for s in sections:
@@ -139,6 +162,12 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius
 .toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{font-size:15px;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface)}.toc a:hover,.toc a:focus-visible{border-color:var(--accent);color:var(--accent)}.toc span{font-family:var(--mono);font-size:12px;color:var(--muted)}
 section{scroll-margin-top:12px}
 footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.story summary{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--accent);cursor:pointer;margin-top:2px;list-style:none}
+.story summary::-webkit-details-marker{display:none}
+.story summary::after{content:" ▾"}.story[open] summary::after{content:" ▴"}
+.story summary:hover,.story summary:focus-visible{text-decoration:underline}
+.story .body{display:grid;gap:10px;margin:10px 0 4px;padding-left:14px;border-left:2px solid var(--accent-soft)}
+.story .body p{margin:0}
 """
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -158,12 +187,16 @@ def page(title, body, rel, latest_date):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{escape(title)}</title>
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{rel}feed.xml">
+<link rel="manifest" href="{rel}manifest.webmanifest"><meta name="theme-color" content="#0f6b4a">
+<link rel="icon" type="image/png" href="{rel}icon-192.png"><link rel="apple-touch-icon" href="{rel}apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="{SITE_NAME}">
 {FONTS}<style>{CSS}</style></head>
 <body data-latest="{escape(latest_date)}"><div class="wrap">
 <nav><a class="brand" href="{rel}index.html">{SITE_NAME}</a><a href="{rel}archyvas.html">Archyvas</a><a href="{rel}prenumerata.html">Prenumeruoti</a></nav>
 {body}
 <footer>Kasdien atnaujinama apie 7 val. Lietuvos laiku. Faktai tikrinami keliuose šaltiniuose, prognozės pažymėtos „Mano vertinimas“. Parengė Claude.</footer>
-</div>{NEW_BADGE_JS}</body></html>
+</div>{NEW_BADGE_JS}
+<script>window.NAUJIENOS_PUSH={json.dumps({"sw": rel + "sw.js", "worker": PUSH["worker"], "vapid": PUSH["vapid_public"]})}</script>
+<script src="{rel}app.js" defer></script></body></html>
 """
 
 
@@ -183,13 +216,25 @@ def render_item(it):
     return "<li>" + "".join(parts) + "</li>"
 
 
+def render_top(t):
+    if not is_story(t):
+        return f"<li>{escape(top_text(t))}</li>"
+    paras = "".join(f"<p>{escape(b)}</p>" for b in t["body"])
+    link = ""
+    if "url" in t:
+        host = (urllib.parse.urlsplit(t["url"]).hostname or "").removeprefix("www.")
+        link = f'<a class="more" href="{escape(t["url"])}" target="_blank" rel="noopener">Originalus straipsnis: {escape(host)} →</a>'
+    return (f'<li>{escape(t["text"])}<details class="story"><summary>Skaityti plačiau</summary>'
+            f'<div class="body">{paras}{link}</div></details></li>')
+
+
 def render_issue(issue, is_latest):
     kind = "Savaitės apžvalga" if issue["kind"] == "weekly" else "Dienos naujienos"
     badge = '<span class="new" id="new" hidden>Nauja</span>' if is_latest else ""
     h = [f'<header><div class="kicker"><span>{kind} · {escape(lt_date(issue["date"]))}</span>{badge}</div>'
          f'<h1>{escape(issue["title"])}, {escape(issue["period"])}</h1></header>']
     h.append('<section class="top"><h2>Trumpai</h2><ol>' +
-             "".join(f"<li>{escape(t)}</li>" for t in issue["top"]) + "</ol></section>")
+             "".join(render_top(t) for t in issue["top"]) + "</ol></section>")
     toc = [(f"s{n}", s["title"], len(s.get("items", []))) for n, s in enumerate(issue["sections"])]
     h.append('<nav class="toc">' + "".join(f'<a href="#{a}">{escape(t)} <span>{c}</span></a>' for a, t, c in toc) + "</nav>")
     for n, s in enumerate(issue["sections"]):
@@ -232,6 +277,14 @@ def render_subscribe():
 <p>Įklijuokite šį adresą į bet kurį RSS skaitytuvą, pavyzdžiui Feedly, Inoreader ar NetNewsWire. Naujas numeris atsiras kiekvieną rytą.</p>
 <code id="feed">{escape(feed)}</code>
 <button class="btn" id="copy" type="button">Kopijuoti adresą</button></section>
+<section class="sub"><h2>Programėlė telefone</h2>
+<p>Įdiekite svetainę kaip programėlę. Ji atsidarys iš pradžios ekrano be naršyklės juostų. Android telefone spauskite mygtuką arba naršyklės meniu pasirinkite „Įdiegti programą“.</p>
+<button class="btn" id="install" type="button" hidden>Įdiegti programėlę</button>
+<p id="install-note"></p></section>
+<section class="sub"><h2>Pranešimai</h2>
+<p>Kas rytą, kai paskelbiamas naujas numeris, telefone gausite trumpą pranešimą su svarbiausia naujiena.</p>
+<button class="btn" id="push" type="button" hidden>Įjungti pranešimus</button>
+<p id="push-note"></p></section>
 <section class="sub"><h2>Naršyklėje</h2>
 <p>Išsisaugokite šį puslapį žymėse. Grįžus, prie naujo numerio matysite žymą „Nauja“.</p></section>
 <script>
@@ -246,7 +299,7 @@ def render_feed(issues):
     for i in issues[:30]:
         dt = datetime.strptime(i["date"], "%Y-%m-%d").replace(hour=5, tzinfo=timezone.utc)
         url = f"{BASE_URL}i/{i['date']}.html"
-        desc = "<ol>" + "".join(f"<li>{escape(t)}</li>" for t in i["top"]) + "</ol>"
+        desc = "<ol>" + "".join(f"<li>{escape(top_text(t))}</li>" for t in i["top"]) + "</ol>"
         items.append(
             f"<item><title>{escape(i['title'])}, {escape(i['period'])}</title><link>{url}</link>"
             f"<guid isPermaLink=\"true\">{url}</guid><pubDate>{format_datetime(dt)}</pubDate>"
@@ -271,6 +324,8 @@ def build():
     (SITE / "prenumerata.html").write_text(page(f"Prenumeruoti · {SITE_NAME}", render_subscribe(), "", d), encoding="utf-8")
     (SITE / "feed.xml").write_text(render_feed(issues), encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
+    for f in STATIC.iterdir():
+        shutil.copy2(f, SITE / f.name)
     print(f"built {len(issues)} issues, latest {d}")
 
 
@@ -291,6 +346,10 @@ if __name__ == "__main__":
             nourl = [s["title"] for s in issue["sections"] for it in s.get("items", []) if "url" not in it]
             need(not nourl, f"{len(nourl)} items have no url, every item needs a link to its main article: {sorted(set(nourl))}")
             need(len(issue["top"]) >= 8, "top needs at least 8 headlines")
+            stories = [t for t in issue["top"] if is_story(t)]
+            need(len(stories) >= 8, f"only {len(stories)} top entries have body, at least 8 need {{text, body: 3-5 paragraphs, url}}, see prompts/daily.md")
+            short = [t["text"][:50] for t in stories if len(t["body"]) < 3 or "url" not in t]
+            need(not short, f"top stories need 3-5 body paragraphs and a url: {short}")
             print(f"ok {f}: {total} items {items}")
         else:
             build()

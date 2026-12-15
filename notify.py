@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Send a Web Push notification about one issue to every subscriber.
+
+Usage: python3 notify.py issues/<date>.json
+Needs PUSH_TOKEN and VAPID_PRIVATE_KEY in the environment and the worker url in push.json.
+Without them it prints a note and exits 0, so the workflow keeps working before push is set up.
+"""
+import json
+import os
+import pathlib
+import sys
+import urllib.request
+
+from build import BASE_URL, PUSH, lt_date, top_text
+
+CONTACT = BASE_URL  # VAPID "sub" claim: a contact URL for push services
+
+
+def call(path, method="GET", body=None):
+    req = urllib.request.Request(PUSH["worker"] + path, method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"Authorization": f"Bearer {os.environ['PUSH_TOKEN']}",
+                                          "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read() or b"null")
+
+
+def main(path):
+    if not (PUSH.get("worker") and os.environ.get("PUSH_TOKEN") and os.environ.get("VAPID_PRIVATE_KEY")):
+        print("push not configured, skipping notifications")
+        return
+    from pywebpush import webpush, WebPushException
+
+    issue = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    payload = json.dumps({
+        "title": f"Naujienos, {lt_date(issue['date'])}",
+        "body": top_text(issue["top"][0]),
+        "url": "./",
+    }, ensure_ascii=False)
+    subs = call("/list")
+    sent = gone = failed = 0
+    for sub in subs:
+        try:
+            webpush(sub, payload, vapid_private_key=os.environ["VAPID_PRIVATE_KEY"],
+                    vapid_claims={"sub": CONTACT}, ttl=12 * 3600)
+            sent += 1
+        except WebPushException as e:
+            status = e.response.status_code if e.response is not None else None
+            if status in (404, 410):
+                call("/unsubscribe", "POST", {"endpoint": sub["endpoint"]})
+                gone += 1
+            else:
+                failed += 1
+                print(f"push failed with status {status}", file=sys.stderr)
+    print(f"notifications: {sent} sent, {gone} expired and removed, {failed} failed, {len(subs)} subscribers")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

@@ -1,0 +1,8 @@
+name = "naujienos-push"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# setup_push.py fills in the id after creating the namespace.
+[[kv_namespaces]]
+binding = "SUBS"
+id = ""

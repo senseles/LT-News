@@ -33,10 +33,13 @@ jobs:
       - name: Set date
         run: echo "TODAY=$(TZ=Europe/Vilnius date +%F)" >> "$GITHUB_ENV"
 
-      - name: Skip if today's issue exists
+      # A schedule run skips if today's issue exists, or if GitHub delayed it past midnight Vilnius time.
+      # Without the hour check a late run writes tomorrow's issue at night and the morning runs then skip.
+      - name: Skip if today's issue exists or the run is too early
         id: done
         run: |
-          if [ "${{ github.event_name }}" = schedule ] && [ -f "issues/${TODAY}.json" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+          HOUR=$(TZ=Europe/Vilnius date +%-H)
+          if [ "${{ github.event_name }}" = schedule ] && { [ -f "issues/${TODAY}.json" ] || [ "$HOUR" -lt 6 ]; }; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Download feeds
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
@@ -75,7 +78,7 @@ jobs:
           prompt: |
             TODAY=${{ env.TODAY }}
             The file issues/${{ env.TODAY }}.json failed the quality check. Read check.txt for the exact error, then read prompts/daily.md for the rules.
-            Do more research and ADD real, verified items from the date window until every section meets its target count. If items lack url, open their articles and add the direct link. Keep all existing good items. Do not remove items to make it pass.
+            Do more research and ADD real, verified items from the date window until every section meets its target count. If items lack url, open their articles and add the direct link. If the error is about top stories, give each top entry a body of 3 to 5 paragraphs and a url, as section 4 of prompts/daily.md says. Keep all existing good items. Do not remove items to make it pass.
             Work section by section with Edit, so no single write gets too large. Run python3 build.py --check issues/${{ env.TODAY }}.json after each section. Stop only when it prints ok.
           claude_args: >-
             --model claude-sonnet-5-5
@@ -97,7 +100,7 @@ jobs:
           prompt: |
             TODAY=${{ env.TODAY }}
             The file issues/${{ env.TODAY }}.json still fails the quality check. Read check.txt for the exact error and prompts/daily.md for the rules.
-            Research the sections that are short and ADD real, verified items, and add any missing item url, until the check prints ok. Work section by section with Edit.
+            Research the sections that are short and ADD real, verified items, add any missing item url, and add any missing top story body, until the check prints ok. Work section by section with Edit.
           claude_args: >-
             --model claude-sonnet-5-5
             --max-turns 300
@@ -125,3 +128,13 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+
+      - name: Notify subscribers
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: |
+          pip install --quiet pywebpush
+          python3 notify.py "issues/${TODAY}.json"
