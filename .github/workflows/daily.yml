@@ -123,10 +123,14 @@ jobs:
         run: python3 build.py --check "issues/${TODAY}.json"
 
       # "Skaityti čia" texts for every item. Optional: if this part fails, the issue goes out without them.
+      # Download every linked article once, so the Claude steps read local files instead of fetching pages.
       - name: Prepare longer texts
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        env:
+          GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
         run: |
           cp "issues/${TODAY}.json" issue-backup.json
+          python3 sources.py fetch "issues/${TODAY}.json" || echo "source download failed, Claude will fetch pages itself"
           python3 bodies.py prepare "issues/${TODAY}.json"
 
       - name: Write longer texts with Claude
@@ -145,11 +149,16 @@ jobs:
             --max-turns 500
             --allowedTools "WebSearch,WebFetch,Read,Write,Glob,Bash(python3 bodies.py check:*)"
 
-      # An independent Claude run checks the claims against the sources and fixes or removes unsupported ones.
+      # Plain rules flag numbers, outlets and terms the linked articles do not support.
+      - name: Flag texts for the fact check
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        run: python3 sources.py lint "issues/${TODAY}.json"
+
+      # An independent Claude run checks only the flagged texts and the top stories.
       - name: Fact check with Claude
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         continue-on-error: true
-        timeout-minutes: 70
+        timeout-minutes: 40
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -159,7 +168,7 @@ jobs:
             Read prompts/verify.md and follow it exactly.
           claude_args: >-
             --model claude-sonnet-5-5
-            --max-turns 400
+            --max-turns 150
             --allowedTools "WebSearch,WebFetch,Read,Edit,Write,Glob,Bash(python3 build.py --check:*),Bash(python3 bodies.py check:*)"
 
       - name: Merge longer texts

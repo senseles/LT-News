@@ -26,11 +26,14 @@ def prepare(path):
     WORK.mkdir(parents=True, exist_ok=True)
     for old in WORK.glob("*.json"):
         old.unlink()
+    idx = WORK.parent / "sources" / "index.json"
+    saved = json.loads(idx.read_text(encoding="utf-8")) if idx.exists() else {}
     n = 0
     for si, s in enumerate(issue["sections"]):
         items = s.get("items", [])
         for start in range(0, len(items), CHUNK):
-            entries = [{"section": s["title"], "s": si, "i": ii, "text": it["text"], "url": it.get("url", ""), "body": []}
+            entries = [{"section": s["title"], "s": si, "i": ii, "text": it["text"], "url": it.get("url", ""),
+                        "source": saved.get(it.get("url")), "body": []}
                        for ii, it in enumerate(items[start:start + CHUNK], start)]
             (WORK / f"{si:02d}-{start:03d}.json").write_text(json.dumps(entries, ensure_ascii=False, indent=1), encoding="utf-8")
             n += len(entries)
@@ -66,7 +69,9 @@ def merge(path):
             except (KeyError, IndexError, TypeError):
                 skipped += 1
                 continue
-            if item["text"] != e.get("text") or not good_body(e.get("body")):
+            # The fact check may reword an item's text; the url still ties the body to its item.
+            same = item["text"] == e.get("text") or (e.get("url") and item.get("url") == e["url"])
+            if not same or not good_body(e.get("body")):
                 skipped += 1
                 continue
             item["body"] = [p.strip() for p in e["body"]]
