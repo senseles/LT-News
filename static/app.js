@@ -46,16 +46,19 @@
   };
 
   navigator.serviceWorker.ready.then(function (reg) {
-    reg.pushManager.getSubscription().then(show);
+    var current = null;
+    reg.pushManager.getSubscription().then(function (s) { current = s; show(s); });
     pushBtn.addEventListener('click', function () {
       pushBtn.disabled = true;
-      reg.pushManager.getSubscription().then(function (sub) {
+      var sub = current;
+      // Ask for permission first thing in the click, so Safari still sees a user gesture.
+      (sub ? Promise.resolve() : Notification.requestPermission()).then(function (p) {
         if (sub) return post('/unsubscribe', { endpoint: sub.endpoint }).catch(function () {})
-          .then(function () { return sub.unsubscribe(); }).then(function () { show(null); });
-        return Notification.requestPermission().then(function (p) {
+          .then(function () { return sub.unsubscribe(); }).then(function () { current = null; show(null); });
+        return Promise.resolve(p).then(function (p) {
           if (p !== 'granted') { show(null); return; }
           return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toBytes(cfg.vapid) })
-            .then(function (s) { return post('/subscribe', s.toJSON()).then(function () { show(s); }); });
+            .then(function (s) { return post('/subscribe', s.toJSON()).then(function () { current = s; show(s); }); });
         });
       }).catch(function () { say('Nepavyko. Bandykite dar kartą vėliau.'); })
         .then(function () { pushBtn.disabled = false; });

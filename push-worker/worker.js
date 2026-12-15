@@ -16,8 +16,8 @@ const cors = {
   'Access-Control-Allow-Headers': 'Content-Type',
 };
 
-const reply = (status, body = '') =>
-  new Response(typeof body === 'string' ? body : JSON.stringify(body), { status, headers: cors });
+const reply = (status, body = null) =>
+  new Response(body === null || typeof body === 'string' ? body : JSON.stringify(body), { status, headers: cors });
 
 async function keyFor(endpoint) {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint));

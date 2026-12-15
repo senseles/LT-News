@@ -13,6 +13,8 @@ import urllib.request
 
 from build import BASE_URL, PUSH, lt_date, top_text
 
+UA = "Mozilla/5.0 (compatible; LT-News/1.0; +https://senseles.github.io/LT-News/)"
+
 CONTACT = BASE_URL  # VAPID "sub" claim: a contact URL for push services
 
 
@@ -20,7 +22,7 @@ def call(path, method="GET", body=None):
     req = urllib.request.Request(PUSH["worker"] + path, method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
                                  headers={"Authorization": f"Bearer {os.environ['PUSH_TOKEN']}",
-                                          "Content-Type": "application/json"})
+                                          "Content-Type": "application/json", "User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read() or b"null")
 

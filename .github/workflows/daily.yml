@@ -7,6 +7,11 @@ on:
     # backups in case GitHub drops a scheduled run; they skip if the issue exists
     - cron: "41 5 * * *"
     - cron: "23 6 * * *"
+    # GitHub often drops or delays scheduled runs, so keep trying through the morning
+    - cron: "17 7 * * *"
+    - cron: "47 8 * * *"
+    - cron: "29 10 * * *"
+    - cron: "11 13 * * *"
   workflow_dispatch:
   push:
     branches: [main]
