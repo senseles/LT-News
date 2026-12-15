@@ -288,10 +288,6 @@ def render_archive(issues):
 def render_subscribe():
     feed = BASE_URL + "feed.xml"
     return f"""<header><h1>Prenumeruoti</h1></header>
-<section class="sub"><h2>RSS skaitytuvu</h2>
-<p>Įklijuokite šį adresą į bet kurį RSS skaitytuvą, pavyzdžiui Feedly, Inoreader ar NetNewsWire. Naujas numeris atsiras kiekvieną rytą.</p>
-<code id="feed">{escape(feed)}</code>
-<button class="btn" id="copy" type="button">Kopijuoti adresą</button></section>
 <section class="sub"><h2>Programėlė telefone</h2>
 <p>Įdiekite svetainę kaip programėlę. Ji atsidarys iš pradžios ekrano be naršyklės juostų. Android telefone spauskite mygtuką arba naršyklės meniu pasirinkite „Įdiegti programą“.</p>
 <button class="btn" id="install" type="button" hidden>Įdiegti programėlę</button>
@@ -302,6 +298,10 @@ def render_subscribe():
 <p id="push-note"></p></section>
 <section class="sub"><h2>Naršyklėje</h2>
 <p>Išsisaugokite šį puslapį žymėse. Grįžus, prie naujo numerio matysite žymą „Nauja“.</p></section>
+<section class="sub"><h2>RSS skaitytuvu</h2>
+<p>Įklijuokite šį adresą į bet kurį RSS skaitytuvą, pavyzdžiui Feedly, Inoreader ar NetNewsWire. Naujas numeris atsiras kiekvieną rytą.</p>
+<code id="feed">{escape(feed)}</code>
+<button class="btn" id="copy" type="button">Kopijuoti adresą</button></section>
 <script>
 document.getElementById('copy').addEventListener('click',function(){{var t=document.getElementById('feed').textContent,b=this;
 (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){{b.textContent='Nukopijuota'}},function(){{
