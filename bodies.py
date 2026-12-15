@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Longer "Skaityti čia" texts for every item of an issue, written in a separate Claude step.
+"""Longer "Skaityti čia" texts for the Pasaulis and Lietuva items, written in a separate Claude step.
 
   python3 bodies.py prepare issues/<date>.json   split the items into work/bodies/*.json chunks with empty bodies
   python3 bodies.py check                        report which chunks are still incomplete or invalid
@@ -15,6 +15,8 @@ import sys
 
 WORK = pathlib.Path(__file__).parent / "work" / "bodies"
 CHUNK = 8
+# Longer texts cost the most Claude time, so only these sections get them.
+SECTIONS = {"Pasaulis", "Lietuva"}
 
 
 def good_body(b):
@@ -30,6 +32,8 @@ def prepare(path):
     saved = json.loads(idx.read_text(encoding="utf-8")) if idx.exists() else {}
     n = 0
     for si, s in enumerate(issue["sections"]):
+        if s["title"] not in SECTIONS:
+            continue
         items = s.get("items", [])
         for start in range(0, len(items), CHUNK):
             entries = [{"section": s["title"], "s": si, "i": ii, "text": it["text"], "url": it.get("url", ""),

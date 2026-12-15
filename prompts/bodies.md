@@ -1,4 +1,4 @@
-# Longer texts for every item
+# Longer texts for the Pasaulis and Lietuva items
 
 The issue `issues/<TODAY>.json` is already written and checked. Now you write the longer text a reader opens with "Skaityti čia", so they can read the story on our site without leaving it. The link to the original article stays under it.
 
