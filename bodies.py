@@ -30,15 +30,22 @@ def prepare(path):
         old.unlink()
     idx = WORK.parent / "sources" / "index.json"
     saved = json.loads(idx.read_text(encoding="utf-8")) if idx.exists() else {}
+    # Items behind a Trumpai headline already show that headline's longer text.
+    top_urls = {t.get("url") for t in issue["top"] if isinstance(t, dict) and t.get("body")}
+    first = {}
+    for si, s in enumerate(issue["sections"]):
+        for ii, it in enumerate(s.get("items", [])):
+            first.setdefault(it.get("url"), (si, ii))
+    shown = {first[u] for u in top_urls if u in first}
     n = 0
     for si, s in enumerate(issue["sections"]):
         if s["title"] not in SECTIONS:
             continue
-        items = s.get("items", [])
+        items = [(ii, it) for ii, it in enumerate(s.get("items", [])) if (si, ii) not in shown]
         for start in range(0, len(items), CHUNK):
             entries = [{"section": s["title"], "s": si, "i": ii, "text": it["text"], "url": it.get("url", ""),
                         "source": saved.get(it.get("url")), "body": []}
-                       for ii, it in enumerate(items[start:start + CHUNK], start)]
+                       for ii, it in items[start:start + CHUNK]]
             (WORK / f"{si:02d}-{start:03d}.json").write_text(json.dumps(entries, ensure_ascii=False, indent=1), encoding="utf-8")
             n += len(entries)
     print(f"prepared {n} items in {len(list(WORK.glob('*.json')))} chunks in {WORK}")
