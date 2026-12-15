@@ -88,7 +88,7 @@ Each of the 10 `top` entries is an object with `text`, `body` and `url`. On the 
 - Write it yourself in Lithuanian from at least two sources. Cover what happened, the key numbers, who said what, the background and what comes next.
 - Never copy or translate the source article sentence by sentence. The text must be your own retelling. Quote a person only in a short phrase, with their name.
 - Same writing rules as section 3. Facts only; a forecast belongs in a separate paragraph that starts with "Mano vertinimas:".
-- `url` is the main article you used, the same rule as for items.
+- `url` is the main article you used, the same rule as for items. Every top story must also appear as an item in its section, with exactly the same `url`. The site links the headline to that item.
 
 ## 5. JSON format
 ```json

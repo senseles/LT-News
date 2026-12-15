@@ -168,6 +168,10 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
 .story summary:hover,.story summary:focus-visible{text-decoration:underline}
 .story .body{display:grid;gap:10px;margin:10px 0 4px;padding-left:14px;border-left:2px solid var(--accent-soft)}
 .story .body p{margin:0}
+.jump{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.jump:hover,.jump:focus-visible{color:var(--accent);text-decoration-color:var(--accent)}
+li[id]{scroll-margin-top:16px}
+li:target{background:var(--accent-soft);border-radius:6px;box-shadow:0 0 0 6px var(--accent-soft)}
 """
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -200,7 +204,7 @@ def page(title, body, rel, latest_date):
 """
 
 
-def render_item(it):
+def render_item(it, anchor=""):
     parts = []
     if "label" in it:
         parts.append(f"<b>{escape(it['label'])}.</b> ")
@@ -213,18 +217,23 @@ def render_item(it):
         host = urllib.parse.urlsplit(it["url"]).hostname or ""
         host = host.removeprefix("www.")
         parts.append(f'<a class="more" href="{escape(it["url"])}" target="_blank" rel="noopener">Skaityti daugiau: {escape(host)} →</a>')
-    return "<li>" + "".join(parts) + "</li>"
+    ident = f' id="{anchor}"' if anchor else ""
+    return f"<li{ident}>" + "".join(parts) + "</li>"
 
 
-def render_top(t):
+def render_top(t, anchors):
+    head = escape(top_text(t))
+    target = anchors.get(t.get("url")) if isinstance(t, dict) else None
+    if target:
+        head = f'<a class="jump" href="#{target}">{head}</a>'
     if not is_story(t):
-        return f"<li>{escape(top_text(t))}</li>"
+        return f"<li>{head}</li>"
     paras = "".join(f"<p>{escape(b)}</p>" for b in t["body"])
     link = ""
     if "url" in t:
         host = (urllib.parse.urlsplit(t["url"]).hostname or "").removeprefix("www.")
         link = f'<a class="more" href="{escape(t["url"])}" target="_blank" rel="noopener">Originalus straipsnis: {escape(host)} →</a>'
-    return (f'<li>{escape(t["text"])}<details class="story"><summary>Skaityti plačiau</summary>'
+    return (f'<li>{head}<details class="story"><summary>Skaityti plačiau</summary>'
             f'<div class="body">{paras}{link}</div></details></li>')
 
 
@@ -233,8 +242,14 @@ def render_issue(issue, is_latest):
     badge = '<span class="new" id="new" hidden>Nauja</span>' if is_latest else ""
     h = [f'<header><div class="kicker"><span>{kind} · {escape(lt_date(issue["date"]))}</span>{badge}</div>'
          f'<h1>{escape(issue["title"])}, {escape(issue["period"])}</h1></header>']
+    # Each top headline links to the section item with the same url, so the reader can jump to it.
+    anchors = {}
+    for n, s in enumerate(issue["sections"]):
+        for m, it in enumerate(s.get("items", [])):
+            if "url" in it:
+                anchors.setdefault(it["url"], f"s{n}-{m}")
     h.append('<section class="top"><h2>Trumpai</h2><ol>' +
-             "".join(render_top(t) for t in issue["top"]) + "</ol></section>")
+             "".join(render_top(t, anchors) for t in issue["top"]) + "</ol></section>")
     toc = [(f"s{n}", s["title"], len(s.get("items", []))) for n, s in enumerate(issue["sections"])]
     h.append('<nav class="toc">' + "".join(f'<a href="#{a}">{escape(t)} <span>{c}</span></a>' for a, t, c in toc) + "</nav>")
     for n, s in enumerate(issue["sections"]):
@@ -246,7 +261,7 @@ def render_issue(issue, is_latest):
             rows = "".join("<tr>" + "".join(f"<td>{escape(str(c))}</td>" for c in r) + "</tr>" for r in t["rows"])
             h.append(f'<div class="tbl"><table>{cap}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
         if s.get("items"):
-            h.append("<ul>" + "".join(render_item(it) for it in s["items"]) + "</ul>")
+            h.append("<ul>" + "".join(render_item(it, f"s{n}-{m}") for m, it in enumerate(s["items"])) + "</ul>")
         h.append("</section>")
     if issue.get("watch"):
         h.append("<section><h2>Ką stebėti</h2><ul>" + "".join(
@@ -350,6 +365,9 @@ if __name__ == "__main__":
             need(len(stories) >= 8, f"only {len(stories)} top entries have body, at least 8 need {{text, body: 3-5 paragraphs, url}}, see prompts/daily.md")
             short = [t["text"][:50] for t in stories if len(t["body"]) < 3 or "url" not in t]
             need(not short, f"top stories need 3-5 body paragraphs and a url: {short}")
+            item_urls = {it.get("url") for s in issue["sections"] for it in s.get("items", [])}
+            lone = [t["text"][:50] for t in stories if t.get("url") not in item_urls]
+            need(not lone, f"each top story url must equal the url of the section item on the same story, so the headline can link to it: {lone}")
             print(f"ok {f}: {total} items {items}")
         else:
             build()
