@@ -1,6 +1,11 @@
 name = "naujienos-push"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+# Cron is UTC: 01:00 = 03:00 Vilnius in winter, 04:00 in summer. The 02:30 run is a backup;
+# the workflow skips it when the issue already exists.
+[triggers]
+crons = ["0 1 * * *", "30 2 * * *"]
+
 # setup_push.py appends the SUBS kv_namespaces block after creating the namespace.
 
 [[kv_namespaces]]

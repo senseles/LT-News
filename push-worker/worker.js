@@ -1,4 +1,5 @@
 // Stores Web Push subscriptions for the Naujienos site in Workers KV.
+// Its cron triggers also start the daily workflow, because GitHub's own schedule often drops runs.
 // The site posts to /subscribe and /unsubscribe. The GitHub workflow reads /list with PUSH_TOKEN
 // and sends the notifications itself with pywebpush (see notify.py).
 
@@ -43,7 +44,24 @@ function authorized(req, env) {
   return env.PUSH_TOKEN && req.headers.get('Authorization') === `Bearer ${env.PUSH_TOKEN}`;
 }
 
+async function startWorkflow(env) {
+  const r = await fetch('https://api.github.com/repos/senseles/LT-News/actions/workflows/daily.yml/dispatches', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'naujienos-push',
+    },
+    body: JSON.stringify({ ref: 'main', inputs: { auto: 'true' } }),
+  });
+  if (r.status !== 204) throw new Error(`workflow dispatch failed: ${r.status} ${await r.text()}`);
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(startWorkflow(env));
+  },
+
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
     if (req.method === 'OPTIONS') return reply(204);

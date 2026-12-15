@@ -1,18 +1,20 @@
 name: Dienos naujienos
 
 on:
+  # The main trigger is the Cloudflare Worker cron in push-worker/wrangler.toml, at 03:00 Vilnius in winter.
+  # It sends workflow_dispatch with auto=true. GitHub's own schedule below is only a backup, it often drops runs.
+  # Automatic runs skip when today's issue exists; a manual run always rewrites it.
   schedule:
-    # 05:07 UTC = 07:07 Vilnius in winter, 08:07 in summer
-    - cron: "7 5 * * *"
-    # backups in case GitHub drops a scheduled run; they skip if the issue exists
-    - cron: "41 5 * * *"
-    - cron: "23 6 * * *"
-    # GitHub often drops or delays scheduled runs, so keep trying through the morning
-    - cron: "17 7 * * *"
-    - cron: "47 8 * * *"
-    - cron: "29 10 * * *"
-    - cron: "11 13 * * *"
+    - cron: "17 1 * * *"
+    - cron: "47 2 * * *"
+    - cron: "11 4 * * *"
+    - cron: "29 6 * * *"
   workflow_dispatch:
+    inputs:
+      auto:
+        description: "Automatic run: skip if today's issue exists"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -41,13 +43,15 @@ jobs:
       - name: Set date
         run: echo "TODAY=$(TZ=Europe/Vilnius date +%F)" >> "$GITHUB_ENV"
 
-      # A schedule run skips if today's issue exists, or if GitHub delayed it past midnight Vilnius time.
-      # Without the hour check a late run writes tomorrow's issue at night and the morning runs then skip.
+      # An automatic run skips if today's issue exists, or if it starts before 02:00 Vilnius time.
+      # Without the hour check a run delayed from the previous evening would write the new day's issue at midnight.
       - name: Skip if today's issue exists or the run is too early
         id: done
         run: |
           HOUR=$(TZ=Europe/Vilnius date +%-H)
-          if [ "${{ github.event_name }}" = schedule ] && { [ -f "issues/${TODAY}.json" ] || [ "$HOUR" -lt 6 ]; }; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+          AUTO=false
+          if [ "${{ github.event_name }}" = schedule ] || [ "${{ inputs.auto }}" = true ]; then AUTO=true; fi
+          if [ "$AUTO" = true ] && { [ -f "issues/${TODAY}.json" ] || [ "$HOUR" -lt 2 ]; }; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Download feeds
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
