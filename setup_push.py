@@ -38,7 +38,7 @@ def main():
         sys.exit("push is already set up. New keys would cut off every subscriber. Use --force to redo it anyway.")
     toml_path = WORKER / "wrangler.toml"
     toml = toml_path.read_text()
-    if "kv_namespaces" not in toml:
+    if "[[kv_namespaces]]" not in toml:
         out = run(["npx", "wrangler", "kv", "namespace", "create", "SUBS"], cwd=WORKER)
         m = re.search(r'"?id"?\s*[=:]\s*"([0-9a-f]{32})"', out)
         if not m:

@@ -2,3 +2,7 @@ name = "naujienos-push"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 # setup_push.py appends the SUBS kv_namespaces block after creating the namespace.
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "ecc7e3b6380448b8aa779122a3fd149c"
