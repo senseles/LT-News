@@ -81,6 +81,8 @@ def validate(issue, filename):
             for k in ("label", "why", "opinion"):
                 need(k not in it or is_str(it[k]), f"{k} must be a non-empty string")
             need("url" not in it or (is_str(it["url"]) and it["url"].startswith("https://")), f"item url must start with https://: {it.get('url')}")
+            need("body" not in it or (isinstance(it["body"], list) and 2 <= len(it["body"]) <= 6 and all(is_str(b) for b in it["body"])),
+                 f"item body must be 2-6 paragraphs: {it['text'][:50]}")
         if "table" in s:
             t = s["table"]
             need(isinstance(t.get("head"), list) and isinstance(t.get("rows"), list), "table needs head and rows")
@@ -213,10 +215,15 @@ def render_item(it, anchor=""):
         parts.append(f' <span class="opinion">Mano vertinimas</span>{escape(it["opinion"])}')
     if "why" in it:
         parts.append(f'<span class="why">{escape(it["why"])}</span>')
+    link = ""
     if "url" in it:
         host = urllib.parse.urlsplit(it["url"]).hostname or ""
         host = host.removeprefix("www.")
-        parts.append(f'<a class="more" href="{escape(it["url"])}" target="_blank" rel="noopener">Skaityti daugiau: {escape(host)} →</a>')
+        link = f'<a class="more" href="{escape(it["url"])}" target="_blank" rel="noopener">Originalas: {escape(host)} →</a>'
+    if "body" in it:
+        paras = "".join(f"<p>{escape(b)}</p>" for b in it["body"])
+        parts.append(f'<details class="story"><summary>Skaityti čia</summary><div class="body">{paras}</div></details>')
+    parts.append(link)
     ident = f' id="{anchor}"' if anchor else ""
     return f"<li{ident}>" + "".join(parts) + "</li>"
 

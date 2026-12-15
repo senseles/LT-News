@@ -28,7 +28,7 @@ concurrency:
 jobs:
   news:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 200
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -114,6 +114,38 @@ jobs:
       - name: Validate issue
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: python3 build.py --check "issues/${TODAY}.json"
+
+      # "Skaityti čia" texts for every item. Optional: if this part fails, the issue goes out without them.
+      - name: Prepare longer texts
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        run: |
+          cp "issues/${TODAY}.json" issue-backup.json
+          python3 bodies.py prepare "issues/${TODAY}.json"
+
+      - name: Write longer texts with Claude
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 100
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            TODAY=${{ env.TODAY }}
+            Read prompts/bodies.md and follow it exactly. Fill every chunk file in work/bodies/.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 500
+            --allowedTools "WebSearch,WebFetch,Read,Write,Glob,Bash(python3 bodies.py check:*)"
+
+      - name: Merge longer texts
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        run: |
+          python3 bodies.py merge "issues/${TODAY}.json"
+          if ! python3 build.py --check "issues/${TODAY}.json"; then
+            echo "merged issue failed the check, restoring the issue without longer texts"
+            cp issue-backup.json "issues/${TODAY}.json"
+          fi
 
       - name: Commit issue
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
