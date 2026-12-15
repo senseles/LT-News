@@ -30,8 +30,10 @@ For world news, start by opening these section pages with WebFetch and listing e
 - https://www.france24.com/en/asia-pacific/
 - https://www.france24.com/en/africa/
 - https://www.france24.com/en/middle-east/
-- https://kyivindependent.com/
-Use other open outlets too, for example cnbc.com, cbsnews.com, abcnews.com, usnews.com, timesofisrael.com, scmp.com and kyivpost.com.
+- https://abcnews.com/International
+- https://www.sbs.com.au/news/topic/world
+Use other open outlets too, for example nbcnews.com, cbsnews.com, cnbc.com, usnews.com, timesofisrael.com and scmp.com. Follow the priority order in prompts/saltiniai.md when choosing the item `url`.
+For Ukraine and Russia, prefer The Guardian, ABC News, SBS News, Reuters and BBC. Use kyivindependent.com or kyivpost.com only for front-line and Ukrainian domestic details that the higher outlets do not carry. Never take a top story's `url` from a Ukrainian outlet when a higher outlet covers the same story.
 Open the individual articles you use. Confirm big claims with a second independent outlet.
 For Lithuania, open https://www.lrt.lt/en/news-in-english and https://www.lrt.lt/naujienos/lietuvoje.
 First catch the biggest headlines so nothing major is missed: search "top world news today", "Reuters", "AP news" with today's date. Leader changes, ceasefires, wars, elections, disasters and central bank decisions must never be missed.

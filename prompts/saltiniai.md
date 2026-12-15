@@ -5,15 +5,16 @@ Sąrašuose eilės tvarka yra prioritetas: pirmesnis šaltinis svarbesnis.
 
 ## Pasaulis
 1. The Guardian
-2. Reuters
-3. The Economist
-4. BBC
-5. Al Jazeera
-6. Euronews
-7. France 24
-8. Kyiv Independent
-9. CNBC
-10. CBS News, ABC News, Times of Israel, SCMP, Kyiv Post
+2. ABC News
+3. SBS News
+4. Reuters
+5. The Economist
+6. BBC
+7. NBC, CBS News, Times of Israel, SCMP
+8. Euronews
+9. France 24
+10. Al Jazeera
+11. Kyiv Independent, Kyiv Post: tik Ukrainos fronto ir vidaus naujienoms, kurių nėra aukštesniuose šaltiniuose
 
 ## Lietuva
 1. LRT
@@ -51,3 +52,7 @@ Formatas: `- Pavadinimas | adresas`. Guardian rašomas kaip `guardian:skiltis,sk
 - BBC, business | https://feeds.bbci.co.uk/news/business/rss.xml
 - BBC, technology | https://feeds.bbci.co.uk/news/technology/rss.xml
 - Verslo žinios | https://www.vz.lt/rss
+- ABC News, world | https://abcnews.go.com/abcnews/internationalheadlines
+- ABC News, US | https://abcnews.go.com/abcnews/usheadlines
+- SBS News, world | https://www.sbs.com.au/news/topic/world/feed
+- SBS News, latest | https://www.sbs.com.au/news/topic/latest/feed
