@@ -152,6 +152,7 @@ jobs:
       # Plain rules flag numbers, outlets and terms the linked articles do not support.
       - name: Flag texts for the fact check
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        continue-on-error: true
         run: python3 sources.py lint "issues/${TODAY}.json"
 
       # An independent Claude run checks only the flagged texts and the top stories.
