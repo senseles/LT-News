@@ -1,0 +1,24 @@
+# Send the push notification for the latest issue again, without writing or publishing anything.
+name: Pranešimas be numerio
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send notification for the latest issue
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: |
+          pip install --quiet pywebpush
+          LATEST=$(ls issues/*.json | sort | tail -1)
+          echo "issue: $LATEST"
+          python3 notify.py "$LATEST"
