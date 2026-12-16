@@ -9,13 +9,16 @@ import json
 import os
 import pathlib
 import sys
+import urllib.parse
 import urllib.request
 
 from build import BASE_URL, PUSH, lt_date, top_text
 
 UA = "Mozilla/5.0 (compatible; LT-News/1.0; +https://senseles.github.io/LT-News/)"
 
-CONTACT = BASE_URL  # VAPID "sub" claim: a contact URL for push services
+# VAPID "sub" claim: a contact for push services. py_vapid accepts a mailto: address or a bare https origin,
+# so the site's origin without its path.
+CONTACT = "https://" + urllib.parse.urlsplit(BASE_URL).hostname
 
 
 def call(path, method="GET", body=None):
@@ -54,6 +57,10 @@ def main(path):
             else:
                 failed += 1
                 print(f"push failed with status {status}", file=sys.stderr)
+        except Exception as e:  # one broken subscription must not stop the others
+            failed += 1
+            # Only the type: the message can contain the subscription endpoint, and the Actions log is public.
+            print(f"push failed: {type(e).__name__}", file=sys.stderr)
     print(f"notifications: {sent} sent, {gone} expired and removed, {failed} failed, {len(subs)} subscribers")
 
 
