@@ -40,7 +40,7 @@ def main(path, update=False):
     issue = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     if update:
         u = issue["update"]
-        msg = {"title": f"Naujienos atnaujintos, {u['time']}", "body": u["items"][0]["text"], "url": "./#atnaujinta"}
+        msg = {"title": f"Naujienos atnaujintos, {u['time']}", "body": u["items"][0]["text"], "url": "./"}
     else:
         msg = {"title": f"Naujienos, {lt_date(issue['date'])}", "body": top_text(issue["top"][0]), "url": "./"}
     payload = json.dumps(msg, ensure_ascii=False)
