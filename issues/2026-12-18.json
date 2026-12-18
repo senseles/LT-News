@@ -1439,5 +1439,73 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Pasaulis",
+    "label": "Krymo tiltas",
+    "text": "Ukrainos dronai vėl smogė Kerčės geležinkelio tiltui, jungiančiam Krymą su Rusija. Traukinių eismas buvo trumpam sustabdytas.",
+    "why": "Tiltas laikomas Putino valdžios okupuotame Kryme simboliu.",
+    "url": "https://www.theguardian.com/world/2026/dec/18/ukraine-fresh-drone-strike-kerch-bridge-annexed-crimea-russia",
+    "body": [
+     "Ukrainos dronai penktadienį atakavo Kerčės geležinkelio tiltą. Jis jungia okupuotą Krymo pusiasalį su Rusija. Apie ataką paskelbė Maskva. Rusijos transporto ministerija pranešė, kad traukinių eismas po kelių valandų pertraukos jau atnaujintas.",
+     "Pirmosios žinios rodo, kad žala nebuvo didelė. Maskvos paskirtas Krymo vadovas Sergejus Aksionovas pareiškė, kad priešas vėl užpuolė tiltą, o Rusijos transporto ministerija patvirtino laikiną traukinių eismo sustabdymą. Kijevas atsakomybės kol kas neprisiėmė. Tačiau žalos apimtis kol kas neaiški.",
+     "Praėjusį mėnesį panašūs smūgiai jau pražlugdė lygiagretų kelių tilto ruožą. Dabar ataka nukreipta į likusią geležinkelio atkarpą. Daugiau kaip 19 kilometrų ilgio tiltas kainavo milijardus dolerių.",
+     "Tiltas laikomas Vladimiro Putino valdžios Kryme simboliu. Rusijos prezidentas 2018 metais jį atidarė, pats važiuodamas sunkvežimiu. Ukraina tiltą smogė ne kartą nuo 2022 metų pradžios. Putinas yra grasinęs Kijevui „daug skausmingesniais“ smūgiais."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Indija",
+    "text": "Indijos Vakarų Bengalijos anglies kasykloje po sprogimo rasta dar šeši kūnai. Žuvusiųjų jau yra 42.",
+    "why": "Tai gali tapti mirtingiausia šalies anglies kasyklos nelaime nuo 1995 metų.",
+    "url": "https://www.aljazeera.com/news/2026/12/18/death-toll-from-india-coal-mine-explosion-rises-to-42",
+    "body": [
+     "Sprogimas Činakurio kasykloje Vakarų Bengalijoje įvyko praėjusį sekmadienį. Pasak Al Jazeera, pareigūnai dabar skaičiuoja 42 žuvusiuosius. Penktadienį gelbėtojai surado dar šešis kūnus. Iš pradžių manyta, kad požemyje įstrigo iki 60 žmonių.",
+     "Gelbėjimo darbai sunkėja. Gelbėtojai įrengė vėdinimo kanalą, bet toliau eiti sunku dėl nuolaužų ir nuodingų dujų. Kai kuriose dalyse smalkių yra daugiau nei 40 kartų virš leistinos ribos. Regiono policijos vadovo teigimu, pastangos suvaldyti dujų lygį įvykdytos maždaug 60 procentų.",
+     "Dalį aukų reikės atpažinti pagal DNR. Kai kurios šeimos jau penkias dienas laukia prie kasyklos. Valstijos vyriausybė paskelbė kompensacijų paketą. Kasyklą valdo valstybinės „Coal India“ dukterinė įmonė kartu su privačia bendrove.",
+     "Profsąjungos atstovas kaltina operatorius, kad šie ignoravo saugos įspėjimus. Nelaimė atnaujino raginimus nutraukti privataus sektoriaus dalyvavimą anglies kasyboje."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Maduro byla",
+    "text": "Nicolás Maduro Niujorko teisme reikalauja nutraukti bylą, nes esą turi valstybės vadovo imunitetą. Teisėja Analisa Torres argumentus išklausė ketvirtadienį.",
+    "why": "Jei imuniteto argumentai nepavyks, teismas numatytas 2027 metų birželį.",
+    "url": "https://www.aljazeera.com/news/2026/12/18/venezuelas-maduro-seeks-dismissal-of-us-charges-citing-sovereign-immunity",
+    "body": [
+     "Teisėja Analisa Torres Niujorke išklausė buvusio Venesuelos prezidento Nicolás Maduro ir jo žmonos Cilios Flores gynėjų argumentus. Pora neigia kaltę. Ji laikoma Bruklino kalėjime nuo sausio 3 dienos, kai JAV pajėgos juos sulaikė Karakase.",
+     "Gynyba prašo bylą nutraukti dėl suvereniteto imuniteto. Advokatas Barry Pollackas teigė, kad Venesuela imuniteto niekada neatšaukė. Jo žodžiais, tyla nėra atšaukimas. Gynyba taip pat remiasi imunitetu, kuris gali saugoti buvusius pareigūnus už valstybės vardu atliktus veiksmus.",
+     "Prokurorai atsikerta, kad Karakasas JAV byloje oficialiai neprašė imuniteto Maduro ar Flores. Vašingtonas nuo 2019 metų nepripažįsta Maduro teisėtu šalies vadovu. Prokurorai taip pat tvirtina, kad kankinimai negali būti laikomi oficialiais veiksmais.",
+     "Maduro buvo apkaltintas 2020 metais, kai JAV apkaltino jį bendradarbiavimu su Kolumbijos sukilėliais gabenant kokainą. Spalį pridėtas kaltinimas sąmokslu kankinti. Gresia iki gyvos galvos. Teismas numatytas 2027 metų birželio 14 dieną. Teisėja sakė, kad apeliacijos gali procesą sulėtinti."
+    ]
+   },
+   {
+    "section": "Lietuva",
+    "label": "Orlen",
+    "text": "„Orlen“ degalinės Lietuvoje atsigauna iš lėto: penktadienio rytą veikė ne visos.",
+    "why": "Vairuotojams dar kurį laiką gali tekti ieškoti kitų degalinių.",
+    "url": "https://www.lrt.lt/naujienos/eismas/7/3148062/penktadienio-ryta-zinia-is-orlen-lietuvoje-dirba-dar-ne-visos-degalines",
+    "body": [
+     "Lietuvoje veikiančių „Orlen“ degalinių darbas buvo sutrikdytas. Kol kas sutrikimo priežasčių ir mastą patikimai patvirtinti nepavyko, nes pagrindinio šaltinio straipsnio atsisiųsti nepavyko.",
+     "Remiantis straipsnio antrašte, penktadienio rytą dirbo ne visos bendrovės degalinės Lietuvoje. Tikslus veikiančių degalinių skaičius ir jų vietos čia nenurodomi.",
+     "Vairuotojams verta prieš kelionę pasitikslinti, ar jų įprasta „Orlen“ degalinė veikia."
+    ]
+   },
+   {
+    "section": "Rinkos",
+    "label": "Japonija",
+    "text": "Japonijos centrinis bankas padidino bazinę palūkanų normą 0,25 punkto iki 1,5 proc. Palūkanos šiemet kelamos trečią kartą.",
+    "why": "Pirmą kartą per 37 metus Japonijos bankas palūkanas per vienerius metus kėlė tris kartus.",
+    "url": "https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&at_campaign=rss",
+    "body": [
+     "Japonijos centrinis bankas penktadienį padidino bazinę palūkanų normą 25 baziniais punktais. Ji pakilo iki 1,5 procento. Ankstesnė norma buvo 1,25 procento.",
+     "BBC rašo, kad tai trečias palūkanų didinimas šiais metais po birželio ir rugsėjo kėlimų. Per vienerius metus bankas normą tris kartus kėlė pirmą kartą per 37 metus. Centrinis bankas taip bando suvaldyti infliaciją.",
+     "Valdytojas Kazuo Ueda penktadienį sakė, kad bankas toliau priims „tinkamus sprendimus“, o politikos kryptis yra palūkanas toliau didinti. Jo teigimu, didinimo laikas ir tempas nėra iš anksto nustatyti. Sprendimą valdyba palaikė 7 balsais prieš 2."
+    ]
+   }
+  ]
+ }
 }
