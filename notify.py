@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Send a Web Push notification about one issue to every subscriber.
 
-Usage: python3 notify.py issues/<date>.json
+Usage: python3 notify.py issues/<date>.json [--update]
+With --update it announces the afternoon update of that issue instead of the issue itself.
 Needs PUSH_TOKEN and VAPID_PRIVATE_KEY in the environment and the worker url in push.json.
 Without them it prints a note and exits 0, so the workflow keeps working before push is set up.
 """
@@ -30,18 +31,19 @@ def call(path, method="GET", body=None):
         return json.loads(r.read() or b"null")
 
 
-def main(path):
+def main(path, update=False):
     if not (PUSH.get("worker") and os.environ.get("PUSH_TOKEN") and os.environ.get("VAPID_PRIVATE_KEY")):
         print("push not configured, skipping notifications")
         return
     from pywebpush import webpush, WebPushException
 
     issue = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
-    payload = json.dumps({
-        "title": f"Naujienos, {lt_date(issue['date'])}",
-        "body": top_text(issue["top"][0]),
-        "url": "./",
-    }, ensure_ascii=False)
+    if update:
+        u = issue["update"]
+        msg = {"title": f"Naujienos atnaujintos, {u['time']}", "body": u["items"][0]["text"], "url": "./#atnaujinta"}
+    else:
+        msg = {"title": f"Naujienos, {lt_date(issue['date'])}", "body": top_text(issue["top"][0]), "url": "./"}
+    payload = json.dumps(msg, ensure_ascii=False)
     subs = call("/list")
     sent = gone = failed = 0
     for sub in subs:
@@ -65,4 +67,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], "--update" in sys.argv[2:])

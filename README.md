@@ -6,7 +6,11 @@ Kasdienės naujienos lietuviškai: https://senseles.github.io/LT-News/
 - `prompts/daily.md` aprašo, kaip renkamos ir tikrinamos naujienos.
 - `build.py` iš numerių sugeneruoja svetainę, archyvą ir RSS.
 
-Rankinis paleidimas: Actions, "Dienos naujienos", Run workflow.
+Apie 14 val. `update.yml` prie dienos numerio prideda 3–8 naujas naujienas. Claude rašo tik `work/update.json` pagal `prompts/update.md`, faktus tikrina pagal `prompts/update-verify.md`, o `update.py` papildymą įrašo į numerį kaip laukelį `update`.
+
+Abu paleidimus pradeda Cloudflare Worker cron `push-worker/wrangler.toml`. GitHub schedule tik atsarginis.
+
+Rankinis paleidimas: Actions, "Dienos naujienos" arba "Popietinis papildymas", Run workflow.
 
 ## Programėlė ir pranešimai
 

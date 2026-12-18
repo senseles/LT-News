@@ -1,5 +1,5 @@
 // Stores Web Push subscriptions for the Naujienos site in Workers KV.
-// Its cron triggers also start the daily workflow, because GitHub's own schedule often drops runs.
+// Its cron triggers also start the daily and afternoon workflows, because GitHub's own schedule often drops runs.
 // The site posts to /subscribe and /unsubscribe. The GitHub workflow reads /list with PUSH_TOKEN
 // and sends the notifications itself with pywebpush (see notify.py).
 
@@ -44,8 +44,14 @@ function authorized(req, env) {
   return env.PUSH_TOKEN && req.headers.get('Authorization') === `Bearer ${env.PUSH_TOKEN}`;
 }
 
-async function startWorkflow(env) {
-  const r = await fetch('https://api.github.com/repos/senseles/LT-News/actions/workflows/daily.yml/dispatches', {
+// Morning crons start the daily issue, crons from 10:00 UTC on start the afternoon update.
+function workflowFor(cron) {
+  const hour = Number(String(cron || '').split(' ')[1]);
+  return hour >= 10 ? 'update.yml' : 'daily.yml';
+}
+
+async function startWorkflow(env, workflow) {
+  const r = await fetch(`https://api.github.com/repos/senseles/LT-News/actions/workflows/${workflow}/dispatches`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -59,7 +65,7 @@ async function startWorkflow(env) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(startWorkflow(env));
+    ctx.waitUntil(startWorkflow(env, workflowFor(event.cron)));
   },
 
   async fetch(req, env) {

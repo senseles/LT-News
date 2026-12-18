@@ -3,6 +3,7 @@
 
   python3 sources.py fetch issues/<date>.json   save the text of every linked article in work/sources/
   python3 sources.py lint issues/<date>.json    write work/flags.json: texts the fact check must look at
+Both also take work/update.json, the afternoon update; then every update item is flagged for the fact check.
 
 The writer and the fact checker read the saved texts instead of fetching every page again, and the
 fact checker looks only at flagged texts and top stories. That keeps the Claude steps short.
@@ -91,6 +92,8 @@ def article(url):
 
 
 def urls_of(issue):
+    if "sections" not in issue:  # the afternoon update file
+        return list(dict.fromkeys(it["url"] for it in issue["items"] if it.get("url")))
     out = [t["url"] for t in issue["top"] if isinstance(t, dict) and t.get("url")]
     out += [it["url"] for s in issue["sections"] for it in s.get("items", []) if it.get("url")]
     return list(dict.fromkeys(out))
@@ -183,6 +186,11 @@ def lint(path):
         if found or always:
             flags.append({"where": where, "url": url, "source": index.get(url), "problems": found})
 
+    if "sections" not in issue:  # the afternoon update file: few items, so the fact check reads them all
+        for n, it in enumerate(issue["items"]):
+            text = "\n".join([it.get(k, "") for k in ("text", "why", "opinion")] + it.get("body", []))
+            add(f"{path} items[{n}]", text, it.get("url"), always=True)
+        issue = {"top": [], "sections": []}
     for n, t in enumerate(issue["top"]):
         if isinstance(t, dict):
             add(f"issue top[{n}]", t["text"] + "\n" + "\n".join(t.get("body", [])), t.get("url"), always=True)
@@ -190,7 +198,7 @@ def lint(path):
         for ii, it in enumerate(s.get("items", [])):
             text = "\n".join(it.get(k, "") for k in ("text", "why", "opinion"))
             add(f"issue sections[{si}] \"{s['title']}\" items[{ii}]", text, it.get("url"))
-    for f in sorted((WORK / "bodies").glob("*.json")):
+    for f in sorted((WORK / "bodies").glob("*.json")) if issue["sections"] else []:
         for e in json.loads(f.read_text(encoding="utf-8")):
             if e.get("body"):
                 add(f"{f.relative_to(ROOT)} s={e['s']} i={e['i']} body", "\n".join(e["body"]), e.get("url"))

@@ -14,6 +14,8 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import escape
 
+import update as afternoon
+
 ROOT = pathlib.Path(__file__).parent
 ISSUES = ROOT / "issues"
 SITE = ROOT / "site"
@@ -88,6 +90,11 @@ def validate(issue, filename):
             need(isinstance(t.get("head"), list) and isinstance(t.get("rows"), list), "table needs head and rows")
             for r in t["rows"]:
                 need(isinstance(r, list) and len(r) == len(t["head"]), "table row length must match head")
+    if "update" in issue:
+        try:
+            afternoon.validate(issue["update"])
+        except afternoon.UpdateError as e:
+            raise IssueError(str(e))
     for w in issue.get("watch", []):
         need(is_str(w.get("when")) and is_str(w.get("text")), "watch entries need when and text")
     need(all(is_str(u) for u in issue.get("unverified", [])), "unverified must be strings")
@@ -171,6 +178,9 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
 .story .body{display:grid;gap:10px;margin:10px 0 4px;padding-left:14px;border-left:2px solid var(--accent-soft)}
 .story .body p{margin:0}
 .jump{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.upd{background:var(--surface);border:2px solid var(--accent);border-radius:10px;padding:20px 22px}
+.upd h2{color:var(--accent)}
+.upd .sec{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:6px}
 .jump:hover,.jump:focus-visible{color:var(--accent);text-decoration-color:var(--accent)}
 li[id]{scroll-margin-top:16px}
 li:target{background:var(--accent-soft);border-radius:6px;box-shadow:0 0 0 6px var(--accent-soft)}
@@ -199,7 +209,7 @@ def page(title, body, rel, latest_date):
 <body data-latest="{escape(latest_date)}"><div class="wrap">
 <nav><a class="brand" href="{rel}index.html">{SITE_NAME}</a><a href="{rel}archyvas.html">Archyvas</a><a href="{rel}prenumerata.html">Prenumeruoti</a></nav>
 {body}
-<footer>Kasdien atnaujinama apie 7 val. Lietuvos laiku. Faktai tikrinami keliuose šaltiniuose, prognozės pažymėtos „Mano vertinimas“. Parengė Claude.</footer>
+<footer>Naujas numeris kasdien apie 8 val., papildymas apie 14 val. Lietuvos laiku. Faktai tikrinami keliuose šaltiniuose, prognozės pažymėtos „Mano vertinimas“. Parengė Claude.</footer>
 </div>{NEW_BADGE_JS}
 <script>window.NAUJIENOS_PUSH={json.dumps({"sw": rel + "sw.js", "worker": PUSH["worker"], "vapid": PUSH["vapid_public"]})}</script>
 <script src="{rel}app.js" defer></script></body></html>
@@ -246,11 +256,27 @@ def render_top(t, anchors):
             f'<div class="body">{paras}{link}</div></details></li>')
 
 
+def stamp(issue):
+    """What the "Nauja" badge compares: the date, plus a suffix once the afternoon update is out."""
+    return issue["date"] + ("-u" if "update" in issue else "")
+
+
+def render_update(u):
+    items = []
+    for it in u["items"]:
+        li = render_item(it)
+        items.append(li.replace("<li>", f'<li><span class="sec">{escape(it["section"])}</span>', 1))
+    return (f'<section class="upd" id="atnaujinta"><h2>Atnaujinta {escape(u["time"])}</h2><ul>'
+            + "".join(items) + "</ul></section>")
+
+
 def render_issue(issue, is_latest):
     kind = "Savaitės apžvalga" if issue["kind"] == "weekly" else "Dienos naujienos"
     badge = '<span class="new" id="new" hidden>Nauja</span>' if is_latest else ""
     h = [f'<header><div class="kicker"><span>{kind} · {escape(lt_date(issue["date"]))}</span>{badge}</div>'
          f'<h1>{escape(issue["title"])}, {escape(issue["period"])}</h1></header>']
+    if "update" in issue:
+        h.append(render_update(issue["update"]))
     # Each top headline links to the section item with the same url, so the reader can jump to it.
     anchors = {}
     for n, s in enumerate(issue["sections"]):
@@ -303,7 +329,7 @@ def render_subscribe():
 <button class="btn" id="install" type="button" hidden>Įdiegti programėlę</button>
 <p id="install-note"></p></section>
 <section class="sub"><h2>Pranešimai</h2>
-<p>Kas rytą, kai paskelbiamas naujas numeris, telefone gausite trumpą pranešimą su svarbiausia naujiena.</p>
+<p>Kas rytą, kai paskelbiamas naujas numeris, ir po pietų, kai jis papildomas, telefone gausite trumpą pranešimą su svarbiausia naujiena.</p>
 <button class="btn" id="push" type="button" hidden>Įjungti pranešimus</button>
 <p id="push-note"></p></section>
 <section class="sub"><h2>Naršyklėje</h2>
@@ -322,8 +348,15 @@ var r=document.createRange();r.selectNodeContents(document.getElementById('feed'
 def render_feed(issues):
     items = []
     for i in issues[:30]:
-        dt = datetime.strptime(i["date"], "%Y-%m-%d").replace(hour=5, tzinfo=timezone.utc)
+        dt = datetime.strptime(i["date"], "%Y-%m-%d").replace(hour=6, tzinfo=timezone.utc)
         url = f"{BASE_URL}i/{i['date']}.html"
+        if "update" in i:
+            u = i["update"]
+            udesc = "<ul>" + "".join(f"<li>{escape(it['text'])}</li>" for it in u["items"]) + "</ul>"
+            items.append(
+                f"<item><title>Atnaujinta {escape(u['time'])}, {escape(i['period'])}</title><link>{url}#atnaujinta</link>"
+                f"<guid isPermaLink=\"true\">{url}#atnaujinta</guid><pubDate>{format_datetime(dt.replace(hour=12))}</pubDate>"
+                f"<description>{escape(udesc)}</description></item>")
         desc = "<ol>" + "".join(f"<li>{escape(top_text(t))}</li>" for t in i["top"]) + "</ol>"
         items.append(
             f"<item><title>{escape(i['title'])}, {escape(i['period'])}</title><link>{url}</link>"
@@ -340,7 +373,7 @@ def build():
     need(issues, "no issues found")
     latest = issues[0]
     (SITE / "i").mkdir(parents=True, exist_ok=True)
-    d = latest["date"]
+    d = stamp(latest)
     (SITE / "index.html").write_text(page(f"{SITE_NAME}", render_issue(latest, True), "", d), encoding="utf-8")
     for i in issues:
         (SITE / "i" / f"{i['date']}.html").write_text(

@@ -1,0 +1,161 @@
+name: Popietinis papildymas
+
+on:
+  # The main trigger is the Cloudflare Worker cron in push-worker/wrangler.toml, at 14:00 Vilnius in winter.
+  # It sends workflow_dispatch with auto=true. GitHub's own schedule below is only a backup, it often drops runs.
+  # Automatic runs skip when today's update exists; a manual run always rewrites it.
+  schedule:
+    - cron: "17 12 * * *"
+    - cron: "53 12 * * *"
+  workflow_dispatch:
+    inputs:
+      auto:
+        description: "Automatic run: skip if today's update exists"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Same group as the morning workflow, so the two never commit or deploy at the same time.
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set date and time
+        run: |
+          echo "TODAY=$(TZ=Europe/Vilnius date +%F)" >> "$GITHUB_ENV"
+          echo "TIME=$(TZ=Europe/Vilnius date +%H):00" >> "$GITHUB_ENV"
+
+      # No update without a morning issue. An automatic run also skips when the update exists,
+      # or before 13:00 Vilnius, so a late morning backup can never post an afternoon update.
+      - name: Skip if there is nothing to update
+        id: done
+        run: |
+          HOUR=$(TZ=Europe/Vilnius date +%-H)
+          AUTO=false
+          if [ "${{ github.event_name }}" = schedule ] || [ "${{ inputs.auto }}" = true ]; then AUTO=true; fi
+          if [ ! -f "issues/${TODAY}.json" ]; then echo "no morning issue for ${TODAY}"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          HAS=$(python3 -c "import json,sys; print('update' in json.load(open(sys.argv[1])))" "issues/${TODAY}.json")
+          if [ "$AUTO" = true ] && { [ "$HAS" = True ] || [ "$HOUR" -lt 13 ]; }; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Download feeds and list the morning headlines
+        if: steps.done.outputs.skip != 'true'
+        env:
+          GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
+        run: |
+          python3 fetch_feeds.py 9
+          python3 update.py morning "issues/${TODAY}.json"
+
+      - name: Write update with Claude
+        if: steps.done.outputs.skip != 'true'
+        timeout-minutes: 50
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            TODAY=${{ env.TODAY }}
+            TIME=${{ env.TIME }}
+            Read prompts/update.md and follow it exactly. Write work/update.json.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 150
+            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(python3 update.py check:*)"
+
+      - name: Validate update
+        if: steps.done.outputs.skip != 'true'
+        run: python3 update.py check work/update.json "issues/${TODAY}.json"
+
+      # The fact check is optional: if it fails or breaks the file, the checked writer's version goes out.
+      - name: Download sources and flag the update
+        if: steps.done.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
+        run: |
+          cp work/update.json work/update-backup.json
+          python3 sources.py fetch work/update.json || echo "source download failed, the fact check will look itself"
+          python3 sources.py lint work/update.json
+
+      - name: Fact check with Claude
+        if: steps.done.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 30
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            TODAY=${{ env.TODAY }}
+            Read prompts/update-verify.md and follow it exactly.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 80
+            --allowedTools "WebSearch,WebFetch,Read,Edit,Write,Glob,Bash(python3 update.py check:*)"
+
+      - name: Merge update into the issue
+        if: steps.done.outputs.skip != 'true'
+        run: |
+          echo "--- fact check log ---"; cat work/verify-log.md 2>/dev/null || echo "no fact check log"
+          if ! python3 update.py guard work/update-backup.json work/update.json || ! python3 update.py check work/update.json; then
+            echo "the fact check broke the update, restoring the version before it"
+            cp work/update-backup.json work/update.json
+          fi
+          python3 update.py merge work/update.json "issues/${TODAY}.json"
+          python3 build.py --check "issues/${TODAY}.json"
+
+      - name: Commit update
+        if: steps.done.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "issues/${TODAY}.json"
+          git commit -m "Papildymas ${TODAY} ${TIME}"
+          git pull --rebase origin main
+          git push
+
+      - name: Build site
+        if: steps.done.outputs.skip != 'true'
+        run: python3 build.py
+
+      - uses: actions/configure-pages@v5
+        if: steps.done.outputs.skip != 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.done.outputs.skip != 'true'
+        with:
+          path: site
+      - id: deploy
+        if: steps.done.outputs.skip != 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retrying the deploy
+        if: steps.done.outputs.skip != 'true' && steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy_retry
+        if: steps.done.outputs.skip != 'true' && steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+      - name: Notify subscribers
+        if: steps.done.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: |
+          pip install --quiet pywebpush
+          python3 notify.py "issues/${TODAY}.json" --update
