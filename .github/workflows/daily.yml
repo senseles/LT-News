@@ -75,6 +75,18 @@ jobs:
             --max-turns 400
             --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(python3 build.py --check:*)"
 
+      # Claude may change only today's issue and work/. Undo any other change before a script of this repo
+      # runs again, so text from a web page can never turn into code that runs with the secrets below.
+      - name: Restore repository files after the writer
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        run: |
+          mkdir -p work
+          if [ -f "issues/${TODAY}.json" ]; then cp "issues/${TODAY}.json" work/keep-issue.json; fi
+          git checkout -- .
+          git clean -fdq -e issue-backup.json
+          rm -rf __pycache__
+          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "issues/${TODAY}.json"; fi
+
       - name: Check issue (pass 1)
         id: check1
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
@@ -97,6 +109,18 @@ jobs:
             --max-turns 400
             --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(python3 build.py --check:*)"
 
+      # Claude may change only today's issue and work/. Undo any other change before a script of this repo
+      # runs again, so text from a web page can never turn into code that runs with the secrets below.
+      - name: Restore repository files after pass 2
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        run: |
+          mkdir -p work
+          if [ -f "issues/${TODAY}.json" ]; then cp "issues/${TODAY}.json" work/keep-issue.json; fi
+          git checkout -- .
+          git clean -fdq -e issue-backup.json
+          rm -rf __pycache__
+          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "issues/${TODAY}.json"; fi
+
       - name: Check issue (pass 2)
         id: check2
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true' && steps.check1.outcome == 'failure'
@@ -117,6 +141,18 @@ jobs:
             --model claude-sonnet-5-5
             --max-turns 300
             --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(python3 build.py --check:*)"
+
+      # Claude may change only today's issue and work/. Undo any other change before a script of this repo
+      # runs again, so text from a web page can never turn into code that runs with the secrets below.
+      - name: Restore repository files after pass 3
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        run: |
+          mkdir -p work
+          if [ -f "issues/${TODAY}.json" ]; then cp "issues/${TODAY}.json" work/keep-issue.json; fi
+          git checkout -- .
+          git clean -fdq -e issue-backup.json
+          rm -rf __pycache__
+          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "issues/${TODAY}.json"; fi
 
       - name: Validate issue
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
@@ -150,6 +186,18 @@ jobs:
             --allowedTools "WebSearch,WebFetch,Read,Write,Glob,Bash(python3 bodies.py check:*)"
 
       # Plain rules flag numbers, outlets and terms the linked articles do not support.
+      # Claude may change only today's issue and work/. Undo any other change before a script of this repo
+      # runs again, so text from a web page can never turn into code that runs with the secrets below.
+      - name: Restore repository files after the longer texts
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        run: |
+          mkdir -p work
+          if [ -f "issues/${TODAY}.json" ]; then cp "issues/${TODAY}.json" work/keep-issue.json; fi
+          git checkout -- .
+          git clean -fdq -e issue-backup.json
+          rm -rf __pycache__
+          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "issues/${TODAY}.json"; fi
+
       - name: Flag texts for the fact check
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         continue-on-error: true
@@ -171,6 +219,18 @@ jobs:
             --model claude-sonnet-5-5
             --max-turns 150
             --allowedTools "WebSearch,WebFetch,Read,Edit,Write,Glob,Bash(python3 build.py --check:*),Bash(python3 bodies.py check:*)"
+
+      # Claude may change only today's issue and work/. Undo any other change before a script of this repo
+      # runs again, so text from a web page can never turn into code that runs with the secrets below.
+      - name: Restore repository files after the fact check
+        if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
+        run: |
+          mkdir -p work
+          if [ -f "issues/${TODAY}.json" ]; then cp "issues/${TODAY}.json" work/keep-issue.json; fi
+          git checkout -- .
+          git clean -fdq -e issue-backup.json
+          rm -rf __pycache__
+          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "issues/${TODAY}.json"; fi
 
       - name: Merge longer texts
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
