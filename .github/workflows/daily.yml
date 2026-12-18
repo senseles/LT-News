@@ -1,14 +1,14 @@
 name: Dienos naujienos
 
 on:
-  # The main trigger is the Cloudflare Worker cron in push-worker/wrangler.toml, at 03:00 Vilnius in winter.
+  # The main trigger is the Cloudflare Worker cron in push-worker/wrangler.toml, at 07:30 Vilnius in winter.
   # It sends workflow_dispatch with auto=true. GitHub's own schedule below is only a backup, it often drops runs.
   # Automatic runs skip when today's issue exists; a manual run always rewrites it.
   schedule:
-    - cron: "17 1 * * *"
-    - cron: "47 2 * * *"
-    - cron: "11 4 * * *"
-    - cron: "29 6 * * *"
+    # All backups start after the Worker's 05:30 UTC run, so none of them publishes early.
+    - cron: "47 5 * * *"
+    - cron: "37 6 * * *"
+    - cron: "41 7 * * *"
   workflow_dispatch:
     inputs:
       auto:
