@@ -77,6 +77,15 @@ jobs:
             --max-turns 150
             --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(python3 update.py check:*)"
 
+      # Claude may only write work/. Undo any other change before a script of this repo runs again,
+      # so text from a web page can never turn into code that runs with the secrets below.
+      - name: Restore repository files after the writer
+        if: steps.done.outputs.skip != 'true'
+        run: |
+          git checkout -- .
+          git clean -fdq
+          rm -rf __pycache__
+
       - name: Validate update
         if: steps.done.outputs.skip != 'true'
         run: python3 update.py check work/update.json "issues/${TODAY}.json"
@@ -108,11 +117,18 @@ jobs:
             --max-turns 80
             --allowedTools "WebSearch,WebFetch,Read,Edit,Write,Glob,Bash(python3 update.py check:*)"
 
+      # Claude may only write work/. Undo any other change before a script of this repo runs again,
+      # so text from a web page can never turn into code that runs with the secrets below.
+      - name: Restore repository files after the fact check
+        if: steps.done.outputs.skip != 'true'
+        run: |
+          git checkout -- .
+          git clean -fdq
+          rm -rf __pycache__
+
       - name: Merge update into the issue
         if: steps.done.outputs.skip != 'true'
         run: |
-          # Claude may only write work/; undo any change it made to the morning issue.
-          git checkout -- "issues/${TODAY}.json"
           echo "--- fact check log ---"; cat work/verify-log.md 2>/dev/null || echo "no fact check log"
           if ! python3 update.py guard work/update-backup.json work/update.json || ! python3 update.py check work/update.json; then
             echo "the fact check broke the update, restoring the version before it"
