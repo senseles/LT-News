@@ -48,7 +48,7 @@ function authorized(req, env) {
 // crons from 10:00 UTC on the afternoon update.
 function workflowFor(cron) {
   const f = String(cron || '').split(' ');
-  if (f[4] === 'SAT') return { workflow: 'daily.yml', inputs: { auto: 'true', weekly: 'true' } };
+  if (f[4] && f[4] !== '*') return { workflow: 'daily.yml', inputs: { auto: 'true', weekly: 'true' } };
   if (Number(f[1]) >= 10) return { workflow: 'update.yml', inputs: { auto: 'true' } };
   return { workflow: 'daily.yml', inputs: { auto: 'true' } };
 }

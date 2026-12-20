@@ -137,6 +137,9 @@ def clean(path):
         need(json.loads(raw).get("unverified") == keep, f"clean failed on {path}")
         path.write_text(raw, encoding="utf-8")
     print(f"clean {path}: dropped {len(before) - len(keep)} of {len(before)} unverified notes")
+    for u in before:
+        if u not in keep:
+            print(f"  dropped: {u}")
 
 
 def load_issues():
