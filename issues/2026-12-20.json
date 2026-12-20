@@ -1112,5 +1112,75 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Pasaulis",
+    "label": "Izraelis",
+    "text": "Tel Avive dešiniųjų protestas prieš Gadi Eisenkoto vyriausybę peraugo į smurtą. Sužeista 29 policijos pareigūnai, sulaikyta per 20 žmonių.",
+    "why": "Netanyahu ragina rengti protestus visoje šalyje, kad žlugtų naujoji vyriausybė.",
+    "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
+    "body": [
+     "Šeštadienio vakarą Tel Avive vyko dešiniųjų protestas prieš naująją Izraelio vyriausybę. Jį palaikė buvusio premjero Benjamino Netanyahu šalininkai, kuriuos jis pakvietė rinktis Kaplano gatvėje. Žurnalistų vertinimu, renginio pradžioje susirinko 7 000–8 000 žmonių.",
+     "Protestas peraugo į susirėmimus su policija. Sužeista 29 pareigūnai, sulaikyta daugiau kaip 20 riaušininkų. Pasak liudininkų, nors buvo panaudota vandens patranka, žymiai mažiau gausūs pareigūnai buvo priversti trauktis. Sustojo geležinkelio eismas šalies centre, nes protestuotojai užlipo ant bėgių.",
+     "Netanyahu per vaizdo transliaciją sakė, kad kovos Knesete, gatvėse ir visur. Naująją vyriausybę, kuriai pritarė ir arabų partijos, jis vadina neteisėta, nes ji neturinti žydų daugumos. Jis taip pat teigė nenorįs smurto ir pavadino išpuolius nepriimtinais. Jis ragina rengti protestus visoje šalyje.",
+     "Sekmadienį per vyriausybės posėdį premjeras Eisenkotas pareiškė, kad valdžia nepasiduos smurtui. Opoziciją jis paragino elgtis atsakingai. Vidaus saugumo ministras Yairas Golanas teigė, kad tarp protesto ir linčo yra aiški riba."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "JAV Senatas",
+    "text": "JAV Senatas nesutiko pradėti svarstyti apie 1 trln. dolerių vertės gynybos politikos įstatymo. Balsavimas baigėsi 56 prieš 42, o reikėjo 60 balsų.",
+    "why": "Pirmą kartą nutrūko 65 metų metinių patvirtinimų serija.",
+    "url": "https://abcnews.com/US/wireStory/defense-bill-fails-advance-despite-decade-streak-passage-139070796",
+    "body": [
+     "Sekmadienio ankstyvą rytą Senatas nepritarė tolesniam Nacionalinio gynybos įgaliojimų įstatymo svarstymui. Už balsavo 56 senatoriai, prieš 42. Procedūrai reikėjo 60 balsų. Balsavimas didele dalimi vyko pagal partijų liniją.",
+     "Kongresas šį įstatymą priima beveik kiekvienais metais nuo Antrojo pasaulinio karo. Šių metų variantas būtų jau šešiasdešimt šeštasis. Jame nustatomi kariškių atlyginimų priedai ir Pentagono politika. Būtų leista skirti apie 1 trln. dolerių gynybai, iš esmės pagal prezidento Donaldo Trumpo prašymą. Pinigai skiriami atskirai, per metinį asignavimų procesą.",
+     "Opoziciją vedė demokratai. Jie norėjo pataisos, kuri apribotų Trumpo tolesnius puolamuosius veiksmus prieš Iraną. Respublikonai pataisos nepriėmė, todėl paketas žlugo. Kelios dienos anksčiau Atstovų Rūmuose nepavyko pradėti svarstyti ir respublikonų parengto varianto.",
+     "Senato posėdis truko visą naktį. Ginkluotųjų pajėgų komiteto pirmininkas respublikonas Rogeris Wickeris viename etape paprieštaravo, ir procesas sustojo. Jis ir demokratas Jackas Reedas bandė rasti kompromisą. Demokratai teikia pirmenybę šiam įstatymui kitais metais, kai sausį perims Kongreso kontrolę. Atstovų Rūmai žadėjo grįžti pirmadienį. Kas bus toliau, neaišku, nes iki šio Kongreso kadencijos pabaigos laiko liko mažai."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Saudo Arabija ir Jemenas",
+    "text": "Saudo Arabijos vadovaujama koalicija teigia, kad husių dronas smogė dujų bendrovei Džidoje. Žalos ir aukų apimtis nepaskelbta.",
+    "why": "Husiai ir Saudo Arabija eskaluoja smūgius nuo liepą žlugusių paliaubų.",
+    "url": "https://www.aljazeera.com/news/2026/12/20/saudi-led-coalition-says-houthi-drone-hits-jeddah-gas-facility",
+    "body": [
+     "Saudo Arabijos vadovaujama koalicija paskelbė, kad husių dronas smogė suskystintųjų naftos dujų bendrovei „Khazeen“ Džidoje. Koalicijos atstovas Turki al-Malki socialiniame tinkle „X“ sakė, kad išpuolis sulauks ryžtingo atsako. Žalos dydis ir žuvusiųjų skaičius nenurodyti.",
+     "Smūgis suduotas praėjus kelioms valandoms po to, kai husiai pagrasino Saudo Arabijos Raudonosios jūros uostams. Tai atsakas į koalicijos smūgius Ras Isos uostui. Per jį į husių kontroliuojamas teritorijas patenka didžioji dalis kuro. Šeštadienį koalicija teigė smogusi trims laivams, kuriuos kaltina gabenus atsargas į Ras Isą.",
+     "Penktadienį husių ataka prieš elektros paskirstymo stotį Džazano regione sukėlė gaisrą ir trumpam nutraukė elektros tiekimą. Taizo mieste, pasak vietos valdžios, husių apšaudymas ir snaiperių ugnis nužudė keturis civilius, tarp jų vaikų, ir sužeidė septynis.",
+     "Husiai ir Saudo Arabija smūgius didina nuo liepos, kai žlugo ketverius metus trukusios paliaubos. Husiai yra užėmę didelę Jemeno Raudonosios jūros pakrantės dalį ir apsupę Taizą. Jie jau yra smogę Saudo tankeriams, energetikos objektams, oro uostams ir dangoraižiams Rijade."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Indija ir Pakistanas",
+    "text": "Indija ir Pakistanas sekmadienį iškvietė vienas kito aukštus diplomatus dėl žmogaus nušovimo pasienyje. Šalys ginčija, ar vyras buvo ginkluotas.",
+    "why": "Santykiai įtempti po 2025 metų karinio konflikto.",
+    "url": "https://abcnews.com/International/wireStory/pakistan-india-diplomatic-spat-border-killing-139071272",
+    "body": [
+     "Pakistanas ir Indija sekmadienį iškvietė viena kitos vyresniuosius diplomatus. Priežastis yra pasienyje prie Kasūro, Pakistano Pendžabo provincijoje, nušautas pakistanietis. Incidentas įvyko ketvirtadienį apie 4 valandą ryto, pasak Indijos.",
+     "Islamabadas teigia, kad vyras buvo neginkluotas ūkininkas. Jo žodžiais, Indijos pasienio apsaugos pajėgos šaudė be provokacijos. Pakistanas tvirtina, kad nenustatyta, jog vyras buvo ginkluotas ar kad kirto sieną. Tai antras toks atvejis toje vietoje per mažiau nei tris mėnesius. Spalį ten esą buvo nušauti du Pakistano civiliai. Islamabadas ragina Indiją ištirti įvykį ir paskelbti išvadas.",
+     "Naujasis Delis pasakoja kitaip. Pasak jo, vyras maždaug 180 metrų įsiskverbė į Indijos teritoriją. Jis esą turėjo ginklų, šovinių ir narkotikų, o kariai atsakė į ugnį savigynai. Indija taip pat sako, kad Pakistano pasieniečiai atsisakė patvirtinti jo tapatybę ir perimti kūną, nors jiems buvo parodytas Pakistano asmens dokumentas. Kūnas liko Indijos pasienio pajėgų žinioje.",
+     "Šalių santykiai įtempti po trumpo, bet intensyvaus 2025 metų karinio konflikto. Jį išprovokavo balandžio ataka Indijos valdomame Kašmyre, per kurią žuvo 26 turistai. Indija dėl jos kaltino Pakistaną. Šio ruožo siena Pendžabe iki šiol buvo gana rami."
+    ]
+   },
+   {
+    "section": "Lietuva",
+    "label": "Šaulių sąjunga",
+    "text": "Premjeras Mindaugas Sinkevičius kels aukštus profesinius reikalavimus naujam Lietuvos šaulių sąjungos vadui. Dabartinis vadas Linas Idzelis antros kadencijos nesieks.",
+    "why": "Dalis šaulių nepritaria sprendimui nesiūlyti L. Idzelio antrai kadencijai.",
+    "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3150033/premjeras-sinkevicius-busimam-sauliu-sajungos-vadui-kels-aukstus-profesinius-reikalavimus",
+    "body": [
+     "Premjeras Mindaugas Sinkevičius kels aukštus profesinius reikalavimus būsimam Lietuvos šaulių sąjungos vadui. Tai LRT pranešė remdamasi ELTA. Premjero atstovas Gedas Salyga nurodė kriterijus: sukaupta patirtis, gebėjimas valdyti sąjungos augimą ir modernizaciją bei bendradarbiavimas su kariuomene. Jo žodžiais, šaulių sąjunga yra labai svarbi ir auganti krašto apsaugos sistemos dalis.",
+     "Sąjungai nuo 2023 metų vadovaujančio Lino Idzelio kadencija baigiasi. Krašto apsaugos ministras Robertas Kaunas praėjusią savaitę paskelbė apie vadovybės pasikeitimą. Jis sakė, kad karininkų rotacija yra įprasta praktika. Pasak ministro, Idzelis dirba labai gerai, bet turėtų grįžti į kariuomenę ir tęsti karjerą. Dalis šaulių bendruomenės su tuo nesutinka.",
+     "Pats Idzelis teigė, kad antros kadencijos nesieks. Jis nenori, kad jo tarnyba taptų politinių ginčų objektu. Ministras jau pristatė premjerui preliminarų galimų kandidatų sąrašą. Portalas 15min, remdamasis dviem nepriklausomais šaltiniais, rašo, kad renkamasi iš dviejų Krašto apsaugos savanorių pajėgų atstovų. Tai Darius Vaicikauskas ir Aristidas Gerasimavičius. Oficialiai kandidatai nepaskelbti.",
+     "Vadą skiria vyriausybė premjero siūlymu. Dėl kandidato nuomonę turi pateikti Seimo Nacionalinio saugumo ir gynybos komitetas. Kandidatūrai turi pritarti ir šaulių suvažiavimas, kuris balsuoja slaptai. Kadencija trunka ketverius metus."
+    ]
+   }
+  ]
+ }
 }
