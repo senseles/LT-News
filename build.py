@@ -65,8 +65,10 @@ def validate(issue, filename):
     need(isinstance(issue, dict), "issue must be an object")
     need(is_str(issue.get("date")), "date missing")
     datetime.strptime(issue["date"], "%Y-%m-%d")
-    need(issue["date"] == filename.stem, f"date {issue['date']} must match file name {filename.name}")
     need(issue.get("kind") in ("daily", "weekly"), "kind must be daily or weekly")
+    # A daily issue is <date>.json. The Saturday weekly review is <date>-savaite.json, so both exist side by side.
+    want = issue["date"] + ("-savaite" if issue["kind"] == "weekly" else "")
+    need(filename.stem == want, f"a {issue['kind']} issue dated {issue['date']} must be in {want}.json, not {filename.name}")
     need(is_str(issue.get("title")), "title missing")
     need(is_str(issue.get("period")), "period missing")
     top = issue.get("top")
@@ -142,8 +144,10 @@ def load_issues():
     for f in sorted(ISSUES.glob("*.json")):
         issue = json.loads(f.read_text(encoding="utf-8"))
         validate(issue, f)
+        issue["_slug"] = f.stem
         out.append(issue)
-    out.sort(key=lambda i: i["date"], reverse=True)
+    # Newest first; on the same date the daily issue comes before the weekly review.
+    out.sort(key=lambda i: (i["date"], i["kind"] == "daily"), reverse=True)
     return out
 
 
@@ -300,6 +304,11 @@ def render_update(u):
             + "".join(items) + "</ul></section>")
 
 
+def render_weekly_link(weekly, rel):
+    return (f'<section class="sub"><h2>Savaitės apžvalga</h2><p>Svarbiausios savaitės naujienos vienoje vietoje.</p>'
+            f'<a class="more" href="{rel}i/{escape(weekly["_slug"])}.html">{escape(weekly["title"])}, {escape(weekly["period"])} →</a></section>')
+
+
 def render_issue(issue, is_latest):
     kind = "Savaitės apžvalga" if issue["kind"] == "weekly" else "Dienos naujienos"
     badge = '<span class="new" id="new" hidden>Nauja</span>' if is_latest else ""
@@ -346,7 +355,7 @@ def render_issue(issue, is_latest):
 
 def render_archive(issues):
     rows = "".join(
-        f'<li><span class="d">{escape(i["date"])}</span><a href="i/{escape(i["date"])}.html">'
+        f'<li><span class="d">{escape(i["date"])}</span><a href="i/{escape(i["_slug"])}.html">'
         f'{escape(i["title"])}, {escape(i["period"])}</a></li>' for i in issues)
     return f'<header><h1>Archyvas</h1></header><section><ul class="archive">{rows}</ul></section>'
 
@@ -378,8 +387,8 @@ var r=document.createRange();r.selectNodeContents(document.getElementById('feed'
 def render_feed(issues):
     items = []
     for i in issues[:30]:
-        dt = datetime.strptime(i["date"], "%Y-%m-%d").replace(hour=6, tzinfo=timezone.utc)
-        url = f"{BASE_URL}i/{i['date']}.html"
+        dt = datetime.strptime(i["date"], "%Y-%m-%d").replace(hour=8 if i["kind"] == "weekly" else 6, tzinfo=timezone.utc)
+        url = f"{BASE_URL}i/{i['_slug']}.html"
         if "update" in i:
             u = i["update"]
             udesc = "<ul>" + "".join(f"<li>{escape(it['text'])}</li>" for it in u["items"]) + "</ul>"
@@ -401,12 +410,18 @@ def render_feed(issues):
 def build():
     issues = load_issues()
     need(issues, "no issues found")
-    latest = issues[0]
+    # The front page shows the newest daily issue. A weekly review from the same or the previous day is linked under it.
+    latest = next((i for i in issues if i["kind"] == "daily"), issues[0])
+    weekly = next((i for i in issues if i["kind"] == "weekly"), None)
     (SITE / "i").mkdir(parents=True, exist_ok=True)
     d = stamp(latest)
-    (SITE / "index.html").write_text(page(f"{SITE_NAME}", render_issue(latest, True), "", d), encoding="utf-8")
+    front = render_issue(latest, True)
+    if weekly and weekly is not latest and (datetime.strptime(latest["date"], "%Y-%m-%d")
+                                            - datetime.strptime(weekly["date"], "%Y-%m-%d")).days <= 1:
+        front = front.replace('<section class="top">', render_weekly_link(weekly, "") + '<section class="top">', 1)
+    (SITE / "index.html").write_text(page(f"{SITE_NAME}", front, "", d), encoding="utf-8")
     for i in issues:
-        (SITE / "i" / f"{i['date']}.html").write_text(
+        (SITE / "i" / f"{i['_slug']}.html").write_text(
             page(f"{i['title']}, {i['period']}", render_issue(i, False), "../", d), encoding="utf-8")
     (SITE / "archyvas.html").write_text(page(f"Archyvas · {SITE_NAME}", render_archive(issues), "", d), encoding="utf-8")
     (SITE / "prenumerata.html").write_text(page(f"Prenumeruoti · {SITE_NAME}", render_subscribe(), "", d), encoding="utf-8")

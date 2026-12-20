@@ -44,13 +44,16 @@ function authorized(req, env) {
   return env.PUSH_TOKEN && req.headers.get('Authorization') === `Bearer ${env.PUSH_TOKEN}`;
 }
 
-// Morning crons start the daily issue, crons from 10:00 UTC on start the afternoon update.
+// The Saturday cron starts the weekly review, morning crons the daily issue,
+// crons from 10:00 UTC on the afternoon update.
 function workflowFor(cron) {
-  const hour = Number(String(cron || '').split(' ')[1]);
-  return hour >= 10 ? 'update.yml' : 'daily.yml';
+  const f = String(cron || '').split(' ');
+  if (f[4] === 'SAT') return { workflow: 'daily.yml', inputs: { auto: 'true', weekly: 'true' } };
+  if (Number(f[1]) >= 10) return { workflow: 'update.yml', inputs: { auto: 'true' } };
+  return { workflow: 'daily.yml', inputs: { auto: 'true' } };
 }
 
-async function startWorkflow(env, workflow) {
+async function startWorkflow(env, { workflow, inputs }) {
   const r = await fetch(`https://api.github.com/repos/senseles/LT-News/actions/workflows/${workflow}/dispatches`, {
     method: 'POST',
     headers: {
@@ -58,7 +61,7 @@ async function startWorkflow(env, workflow) {
       Accept: 'application/vnd.github+json',
       'User-Agent': 'naujienos-push',
     },
-    body: JSON.stringify({ ref: 'main', inputs: { auto: 'true' } }),
+    body: JSON.stringify({ ref: 'main', inputs }),
   });
   if (r.status !== 204) throw new Error(`workflow dispatch failed: ${r.status} ${await r.text()}`);
 }

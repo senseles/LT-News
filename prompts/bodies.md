@@ -1,6 +1,6 @@
 # Longer texts for the Pasaulis and Lietuva items
 
-The issue `issues/<TODAY>.json` is already written and checked. Now you write the longer text a reader opens with "Skaityti čia", so they can read the story on our site without leaving it. The link to the original article stays under it.
+The issue `<ISSUE>`, the file the workflow gives you as ISSUE, is already written and checked. Now you write the longer text a reader opens with "Skaityti čia", so they can read the story on our site without leaving it. The link to the original article stays under it.
 
 ## Files
 The workflow split the items into chunk files in `work/bodies/`. Each file is a JSON list of entries like this:

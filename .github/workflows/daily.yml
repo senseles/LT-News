@@ -9,10 +9,16 @@ on:
     - cron: "47 5 * * *"
     - cron: "37 6 * * *"
     - cron: "41 7 * * *"
+    # Saturday weekly review backup; the step "Set date" recognises it by this exact cron.
+    - cron: "13 9 * * 6"
   workflow_dispatch:
     inputs:
       auto:
         description: "Automatic run: skip if today's issue exists"
+        type: boolean
+        default: false
+      weekly:
+        description: "Write the weekly review issues/<date>-savaite.json instead of the daily issue"
         type: boolean
         default: false
   push:
@@ -40,8 +46,16 @@ jobs:
         with:
           ref: main
 
+      # Every day gets a daily issue. The weekly review is a separate run on Saturday, in its own file.
       - name: Set date
-        run: echo "TODAY=$(TZ=Europe/Vilnius date +%F)" >> "$GITHUB_ENV"
+        run: |
+          TODAY=$(TZ=Europe/Vilnius date +%F)
+          echo "TODAY=$TODAY" >> "$GITHUB_ENV"
+          if [ "${{ inputs.weekly }}" = true ] || [ "${{ github.event.schedule }}" = "13 9 * * 6" ]; then
+            echo "MODE=weekly" >> "$GITHUB_ENV"; echo "ISSUE=issues/${TODAY}-savaite.json" >> "$GITHUB_ENV"
+          else
+            echo "MODE=daily" >> "$GITHUB_ENV"; echo "ISSUE=issues/${TODAY}.json" >> "$GITHUB_ENV"
+          fi
 
       # An automatic run skips if today's issue exists, or if it starts before 02:00 Vilnius time.
       # Without the hour check a run delayed from the previous evening would write the new day's issue at midnight.
@@ -51,14 +65,14 @@ jobs:
           HOUR=$(TZ=Europe/Vilnius date +%-H)
           AUTO=false
           if [ "${{ github.event_name }}" = schedule ] || [ "${{ inputs.auto }}" = true ]; then AUTO=true; fi
-          if [ "$AUTO" = true ] && { [ -f "issues/${TODAY}.json" ] || [ "$HOUR" -lt 2 ]; }; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+          if [ "$AUTO" = true ] && { [ -f "${ISSUE}" ] || [ "$HOUR" -lt 2 ]; }; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Download feeds
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         env:
           GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
         run: |
-          HOURS=36; [ "$(TZ=Europe/Vilnius date +%u)" = 6 ] && HOURS=170
+          HOURS=36; [ "$MODE" = weekly ] && HOURS=170
           python3 fetch_feeds.py "$HOURS"
 
       - name: Write issue with Claude
@@ -69,7 +83,9 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             TODAY=${{ env.TODAY }}
-            Read prompts/daily.md and follow it exactly. Write issues/${{ env.TODAY }}.json.
+            MODE=${{ env.MODE }}
+            ISSUE=${{ env.ISSUE }}
+            Read prompts/daily.md and follow it exactly. Write ${{ env.ISSUE }}.
           claude_args: >-
             --model claude-sonnet-5-5
             --max-turns 400
@@ -81,17 +97,17 @@ jobs:
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: |
           mkdir -p work
-          if [ -f "issues/${TODAY}.json" ]; then cp "issues/${TODAY}.json" work/keep-issue.json; fi
+          if [ -f "${ISSUE}" ]; then cp "${ISSUE}" work/keep-issue.json; fi
           git checkout -- .
           git clean -fdq -e issue-backup.json
           rm -rf __pycache__
-          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "issues/${TODAY}.json"; fi
+          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "${ISSUE}"; fi
 
       - name: Check issue (pass 1)
         id: check1
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         continue-on-error: true
-        run: python3 build.py --check "issues/${TODAY}.json" > check.txt 2>&1 || { cat check.txt; exit 1; }
+        run: python3 build.py --check "${ISSUE}" > check.txt 2>&1 || { cat check.txt; exit 1; }
 
       - name: Expand issue with Claude (pass 2)
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true' && steps.check1.outcome == 'failure'
@@ -101,9 +117,11 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             TODAY=${{ env.TODAY }}
-            The file issues/${{ env.TODAY }}.json failed the quality check. Read check.txt for the exact error, then read prompts/daily.md for the rules.
+            MODE=${{ env.MODE }}
+            ISSUE=${{ env.ISSUE }}
+            The file ${{ env.ISSUE }} failed the quality check. Read check.txt for the exact error, then read prompts/daily.md for the rules.
             Do more research and ADD real, verified items from the date window until every section meets its target count. If items lack url, open their articles and add the direct link. If the error is about top stories, give each top entry a body of 3 to 5 paragraphs and a url, as section 4 of prompts/daily.md says. Keep all existing good items. Do not remove items to make it pass.
-            Work section by section with Edit, so no single write gets too large. Run python3 build.py --check issues/${{ env.TODAY }}.json after each section. Stop only when it prints ok.
+            Work section by section with Edit, so no single write gets too large. Run python3 build.py --check ${{ env.ISSUE }} after each section. Stop only when it prints ok.
           claude_args: >-
             --model claude-sonnet-5-5
             --max-turns 400
@@ -115,17 +133,17 @@ jobs:
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: |
           mkdir -p work
-          if [ -f "issues/${TODAY}.json" ]; then cp "issues/${TODAY}.json" work/keep-issue.json; fi
+          if [ -f "${ISSUE}" ]; then cp "${ISSUE}" work/keep-issue.json; fi
           git checkout -- .
           git clean -fdq -e issue-backup.json
           rm -rf __pycache__
-          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "issues/${TODAY}.json"; fi
+          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "${ISSUE}"; fi
 
       - name: Check issue (pass 2)
         id: check2
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true' && steps.check1.outcome == 'failure'
         continue-on-error: true
-        run: python3 build.py --check "issues/${TODAY}.json" > check.txt 2>&1 || { cat check.txt; exit 1; }
+        run: python3 build.py --check "${ISSUE}" > check.txt 2>&1 || { cat check.txt; exit 1; }
 
       - name: Expand issue with Claude (pass 3)
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true' && steps.check2.outcome == 'failure'
@@ -135,7 +153,9 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             TODAY=${{ env.TODAY }}
-            The file issues/${{ env.TODAY }}.json still fails the quality check. Read check.txt for the exact error and prompts/daily.md for the rules.
+            MODE=${{ env.MODE }}
+            ISSUE=${{ env.ISSUE }}
+            The file ${{ env.ISSUE }} still fails the quality check. Read check.txt for the exact error and prompts/daily.md for the rules.
             Research the sections that are short and ADD real, verified items, add any missing item url, and add any missing top story body, until the check prints ok. Work section by section with Edit.
           claude_args: >-
             --model claude-sonnet-5-5
@@ -148,15 +168,15 @@ jobs:
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: |
           mkdir -p work
-          if [ -f "issues/${TODAY}.json" ]; then cp "issues/${TODAY}.json" work/keep-issue.json; fi
+          if [ -f "${ISSUE}" ]; then cp "${ISSUE}" work/keep-issue.json; fi
           git checkout -- .
           git clean -fdq -e issue-backup.json
           rm -rf __pycache__
-          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "issues/${TODAY}.json"; fi
+          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "${ISSUE}"; fi
 
       - name: Validate issue
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
-        run: python3 build.py --check "issues/${TODAY}.json"
+        run: python3 build.py --check "${ISSUE}"
 
       # "Skaityti čia" texts for every item. Optional: if this part fails, the issue goes out without them.
       # Download every linked article once, so the Claude steps read local files instead of fetching pages.
@@ -165,9 +185,9 @@ jobs:
         env:
           GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
         run: |
-          cp "issues/${TODAY}.json" issue-backup.json
-          python3 sources.py fetch "issues/${TODAY}.json" || echo "source download failed, Claude will fetch pages itself"
-          python3 bodies.py prepare "issues/${TODAY}.json"
+          cp "${ISSUE}" issue-backup.json
+          python3 sources.py fetch "${ISSUE}" || echo "source download failed, Claude will fetch pages itself"
+          python3 bodies.py prepare "${ISSUE}"
 
       - name: Write longer texts with Claude
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
@@ -179,6 +199,8 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             TODAY=${{ env.TODAY }}
+            MODE=${{ env.MODE }}
+            ISSUE=${{ env.ISSUE }}
             Read prompts/bodies.md and follow it exactly. Fill every chunk file in work/bodies/.
           claude_args: >-
             --model claude-sonnet-5-5
@@ -192,16 +214,16 @@ jobs:
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: |
           mkdir -p work
-          if [ -f "issues/${TODAY}.json" ]; then cp "issues/${TODAY}.json" work/keep-issue.json; fi
+          if [ -f "${ISSUE}" ]; then cp "${ISSUE}" work/keep-issue.json; fi
           git checkout -- .
           git clean -fdq -e issue-backup.json
           rm -rf __pycache__
-          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "issues/${TODAY}.json"; fi
+          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "${ISSUE}"; fi
 
       - name: Flag texts for the fact check
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         continue-on-error: true
-        run: python3 sources.py lint "issues/${TODAY}.json"
+        run: python3 sources.py lint "${ISSUE}"
 
       # An independent Claude run checks only the flagged texts and the top stories.
       - name: Fact check with Claude
@@ -214,6 +236,8 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             TODAY=${{ env.TODAY }}
+            MODE=${{ env.MODE }}
+            ISSUE=${{ env.ISSUE }}
             Read prompts/verify.md and follow it exactly.
           claude_args: >-
             --model claude-sonnet-5-5
@@ -226,35 +250,35 @@ jobs:
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: |
           mkdir -p work
-          if [ -f "issues/${TODAY}.json" ]; then cp "issues/${TODAY}.json" work/keep-issue.json; fi
+          if [ -f "${ISSUE}" ]; then cp "${ISSUE}" work/keep-issue.json; fi
           git checkout -- .
           git clean -fdq -e issue-backup.json
           rm -rf __pycache__
-          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "issues/${TODAY}.json"; fi
+          if [ -f work/keep-issue.json ]; then mv work/keep-issue.json "${ISSUE}"; fi
 
       - name: Merge longer texts
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: |
           echo "--- fact check log ---"; cat work/verify-log.md 2>/dev/null || echo "no fact check log"
-          if ! python3 bodies.py guard issue-backup.json "issues/${TODAY}.json" || ! python3 build.py --check "issues/${TODAY}.json"; then
+          if ! python3 bodies.py guard issue-backup.json "${ISSUE}" || ! python3 build.py --check "${ISSUE}"; then
             echo "the fact check broke the issue, restoring the version before it"
-            cp issue-backup.json "issues/${TODAY}.json"
+            cp issue-backup.json "${ISSUE}"
           fi
-          cp "issues/${TODAY}.json" issue-checked.json
-          python3 bodies.py merge "issues/${TODAY}.json"
-          if ! python3 build.py --check "issues/${TODAY}.json"; then
+          cp "${ISSUE}" issue-checked.json
+          python3 bodies.py merge "${ISSUE}"
+          if ! python3 build.py --check "${ISSUE}"; then
             echo "merged issue failed the check, publishing it without longer texts"
-            cp issue-checked.json "issues/${TODAY}.json"
+            cp issue-checked.json "${ISSUE}"
           fi
-          python3 build.py --clean "issues/${TODAY}.json"
+          python3 build.py --clean "${ISSUE}"
 
       - name: Commit issue
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "issues/${TODAY}.json"
-          git commit -m "Naujienos ${TODAY}"
+          git add "${ISSUE}"
+          git commit -m "Naujienos ${TODAY} ${MODE}"
           # main may have moved during the long Claude run
           git pull --rebase origin main
           git push
@@ -285,4 +309,4 @@ jobs:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
         run: |
           pip install --quiet pywebpush
-          python3 notify.py "issues/${TODAY}.json"
+          python3 notify.py "${ISSUE}"

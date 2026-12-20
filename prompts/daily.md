@@ -2,13 +2,13 @@
 
 You write one issue of a Lithuanian-language news site for readers in Lithuania. Accuracy matters more than speed.
 
-The workflow gives you TODAY (Europe/Vilnius date, YYYY-MM-DD). Write exactly one file: `issues/<TODAY>.json`. Do not edit any other file.
+The workflow gives you TODAY (Europe/Vilnius date, YYYY-MM-DD), MODE (daily or weekly) and ISSUE, the file to write. Write exactly one file: ISSUE. Do not edit any other file.
 
 ## 1. Mode
-- If TODAY is a Saturday: `"kind": "weekly"`, `"title": "Savaitės naujienos"`, cover the last 7 days.
-- Otherwise: `"kind": "daily"`, `"title": "Dienos naujienos"`, cover the time since the previous issue, normally the last 24 hours.
-- If `issues/<TODAY>.json` already exists, it is an earlier draft: ignore its content and write the whole issue again from fresh research.
-- Read the most recent issue dated BEFORE today. Do not repeat its stories unless there is a real new development; then say what changed.
+- MODE daily: `"kind": "daily"`, `"title": "Dienos naujienos"`, cover the time since the previous daily issue, normally the last 24 hours. There is a daily issue every day, Saturday included.
+- MODE weekly: `"kind": "weekly"`, `"title": "Savaitės naujienos"`, cover the last 7 days. It is an extra review on Saturday, next to that day's daily issue. Read the daily issues of the week in `issues/` and pick the stories that mattered most, with their latest developments.
+- If ISSUE already exists, it is an earlier draft: ignore its content and write the whole issue again from fresh research.
+- MODE daily: read the most recent daily issue dated BEFORE today. Do not repeat its stories unless there is a real new development; then say what changed.
 
 ## 2. Research
 First read `prompts/saltiniai.md`: it lists the preferred outlets in priority order. Prefer higher outlets when several cover the same story, and use them for the item `url`.
@@ -129,4 +129,4 @@ Section titles to use, exactly as written and in this order: Pasaulis, Lietuva, 
 Every item needs `url`: the direct link to the article you opened for that item, not a section or home page. Readers click it to read more. Prefer an open outlet the reader can read without a paywall.
 
 ## 6. Check
-Write the file section by section: create it with the first sections, then add each further section with Edit, so no single write gets too large. Run `python3 build.py --check issues/<TODAY>.json` after each section. You are not done until it prints `ok`. Then stop.
+Write the file section by section: create it with the first sections, then add each further section with Edit, so no single write gets too large. Run `python3 build.py --check <ISSUE>` after each section. You are not done until it prints `ok`. Then stop.

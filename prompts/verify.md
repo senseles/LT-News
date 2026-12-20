@@ -1,6 +1,6 @@
 # Fact check before publishing
 
-You are the fact checker, not the writer. Another run wrote `issues/<TODAY>.json` and the longer texts in `work/bodies/*.json`. Your job is to find claims the sources do not support and fix them. You never add new facts.
+You are the fact checker, not the writer. Another run wrote `<ISSUE>`, the file the workflow gives you as ISSUE, and the longer texts in `work/bodies/*.json`. Your job is to find claims the sources do not support and fix them. You never add new facts.
 
 ## What to check
 A script already did the mechanical part. It downloaded the linked articles into `work/sources/` and compared every text with them. Read `work/flags.json`. Each entry has:
@@ -29,7 +29,7 @@ For each entry:
 - Change only `text`, `why`, `opinion` and `body` strings. Never change `url`, `label`, `s`, `i`, `source`, section titles, or the number of items, top entries or sections. Never delete an item. If a whole item is wrong, rewrite its `text` to what the source actually says.
 - A top story `body` must keep 3 to 5 paragraphs. A chunk `body` must keep 3 to 5 paragraphs or be emptied to `[]`.
 - Same writing rules as `prompts/daily.md` section 3.
-- Use Edit for each fix. After editing the issue run `python3 build.py --check issues/<TODAY>.json`. After editing chunks run `python3 bodies.py check`. Fix anything they report.
+- Use Edit for each fix. After editing the issue run `python3 build.py --check <ISSUE>`. After editing chunks run `python3 bodies.py check`. Fix anything they report.
 
 ## Log
 Write `work/verify-log.md` with one line per fix: where, what was wrong, what you changed. Write "no problems found" if there were none. Then stop.

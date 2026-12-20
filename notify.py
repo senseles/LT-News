@@ -42,7 +42,9 @@ def main(path, update=False):
         u = issue["update"]
         msg = {"title": f"Naujienos atnaujintos, {u['time']}", "body": u["items"][0]["text"], "url": "./"}
     else:
-        msg = {"title": f"Naujienos, {lt_date(issue['date'])}", "body": top_text(issue["top"][0]), "url": "./"}
+        name = "Savaitės apžvalga" if issue["kind"] == "weekly" else "Naujienos"
+        url = f"./i/{pathlib.Path(path).stem}.html" if issue["kind"] == "weekly" else "./"
+        msg = {"title": f"{name}, {lt_date(issue['date'])}", "body": top_text(issue["top"][0]), "url": url}
     payload = json.dumps(msg, ensure_ascii=False)
     subs = call("/list")
     sent = gone = failed = 0

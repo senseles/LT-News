@@ -8,7 +8,9 @@ Kasdienės naujienos lietuviškai: https://senseles.github.io/LT-News/
 
 Apie 14 val. `update.yml` prie dienos numerio prideda 3–8 naujas naujienas. Claude rašo tik `work/update.json` pagal `prompts/update.md`, faktus tikrina pagal `prompts/update-verify.md`, o `update.py` papildymą įrašo į numerį kaip laukelį `update`.
 
-Abu paleidimus pradeda Cloudflare Worker cron `push-worker/wrangler.toml`. GitHub schedule tik atsarginis.
+Dienos numeris `issues/<data>.json` būna kasdien, ir šeštadienį. Šeštadienį 10 val. atskiru paleidimu dar parašoma savaitės apžvalga `issues/<data>-savaite.json`.
+
+Visus paleidimus pradeda Cloudflare Worker cron `push-worker/wrangler.toml`. GitHub schedule tik atsarginis.
 
 Rankinis paleidimas: Actions, "Dienos naujienos" arba "Popietinis papildymas", Run workflow.
 
