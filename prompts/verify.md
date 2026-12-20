@@ -22,6 +22,7 @@ For each entry:
 - A claim stated stronger than the source: "families welcome" where the source says some families, "agreed" where it says considered, the whole package criticised where only one part was.
 - A wrong number, name, office, date, place or tense. A future event described as past.
 - A mistranslated term, for example "planiniai sviediniai" for glide bombs, which is "planuojančiosios aviacinės bombos".
+- A sentence about how the text was made, such as "straipsnio atidaryti nepavyko" or "remiantis antrašte". Delete it, and delete any claim that rests only on a headline.
 - A paragraph that is a sentence by sentence translation of the source. Rewrite it in your own structure without adding facts.
 
 ## How to fix

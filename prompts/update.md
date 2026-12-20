@@ -26,7 +26,7 @@ The verification rules of `prompts/daily.md` section 2 apply in full. In short:
 - Your own forecast only in `opinion`, or in a final body paragraph that starts with "Mano vertinimas:".
 
 ## 5. Writing
-Same rules as `prompts/daily.md` section 3: Lithuanian, short sentences of about 8 to 10 words, facts first, no em-dashes, no hyphen used as a dash, no parenthetical asides, no filler.
+Same rules as `prompts/daily.md` section 3: Lithuanian, short sentences of about 8 to 10 words, facts first, no em-dashes, no hyphen used as a dash, no parenthetical asides, no filler. Never write about your own work in the text: no "straipsnio atidaryti nepavyko", "remiantis antrašte", "šaltinio atsisiųsti nepavyko". Write only what happened. A fact you could not confirm is left out.
 Each item has `body`: 3 to 5 paragraphs, about 150 to 250 words, written in your own structure and words, never a sentence by sentence translation. Cover what happened, key numbers, who said what, background and what comes next.
 
 ## 6. JSON format

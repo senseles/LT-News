@@ -90,7 +90,7 @@ Verification:
 - People's offices change. Take every title and role from current sources in the window, never from memory.
 
 ## 3. Writing rules
-Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and no hyphen used as a dash. No parenthetical asides. No filler and no closing phrases. Date ranges use an en-dash between numbers, for example "gruodžio 5–12 d.".
+Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and no hyphen used as a dash. No parenthetical asides. No filler and no closing phrases. Never write about your own work in the text: no "straipsnio atidaryti nepavyko", "remiantis antrašte", "šaltinio atsisiųsti nepavyko". Write only what happened. A fact you could not confirm is left out. Date ranges use an en-dash between numbers, for example "gruodžio 5–12 d.".
 
 ## 4. Top stories: Skaityti plačiau
 Each of the 10 `top` entries is an object with `text`, `body` and `url`. On the site a reader taps "Skaityti plačiau" and reads `body` without leaving the page. The original article link stays under it.

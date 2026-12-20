@@ -114,7 +114,7 @@ def validate(issue, filename):
 # "Nepatvirtinta" is for open questions in the news, not for notes about how the issue was made.
 # These phrases mark such notes; --clean drops them before an issue is committed.
 PROCESS_NOTE = re.compile(r"atidaryti nepavyko|neatidar|antrašt|pavadinime|paieškos rezultat|santrauk|šio leidimo|"
-                          r"leidimo rengimo|rasti nepavyko|patvirtinti nepavyko|tik iš|paimt", re.I)
+                          r"leidimo rengimo|rasti nepavyko|patvirtinti nepavyko|atsisiųsti nepavyko|tik iš|paimt", re.I)
 
 
 def clean(path):

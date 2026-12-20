@@ -20,6 +20,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).parent
+from build import PROCESS_NOTE  # noqa: E402
 WORK = ROOT / "work"
 SRC = WORK / "sources"
 UA = "Mozilla/5.0 (compatible; LT-News/1.0; +https://senseles.github.io/LT-News/)"
@@ -153,6 +154,8 @@ def problems(text, url, src_text, have_sources=True):
     for term, fix in BAD_TERMS.items():
         if term in text.lower():
             found.append(f"wrong term \"{term}\": {fix}")
+    if PROCESS_NOTE.search(text):
+        found.append("talks about how the text was made (headline, could not open), delete that and any claim resting on a headline")
     if "—" in text or "– " in text or " - " in text:
         found.append("dash used, the style rules forbid it")
     host = urllib.parse.urlsplit(url or "").hostname or ""

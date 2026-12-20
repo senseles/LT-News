@@ -25,4 +25,4 @@ Work file by file. Read one chunk, write all its bodies, save it with Write, the
 - A forecast goes only in a final paragraph that starts with "Mano vertinimas:".
 
 ## Writing rules
-Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and no hyphen used as a dash. No parenthetical asides. No filler and no closing phrases.
+Lithuanian. Short sentences, about 8 to 10 words. Facts first. No em-dashes and no hyphen used as a dash. No parenthetical asides. No filler and no closing phrases. Never write about your own work in the text: no "straipsnio atidaryti nepavyko", "remiantis antrašte", "šaltinio atsisiųsti nepavyko". Write only what happened. A fact you could not confirm is left out.
