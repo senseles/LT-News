@@ -4,11 +4,13 @@
 Usage:
   python3 build.py            build the whole site
   python3 build.py --check F  validate one issue file and exit
+  python3 build.py --clean F  drop notes about the writing process from "Nepatvirtinta"
 """
 import json
 import shutil
 import urllib.parse
 import pathlib
+import re
 import sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
@@ -105,6 +107,34 @@ def validate(issue, filename):
         for l in g.get("links", []):
             need(is_str(l.get("title")), "source title missing")
             need(isinstance(l.get("url"), str) and l["url"].startswith("https://"), f"source url must start with https://: {l.get('url')}")
+
+
+# "Nepatvirtinta" is for open questions in the news, not for notes about how the issue was made.
+# These phrases mark such notes; --clean drops them before an issue is committed.
+PROCESS_NOTE = re.compile(r"atidaryti nepavyko|neatidar|antrašt|pavadinime|paieškos rezultat|santrauk|šio leidimo|"
+                          r"leidimo rengimo|rasti nepavyko|patvirtinti nepavyko|tik iš|paimt", re.I)
+
+
+def clean(path):
+    raw = path.read_text(encoding="utf-8")
+    issue = json.loads(raw)
+    before = issue.get("unverified", [])
+    keep = [u for u in before if not PROCESS_NOTE.search(u)]
+    if len(keep) != len(before):
+        # Rewrite only the "unverified" list in the file's own layout, so the diff shows just the dropped notes.
+        m = re.search(r'\n([ \t]*)"unverified": \[(.*?)\n([ \t]*)\]', raw, re.S)
+        if m:
+            first = m.group(2).split("\n")[1] if "\n" in m.group(2) else m.group(1) + " "
+            inner = first[:len(first) - len(first.lstrip())]
+            body = ",".join(f"\n{inner}{json.dumps(u, ensure_ascii=False)}" for u in keep)
+            new = f'\n{m.group(1)}"unverified": [{body}\n{m.group(3)}]' if keep else f'\n{m.group(1)}"unverified": []'
+            raw = raw[:m.start()] + new + raw[m.end():]
+        else:
+            issue["unverified"] = keep
+            raw = json.dumps(issue, ensure_ascii=False, indent=1) + "\n"
+        need(json.loads(raw).get("unverified") == keep, f"clean failed on {path}")
+        path.write_text(raw, encoding="utf-8")
+    print(f"clean {path}: dropped {len(before) - len(keep)} of {len(before)} unverified notes")
 
 
 def load_issues():
@@ -389,7 +419,10 @@ def build():
 
 if __name__ == "__main__":
     try:
-        if len(sys.argv) == 3 and sys.argv[1] == "--check":
+        if len(sys.argv) >= 3 and sys.argv[1] == "--clean":
+            for a in sys.argv[2:]:
+                clean(pathlib.Path(a))
+        elif len(sys.argv) == 3 and sys.argv[1] == "--check":
             f = pathlib.Path(sys.argv[2])
             issue = json.loads(f.read_text(encoding="utf-8"))
             validate(issue, f)

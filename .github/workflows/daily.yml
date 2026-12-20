@@ -246,6 +246,7 @@ jobs:
             echo "merged issue failed the check, publishing it without longer texts"
             cp issue-checked.json "issues/${TODAY}.json"
           fi
+          python3 build.py --clean "issues/${TODAY}.json"
 
       - name: Commit issue
         if: github.event_name != 'push' && steps.done.outputs.skip != 'true'

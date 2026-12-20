@@ -79,7 +79,8 @@ Verification:
 - Every item must fall inside the date window. Check the year: results from 2025 often look similar.
 - Confirm each fact with two independent sources, or one primary source (official body, wire service, outlet of record). Open the page with WebFetch when the search snippet is unclear.
 - When sources conflict on a number, use the latest corrected figure and mention the correction.
-- Single-source or unconfirmed claims go in `unverified`, never stated as fact.
+- `unverified` (shown as "Nepatvirtinta") is for real open questions in the news itself: a claim a party made that nobody confirmed, a disputed cause or culprit, figures that differ between outlets. Write each entry about the news, for example "Revoliucinė gvardija teigia, kad tanklaiviai užplaukė ant minų. Ekspertai abejoja."
+- Never write about your own work there. No "straipsnio atidaryti nepavyko", "tik antraštėje", "paimta iš paieškos rezultato", "šio leidimo skiltis trumpa". A claim you could see only in a headline or search snippet and could not confirm is left out of the issue entirely.
 - Your own forecasts go only in an item's `opinion` field.
 - Every claim must come from a page you actually opened, or from a feeds.md entry. Never fill gaps from memory or background knowledge.
 - Name an outlet ("BBC skaičiavimu", "anot The Economist") only if you opened or read that outlet's own article in this run. Otherwise drop the attribution or the claim.
@@ -120,7 +121,7 @@ Each of the 10 `top` entries is an object with `text`, `body` and `url`. On the 
     }
   ],
   "watch": [{"when": "12-17", "text": "ECB sprendimas dėl palūkanų."}],
-  "unverified": ["claim, and why it is unconfirmed"],
+  "unverified": ["a claim in the news that is disputed or unconfirmed, and who says what"],
   "sources": [{"group": "Pasaulis", "links": [{"title": "Outlet, topic", "url": "https://..."}]}]
 }
 ```
