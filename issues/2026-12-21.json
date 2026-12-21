@@ -1071,5 +1071,87 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Rinkos",
+    "label": "Imperial Brands",
+    "text": "„Altria“ ir „Japan Tobacco“ pateikė ketvirtą pasiūlymą dėl „Imperial Brands“. Jis siekia 38,50 svaro už akciją, bendrovė vertinama apie 29 mlrd. svarų.",
+    "why": "Valdyba jau atmetė tris ankstesnius pasiūlymus, o pretendentai perspėja, kad jų aljansas gali neišlikti.",
+    "url": "https://www.theguardian.com/business/2026/dec/21/tobacco-group-imperial-brands-bid-ftse-100-altria-japan-tobacco",
+    "body": [
+     "JAV bendrovė „Altria“ ir Japonijos „Japan Tobacco“ pirmadienį pateikė ketvirtą bendrą pasiūlymą dėl britų tabako grupės „Imperial Brands“. Jie siūlo 38,50 svaro už akciją grynaisiais. Praėjusią savaitę siūlė 38 svarus. Bendrovė vertinama maždaug 29 mlrd. svarų.",
+     "Pretendentai teigia, kad pasiūlymas yra gerokai pagerintas. Įskaitant dividendus, jis vertinamas 39,77 svaro už akciją. Be to, jie žada akcininkams atiduoti „Imperial Brands“ 2027 m. tarpinius dividendus, kurie sieks iki 43,35 pensų akcijai. „Imperial Brands“ valdyba jau atmetė tris ankstesnius pasiūlymus.",
+     "Pretendentai sako esą labai nusivylę, kad valdyba atmetė pasiūlymus. Jie perspėja, kad jų „strateginis suderinimas“ vargu ar išliks, jei susitarimo nebus greitai. Bendrovė pirmadienį pranešė pasiūlymą apsvarstysianti, bet jos direktoriai tvirtai tiki, kad savarankiškai bendrovės perspektyvos geros.",
+     "Ankstyvoje prekyboje pirmadienį „Imperial Brands“ akcijų kaina nukrito apie 2 proc., iki maždaug 35 svarų."
+    ]
+   },
+   {
+    "section": "Rinkos",
+    "label": "Baltijos bankai",
+    "text": "Londone listinguojama „Lion Finance Group“ už apie 580 mln. eurų pirks Latvijos banko „Citadele“ daugumą akcijų. Sandoris turėtų baigtis 2027 m. trečią ketvirtį.",
+    "why": "„Citadele“ veikia ir Lietuvoje per filialus.",
+    "url": "https://eng.lsm.lv/article/economy/banks/21.12.2026-latvias-citadele-to-be-sold-to-uk-banking-group.a677040/",
+    "body": [
+     "„Lion Finance Group“ pirmadienį paskelbė įsigysianti daugumą Latvijos banko „Citadele“ akcijų. Kaina yra apie 580 mln. eurų. Akcijas parduoda investuotojų konsorciumas, kuriam vadovauja „Ripplewood Advisors“.",
+     "Europos rekonstrukcijos ir plėtros bankas turėtų išlaikyti 10 proc. dalį. Tam bus sudaryta pirkimo ir pardavimo opcionų sutartis. Sandoriui reikia Europos Centrinio Banko ir Baltijos šalių reguliuotojų, tarp jų Latvijos banko, pritarimo. Užbaigti jį planuojama 2027 m. trečią ketvirtį.",
+     "„Citadele“ yra trečias pagal dydį bankas Latvijoje. Rugsėjo pabaigoje jis turėjo apie 417 tūkst. aktyvių klientų. Turtas siekė 5,6 mlrd. eurų, indėliai 4,5 mlrd. eurų, nuosavas kapitalas 586 mln. eurų. Bankas veikia Lietuvoje ir Estijoje per filialus.",
+     "„Lion Finance Group“ pažada, kad „Citadele“ išlaikys Latvijos licenciją, būstinę Rygoje, prekės ženklą ir vietos vadovybę. Pagrindiniai grupės bankai veikia Gruzijoje ir Armėnijoje. Bendrovės vadovai sandorį vadina svarbiu žingsniu plėtros strategijoje."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Beirutas",
+    "text": "Teisėjas Tarekas Bitaras išdavė arešto orderius penkiems buvusiems Libano kariuomenės ir saugumo vadovams dėl 2020 m. Beiruto uosto sprogimo. Keturi jų sulaikyti.",
+    "why": "Po šešerių metų tyrimas pagaliau pasistūmėjo į priekį.",
+    "url": "https://www.aljazeera.com/news/2026/12/21/lebanon-judge-issues-arrest-warrant-for-ex-army-chief-over-beirut-blast",
+    "body": [
+     "Beiruto uosto sprogimą tiriantis teisėjas Tarekas Bitaras pirmadienį išdavė arešto orderius penkiems buvusiems aukštiems pareigūnams. Tarp jų yra buvęs kariuomenės vadas generolas Jeanas Kahwaji ir buvęs kariuomenės žvalgybos vadovas Camille'is Daheris.",
+     "Orderiai skirti dar dviem buvusiems brigados generolams. Penktąjį orderį gavo buvęs Generalinio saugumo direktorato vadovas Abbasas Ibrahimas. Jam orderis išduotas nedalyvaujant. Buvęs kariuomenės štabo viršininkas Walidas Salmanas negali išvykti iš šalies.",
+     "Žmonės atvyko į teisėjo kabinetą pagal praėjusią savaitę išsiųstą šaukimą. Šaukimas buvo išsiųstas 30 asmenų. Keturi iš penkių orderius gavusių pareigūnų sulaikyti ir laikomi areštinėje.",
+     "Sprogimas įvyko 2020 m. rugpjūčio 4 d. Užsidegė apie 2750 tonų netinkamai laikytos amonio salietros. Žuvo ne mažiau kaip 220 žmonių, apie 6500 buvo sužeista. Pirminiai tyrimai rodo, kad pareigūnai žinojo apie pavojų, bet nesiėmė veiksmų.",
+     "Tyrimas ne kartą stringo. 2023 m. prokurorė Ghana Oueidat jį sustabdė ir paleido visus 17 sulaikytųjų. Naujasis prokuroras Jamalis Hajjaras atvėrė kelią Bitarui tyrimą atnaujinti. Aukšti politikai atsisako duoti parodymus ir remiasi parlamentiniu imunitetu."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "JT",
+    "text": "JT Saugumo Taryba pirmadienį turėtų paskirti laikinąją generalinę sekretorę. Tikimasi, kad dviem mėnesiams ja taps Catherine Pollard.",
+    "why": "Britanija užblokavo Emyratų kandidatę, todėl kyla įtampa tarp Londono ir Abu Dabio.",
+    "url": "https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh",
+    "body": [
+     "JT Saugumo Taryba pirmadienį bus priversta paskirti laikinąją generalinę sekretorę pradžioje dviem mėnesiams. Taip nutiks todėl, kad taryba įstrigo tarp dviejų kandidačių. Tai Jungtinių Arabų Emyratų atstovė Lana Nusseibeh ir Kosta Rikos kandidatė Rebeca Grynspan.",
+     "Tikimasi, kad laikinai vadovaus Catherine Pollard, JT generalinio sekretoriaus pavaduotoja biudžeto, atitikties ir valdymo klausimais. Jai 66 metai, ji kilusi iš Gajanos ir JT dirba 37 metus.",
+     "Paskyrimo sąlyga numato, kad Pollard negaus nuolatinio posto. Ji taip pat neturės skirti svarbių pareigūnų. Kandidatui reikia bent devynių Saugumo Tarybos narių palaikymo ir nė vieno nuolatinio nario veto.",
+     "Britanijos sprendimas užblokuoti Nusseibeh pradeda kurti rimtą įtampą tarp Abu Dabio ir Londono. Emyratų kandidatės šalininkai kritikuoja Britaniją."
+    ]
+   },
+   {
+    "section": "Technologijos ir AI",
+    "label": "Kibernetinė ataka",
+    "text": "„Eurostar“ patyrė kibernetinę ataką, per kurią galėjo būti pavogti klientų vardai ir el. pašto adresai. Incidentas užfiksuotas gruodžio 17 d.",
+    "why": "Antra didelė Europos geležinkelių operatoriaus ataka per kelias savaites.",
+    "url": "https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe",
+    "body": [
+     "Traukinių operatorius „Eurostar“ prieš pat Kalėdas patyrė kibernetinę ataką. Bendrovė, vežanti keleivius tarp Britanijos, Prancūzijos, Belgijos, Nyderlandų ir Vokietijos, teigia, kad jos sistemos aptiko neteisėtą veiklą. Incidentas įvyko gruodžio 17 d.",
+     "„Eurostar“ sako, kad programišiai galėjo gauti jautrią klientų informaciją, tarp jos vardus ir el. pašto adresus. Bendrovė tvirtina iškart ėmusis veiksmų pažeidimui sustabdyti. Incidentas susijęs su trečiosios šalies programine įranga. Žiniasklaidos pranešimais, galėjo būti pasiekti ir kelionių duomenys bei užsakymų numeriai.",
+     "Bendrovė perspėja keleivius būti atsargius dėl netikėtų el. laiškų, žinučių ar skambučių. Kiek klientų nukentėjo, kol kas nepasakyta.",
+     "Šeštadienį Ispanijos valstybinis geležinkelių operatorius „Renfe“ pranešė aptikęs neteisėtą trečiosios šalies prieigą prie kai kurių įmonės sistemų. Penktadienį Belgijos paštas „bpost“ pranešė, kad jo sistemos buvo pažeistos."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Šardža",
+    "text": "Jungtinių Arabų Emyratų Šardžos emirate sunkvežimis rėžėsi į autobusą. Žuvo 12 žmonių, ne mažiau kaip 31 sužeistas.",
+    "url": "https://www.aljazeera.com/news/2026/12/21/road-crash-in-uaes-sharjah-kills-12",
+    "body": [
+     "Pirmadienio ankstyvą rytą Šardžos emirate įvyko skaudi avarija greitkelyje link Dubajaus. Sunkvežimis ir autobusas susidūrė. Žuvo 12 žmonių, ne mažiau kaip 31 buvo sužeisti. Vienuolika iš jų sužeisti sunkiai, pranešė Šardžos policija.",
+     "Pirminiais policijos duomenimis, sunkvežimis išvažiavo iš savo eismo juostos ir trenkėsi į autobusą. Autobusas apvirto.",
+     "Tai trečia didelė eismo nelaimė Emyratuose per mažiau nei du mėnesius. Lapkričio pradžioje Fudžeiros emirate žuvo bent 14 žmonių, o 30 buvo sužeista. Avarijoje dalyvavo 18 automobilių ir penki sunkvežimiai. Lapkričio pabaigoje Ras al Chaimoje po autobuso ir sunkvežimio susidūrimo žuvo bent 13 žmonių, sužeista 26."
+    ]
+   }
+  ]
+ }
 }
