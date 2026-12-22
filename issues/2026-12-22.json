@@ -1264,5 +1264,93 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Pasaulis",
+    "label": "Iranas ir Kuveitas",
+    "text": "Irano Islamo revoliucijos sargybos korpusas teigia paleidęs raketas į JAV „Patriot“ sistemą Kuveito bazėje. Kuveitas smerkia išpuolį.",
+    "why": "Gulfo valstybėse konfliktas vėl aštrėja.",
+    "url": "https://www.aljazeera.com/news/2026/12/22/irans-irgc-says-it-hits-us-patriot-missile-site-at-kuwait-military",
+    "body": [
+     "Irano Islamo revoliucijos sargybos korpusas pranešė paleidęs žemė žemė raketas į JAV priešraketinės gynybos sistemą „Patriot“. Ji stovi Ali Al Salemo oro bazėje Kuveite. Korpusas sakė, kad tai atsakas į Irano oro erdvės pažeidimą ir nepavykusį JAV smūgį netoli Jasko pietų Irane.",
+     "Kuveito kariuomenė pranešė, kad jos oro gynyba atrėmė priešiškas raketų ir dronų atakas. Sprogimus ji siejo su perėmimais. Valstybinė naujienų agentūra KUNA pranešė, kad visoje šalyje skambėjo sirenos.",
+     "Kuveito užsienio reikalų ministerija pasmerkė pakartotines neteisėtas Irano agresijas. Ji jas pavadino pavojinga eskalacija ir pasiliko teisę imtis būtinų priemonių. Tai jau ketvirta ataka prieš Kuveitą nuo lapkričio vidurio.",
+     "Anksčiau, gruodžio 14 d., korpusas teigė sunaikinęs JAV dronų valdymo centrą toje pačioje bazėje. Vienas JAV pareigūnas tą teiginį neigė. Lapkričio 26 d. dronų ataka Kuveite nužudė du italų techninius darbuotojus. Roma ir Kuveitas kaltino Iraną, Teheranas tai neigė.",
+     "Korpuso atstovas taip pat pažadėjo netrukus pralaužti JAV jūrų blokadą Irano uostams."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Serbija",
+    "text": "Serbijoje per sprogimus „Prva Iskra“ gamykloje žuvusiųjų padaugėjo iki 20. Sabotažas neatmetamas, Maskva savo vaidmenį neigia.",
+    "why": "Sprogimai nugriaudėjo jautriu Serbijos valdžios pokyčių metu.",
+    "url": "https://gulfnews.com/world/europe/death-toll-from-serbias-explosives-factory-blasts-climbs-to-20-1.500792579",
+    "body": [
+     "Serbijos vidaus reikalų ministras Ivica Dačičius antradienį K1 televizijai pranešė, kad per sprogimus sprogmenų gamykloje žuvo 20 žmonių. Anksčiau buvo skelbta apie 16 aukų. Sužeista daugiau nei 1700 žmonių.",
+     "Sprogimai nugriaudėjo gruodžio 12 d. gamykloje „Prva Iskra“ Baričiuje, į pietvakarius nuo Belgrado. Sprogimai padarė didžiulę žalą. Gamykla buvo retas TNT ir kitų stiprių sprogmenų gamintojas Europoje.",
+     "Serbijos valdžia sabotažo kaip priežasties neatmeta. Tyrimą vykdo organizuotos nusikalstamumo prokurorai. Jie įžengė į apdegusią vietą ir paėmė serverius bei kompiuterius.",
+     "Maskva atmetė užuominas apie savo vaidmenį sprogimuose ir sakė, kad Vakarai bando supriešinti Maskvą su Belgradu. Pirmadienį Belgrade viešėjęs Rusijos ekonomikos ministras Maksimas Rešetnikovas sakė, kad Maskva tikisi dalyvauti tyrime, jei bus įtrauktos trečiosios šalys.",
+     "Serbija pakvietė ir Eurojusto ekspertus, kurie pirmadienį susitiko su Serbijos institucijomis."
+    ]
+   },
+   {
+    "section": "Lietuva",
+    "label": "Biudžetas",
+    "text": "Seimas priėmė 2027 m. valstybės biudžetą. Už balsavo 77 nariai, prieš 30, susilaikė 19. Deficitas sieks 3,9 proc. BVP.",
+    "why": "Nuo sausio kyla minimali alga ir pensijos.",
+    "url": "https://www.lrt.lt/naujienos/verslas/4/3148310/seimas-prieme-2027-metu-valstybes-biudzeta-papildomi-milijonai-pareigunams-ir-kulturai",
+    "body": [
+     "Seimas antradienį priėmė 2027 metų valstybės biudžetą. Už jį balsavo 77 parlamentarai, prieš buvo 30, susilaikė 19.",
+     "Valdžios sektoriaus deficitas sieks 3,9 proc. BVP, tai maždaug 3,8 mlrd. eurų. Valstybės skola turėtų išaugti iki 48,2 proc. BVP.",
+     "Minimali mėnesio alga nuo sausio didės iki 1245 eurų prieš mokesčius. Į rankas tai maždaug 903 eurai. Vidutinė senatvės pensija padidės 78 eurais, nuo 747 iki 825 eurų. Turintiems reikiamą stažą ji augs 88 eurais, iki 895 eurų.",
+     "Seimas pritarė ir papildomiems 35,1 mln. eurų statutinių pareigūnų atlyginimams. Pasiūlymas praėjo tik per pakartotinį balsavimą, už jį balsavo 73 nariai. Kultūrai skirta dar 8,5 mln. eurų, nors Vyriausybė tam nepritarė. Šį pasiūlymą palaikė 102 Seimo nariai.",
+     "Pasiūlymo autoriai siekia, kad nuo 2027 metų pradedančiojo pareigūno atlyginimas būtų ne mažesnis kaip 1500 eurų po mokesčių. Pasiūlymą daugiausiai palaikė konservatoriai, demokratai ir „Nemuno aušros“ atstovai."
+    ]
+   },
+   {
+    "section": "Lietuva",
+    "label": "Teismas",
+    "text": "Aukščiausiasis Teismas panaikino Petro Gražulio išteisinimą dėl LGBTIQ žmonių niekinimo ir paliko galioti 10 000 eurų baudą.",
+    "why": "Teismas išaiškino, kad atsakomybė galima ir be tiesioginio tikslo skatinti neapykantą.",
+    "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3152268/lietuvos-auksciausiasis-teismas-nuteise-grazuli-byloje-del-lgbtiq-niekinimo",
+    "body": [
+     "Lietuvos Aukščiausiasis Teismas antradienį panaikino apeliacinės instancijos sprendimą išteisinti politiką Petrą Gražulį. Byla susijusi su kurstymu prieš žmonių grupę. Teismas atkūrė pirmosios instancijos nuosprendį.",
+     "Vilniaus apygardos teismas buvo pripažinęs Gražulį kaltu dėl LGBTIQ žmonių niekinimo ir skyręs 10 000 eurų baudą. Apeliacinis teismas jį išteisino. Jis rėmėsi tuo, kad vien pasityčiojimo ir viešo žeminimo nepakanka. Jo nuomone, reikėjo įrodyti kurstymo ar neapykantos skatinimo požymių.",
+     "Septynių teisėjų Aukščiausiojo Teismo kolegija nusprendė kitaip. Jos vertinimu, apeliacinis teismas neteisingai taikė ir aiškino alternatyvius nusikaltimo požymius.",
+     "Aukščiausiasis Teismas pažymėjo, kad viešas pasityčiojimas iš žmogaus ar jo žeminimas dėl priklausymo tam tikrai grupei gali užtraukti baudžiamąją atsakomybę. Tiesioginio tikslo skatinti neapykantą ar kurstyti diskriminaciją tam nereikia."
+    ]
+   },
+   {
+    "section": "Lietuva",
+    "label": "Santykiai su Kinija",
+    "text": "Prezidentas Gitanas Nausėda sako, kad santykių su Kinija atšilimo galima tikėtis per artimiausius mėnesius. Premjeras teigia, kad terminas gali nukeliauti iki sausio vidurio.",
+    "why": "Nuo 2021 m. Lietuvoje nėra nė vieno Kinijos diplomato.",
+    "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3152061/prezidentas-pokyciu-santykiuose-su-kinija-galima-tiketis-per-artimiausius-menesius",
+    "body": [
+     "Prezidentas Gitanas Nausėda sako, kad derybų dėl santykių su Kinija normalizavimo pažanga bus pasiekta per artimiausius mėnesius. Jo žodžiais, rezultatų ilgai laukti nereikės. Jis nemano, kad Kinijos klausimą galima atidėti Lietuvos pirmininkavimo ES Tarybai laikui.",
+     "Prezidentas kritikavo, jo žodžiais, pernelyg didelį kai kurių užsienio politikos temų akcentavimą Lietuvoje. Jis vietos atmosferą pavadino pernelyg įtarią.",
+     "Lietuva derasi su Taivanu dėl ekonominio bendradarbiavimo veiksmų plano. Taivano atstovybės prašoma pakeisti pavadinimą, bet ji atsisako. Nausėda yra sakęs, kad svarstoma ir atstovybės akreditacijos panaikinimo galimybė. Užsienio reikalų ministras Kęstutis Budrys praėjusią savaitę teigė, kad teoriškai tokia galimybė yra, bet dabar pagrindo jai nėra.",
+     "Premjeras Mindaugas Sinkevičius sakė, kad procesas vyksta dviem kryptimis, dalyvaujant Taivanui, JAV ir Kinijai. Rezultatas, anot jo, tikrai bus. Konkretaus sprendimo dėl pavadinimo tikėtasi gruodį, bet jis gali nusikelti iki sausio vidurio.",
+     "Pekinas 2021 m. pažemino diplomatinį atstovavimą Vilniuje, kai Lietuva leido atidaryti Taivano pavadinimu pavadintą atstovybę."
+    ]
+   },
+   {
+    "section": "Technologijos ir AI",
+    "label": "Roblox",
+    "text": "JAV Federalinė prekybos komisija ir dvi valstijos padavė į teismą „Roblox“ ir jos vadovą Davidą Baszucki. Jie kaltinami klaidinę tėvus dėl vaikų saugumo.",
+    "why": "Tai dar vienas didelis ieškinys dėl vaikų saugumo internete.",
+    "url": "https://www.investing.com/news/technology-news/ftc-sues-roblox-ceo-over-claims-parents-were-misled-about-child-safety-5099310",
+    "body": [
+     "JAV Federalinė prekybos komisija kartu su Jutos ir Pensilvanijos generaliniais prokurorais padavė į teismą žaidimų platformą „Roblox“ ir jos įkūrėją bei vadovą Davidą Baszucki. Ieškinys pateiktas pirmadienį federaliniame teisme Jutoje.",
+     "Ieškovai tvirtina, kad bendrovė klaidino tėvus dėl platformos saugumo ir apsaugos priemonių. Jų teigimu, lengva registracija ir silpna apsauga nuo galimų smurtautojų kelia riziką vaikams ir paaugliams. Minimi seksualiniai kėlimai, išnaudojimas, šantažas ir viliojimas.",
+     "Prekybos komisija taip pat kaltina bendrovę pažeidus vaikų privatumo įstatymą. Baszucki skundžiamas dėl saugumo patikinimų, kurių neva žinojo esant melagingus.",
+     "Ieškovai prašo atlyginti žalą, atlikti virtualios valiutos pelno auditą ir grąžinti pinigus vartotojams.",
+     "„Roblox“ su kaltinimais nesutinka ir juos vadina klaidingais. Bendrovė sako, kad buvo tarp pirmųjų žaidimų platformų, pradėjusių reikalauti amžiaus patikros. Panašias bylas yra pateikusi beveik tuzinas valstijų. Balandį „Roblox“ sumokėjo 36 mln. dolerių, kad susitaikytų su trimis valstijomis."
+    ]
+   }
+  ]
+ }
 }
