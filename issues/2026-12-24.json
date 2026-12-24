@@ -1030,5 +1030,77 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Pasaulis",
+    "label": "Kalėdų paliaubos",
+    "text": "Ukrainoje pradėjo galioti pirmosios iš trijų paliaubų. Zelenskis siūlo jas pratęsti dvejoms savaitėms, Maskva kaltina Kyjivą pažeidimais.",
+    "why": "Nuo paliaubų pratęsimo priklauso, ar per šventes nutils fronto mūšiai.",
+    "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
+    "body": [
+     "Pirmosios iš trijų JAV tarpininkaujamų paliaubų Ukrainoje įsigaliojo trečiadienį 23.01 val. Kyjivo laiku. Jos tęsis iki gruodžio 25 d. pabaigos. Dar dvi dviejų dienų paliaubos numatytos per Naujuosius ir per Rusijos stačiatikių Kalėdas sausio 7 d.",
+     "Ketvirtadienį Ukrainos prezidentas Volodymyras Zelenskis pasiūlė šias paliaubas pratęsti. Anot jo, sustabdyti ugnį reikėtų bent jau nuo Kalėdų iki senojo kalendoriaus Kalėdų, tai yra dvi savaites. Jis sakė, kad paliaubos išgelbsti gyvybes.",
+     "Maskva tvirtina, kad Kyjivas pirmąsias paliaubas jau pažeidė. Rusijos teigimu, Ukraina paleido šimtus dronų ir apšaudė pozicijas artilerija.",
+     "Rusijos gynybos ministerija teigė užfiksavusi 346 paliaubų pažeidimus. JAV prezidentas Donaldas Trumpas sakė tikįsiąs, kad abi pusės laikysis susitarimo.",
+     "Ukrainos derybininkas Davidas Arachamija pranešė, kad JAV Europos vadovybėje pradėjo veikti stebėsenos mechanizmas, kuris pranešimus teiks kelis kartus per dieną."
+    ]
+   },
+   {
+    "section": "Rinkos",
+    "label": "Imperial Brands",
+    "text": "„Imperial Brands“ valdyba linkusi rekomenduoti penktąjį „Altria“ ir „Japan Tobacco“ pasiūlymą. Jis vertina bendrovę 30,2 mlrd. svarų.",
+    "why": "Dar viena didelė bendrovė gali palikti Londono FTSE 100 indeksą.",
+    "url": "https://www.theguardian.com/business/2026/dec/24/imperial-brands-takeover-offer-altria-japanese-tobacco-ftse",
+    "body": [
+     "Cigarečių gamintoja „Imperial Brands“ pranešė, kad greičiausiai rekomenduos penktąjį savo konkurentų pasiūlymą. Jį pateikė JAV bendrovė „Altria“ kartu su Japonijos „Japan Tobacco“. Sandoris vertina FTSE 100 indekso bendrovę 30,2 mlrd. svarų.",
+     "Trečiadienį siūlytojai pasiūlė po 40 svarų už akciją grynaisiais. Pasiūlymas pavadintas geriausiu ir galutiniu. Anksčiau tą pačią savaitę siūlyta po 38,50 svaro. Pirmasis pasiūlymas buvo po 36,40 svaro.",
+     "Siūlytojai pridėjo ir papildomų dividendų akcininkams iki 2028 m. „Imperial“ anksčiau atmetė keturis pasiūlymus. Bendrovė valdo „Davidoff“ cigaretes ir „Blu“ elektronines cigaretes. „Altria“ gamina „Marlboro“.",
+     "Ketvirtadienio rytą „Imperial“ akcijos pabrango 5 proc., iki 38,38 svaro. Sandoriui sutarus, bendrovė taptų dar viena didele įmone, palikusia Londono biržą."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Malaizija",
+    "text": "Malaizijos karalius paragino atsistatydinti pageidaujančius ministrus likti. Valdančiąją koaliciją palikusi UMNO partija atsisakė.",
+    "why": "Tai didžiausias premjero Anwaro Ibrahimo galios išbandymas nuo 2022 m.",
+    "url": "https://www.aljazeera.com/news/2026/12/24/malaysia-king-orders-ministers-who-resigned-to-stay-on-amid-political-row",
+    "body": [
+     "Malaizijos karalius Sultan Ibrahim Iskandar ketvirtadienį paragino atsistatydinti norinčius ministrus likti postuose. Rūmų pareiškime jis rašė, kad vyriausybės nariai turi tarnauti garbingai ir rūpintis žmonių gerove.",
+     "Pirmadienį koalicija „Barisan Nasional“ atsiėmė paramą premjero Anwaro Ibrahimo vyriausybei. Jai vadovauja UMNO partija. Vicepremjeras Ahmadas Zahidas Hamidi pasitraukė iš posto. Pasak UMNO generalinio sekretoriaus, septyni partijos ministrai ir viceministrai jau įteikė atsistatydinimo pareiškimus.",
+     "Zahidas kaltino premjerą bandymu pakeisti jį kitu UMNO politiku. Anwaras sakė, kad karalius pritarė Zahido atsistatydinimui ir gynybos ministro Mohamedo Khaledo Nordino skyrimui vicepremjeru.",
+     "UMNO karaliaus raginimą atmetė. Partijos generalinis sekretorius sakė, kad septyni pareigūnai nebegali likti federalinėje vyriausybėje. Partija save laiko opozicija ir sausio 9 d. rengs specialų suvažiavimą. Prekybos ministras Johari Abdul Ghani teigė paklusiąs karaliui.",
+     "Anwaras sako, kad jį palaiko 126 iš 218 parlamento narių, tai yra 16 daugiau nei reikia daugumai. Kol kas jis atidėjo naujų ministrų skyrimą."
+    ]
+   },
+   {
+    "section": "Lietuva",
+    "label": "Gynybos išlaidos",
+    "text": "Gynybai skirtų lėšų iki metų pabaigos planuojama panaudoti 98 proc. Per paskutines dvi savaites dar reikia išleisti daugiau nei milijardą eurų.",
+    "why": "Dalis pinigų leidžiama paskutinį ketvirtį, todėl premjeras reikalauja tolygesnio planavimo.",
+    "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3154033/iki-naujuju-planuojama-panaudoti-98-proc-gynybai-skiriamu-lesu",
+    "body": [
+     "Krašto apsaugos ministerija iki metų pabaigos planuoja panaudoti 98 proc. gynybai skirtų valstybės biudžeto lėšų. Gruodžio 16 d. buvo panaudota apie 70 proc. Premjeras Mindaugas Sinkevičius sako, kad per paskutines dvi savaites dar reikia išleisti daugiau nei milijardą eurų.",
+     "Prezidentas Gitanas Nausėda teigė, kad beveik visos lėšos bus panaudotos. Ministerija iki metų galo ketina pasirašyti kelias didelės vertės sutartis. Jos apima radarus, bepiločius orlaivius ir kitą įrangą. Dar planuojama įsigyti minų, oro gynybos radarų ir amunicijos. Pirmieji mokėjimai bus iš šių metų lėšų.",
+     "Šiemet gynybai skirta 4,79 mlrd. eurų, tai 5,38 proc. BVP. 2027 m. projekte numatyta daugiau nei 4,8 mlrd. eurų, apie 5 proc. BVP.",
+     "Premjeras atkreipė dėmesį, kad pirmais trimis ketvirčiais išlaidos kyla palaipsniui, o ketvirtąjį išleidžiama vos ne keli milijardai. Jis sakė norintis tolygesnių išlaidų, bet rezultato stipriai kritikuoti nesiruošia. Ministras Robertas Kaunas spalio pabaigoje pripažino, kad pirkimų sistema nepakankamai efektyvi ir trūksta žmogiškųjų išteklių.",
+     "Premjeras prašo ministro pateikti kiekvieno 2027 m. ketvirčio planus ir rezultatus. Ministras žada planuoti nuo sausio ir mokėjimus pagal pasirašytas sutartis atlikti anksčiau."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Pakistanas",
+    "text": "Šiaurės vakarų Pakistane per laidotuves susisprogdinęs savižudis nužudė 27 žmones, pranešė pareigūnas.",
+    "url": "https://abcnews.com/US/wireStory/death-toll-suicide-bombing-funeral-northwestern-pakistan-rises-139164049",
+    "body": [
+     "Šiaurės vakarų Pakistane per laidotuves susisprogdino savižudis. Žuvo 27 žmonės, pranešė pareigūnas. Anksčiau buvo skelbta apie mažesnį aukų skaičių.",
+     "Išpuolis įvyko Khaibero Pakhtunchvos provincijos kaime Qambar Khel. Žuvusiųjų kūnai buvo sudėti ligoninės kieme Baroje netoli Pešavaro.",
+     "Žinią apie aukų skaičių paskelbė agentūra „Associated Press“, remdamasi pareigūnu.",
+     "Pranešime nenurodoma, kas už išpuolio stovi."
+    ]
+   }
+  ]
+ }
 }
