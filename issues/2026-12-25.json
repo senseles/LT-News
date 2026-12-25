@@ -1301,5 +1301,71 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Pasaulis",
+    "label": "JAV ir Kinija",
+    "text": "Donaldas Trumpas NBC sakė pasirašysiąs Kongreso priimtą lustų eksporto įstatymą ir jo nevetuosiąs. Kinija grasina atsakomosiomis priemonėmis.",
+    "why": "Įstatymas gali apsunkinti JAV ir Kinijos santykius, nors prekybos paliaubos ką tik pratęstos.",
+    "url": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill",
+    "body": [
+     "Prezidentas Donaldas Trumpas NBC News sakė nevetuosiąs Kongreso priimto lustų eksporto įstatymo. Pasirašyti jį žada netrukus po to, kai dokumentas pasieks jo stalą.",
+     "Eksporto kontrolės modernizavimo įstatymą Senatas priėmė vieningu sutarimu sekmadienį. Atstovų Rūmai pirmadienį balsavo 331 balsu prieš nulį. Įstatymas mažiausiai 18 mėnesių palieka draudimą parduoti Kinijai Nvidia Blackwell lustus ir panašiai galingus procesorius. Taip pat reikalaujama sekti, kur eksportuoti lustai galiausiai patenka.",
+     "Kinijos ambasada Vašingtone pareiškė, kad Pekinas dar kartą ragina JAV sustabdyti įstatymą. Priešingu atveju Kinija žada imtis ryžtingų atsakomųjų priemonių. Trumpas pripažino, kad įstatymas gali sukelti problemų, bet atrodė nevertinantis Pekino atsako rizikos rimtai. Pasak jo, su Kinija jį sieja geri santykiai.",
+     "Penktadienį Kinijos juana prieš dolerį nusilpo. Prekybininkus neramina griežtesni JAV apribojimai dirbtinio intelekto lustams. Prekybos paliaubos tuo metu pratęstos iki liepos 10 d. Kinijos Prekybos ministerija jau pagrasino atsakomosiomis priemonėmis."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Sudanas",
+    "text": "Sudano kariuomenė teigia kovojanti su RSF kovotojais, kurie į Gedarifo valstiją įsiveržė iš Etiopijos. Chartumas kaltina Adis Abebą ir prašo skubaus JT Saugumo Tarybos posėdžio.",
+    "why": "Kovos pasiekė Sudano ir Etiopijos pasienį, o Chartumas kaltina Etiopiją.",
+    "url": "https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia",
+    "body": [
+     "Sudano ginkluotosios pajėgos pranešė, kad penktadienio aušroje RSF kovotojai kirto sieną iš Etiopijos ir užpuolė kariuomenės pozicijas Gedarifo valstijoje. Kariuomenė teigia atsakiusi ryžtingai. Karinių šaltinių teigimu, ataka prie pasienio miestelio Galabato buvo atremta, o užpuolikai pasitraukė atgal į Etiopiją.",
+     "Gedarifo gubernatorius generolas leitenantas Mohamedas Ahmedas Hassanas sakė, kad kelias vietas atakavo daugiau nei 20 dronų. Pasak jo, Etiopija sumokės didelę kainą. Sudano užsienio reikalų ministerija kaltina Etiopijos valdžią tiesiogiai kišantis į karą ir ragina veikti Afrikos Sąjungą, Arabų Lygą ir IGAD. Sudano misija JT paprašė skubaus Saugumo Tarybos posėdžio.",
+     "Ketvirtadienį Etiopijos premjeras Abiy Ahmedas perspėjo RSF laikytis atokiau nuo sienos ir pažadėjo neleisti puolimų prieš Sudaną iš Etiopijos teritorijos. IGAD paragino siekti konstruktyvaus dialogo.",
+     "Sudano armijos ir RSF karas prasidėjo 2023 m. balandį. Žuvo dešimtys tūkstančių žmonių, beveik 14 mln. tapo perkeltaisiais."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Gazos Ruožas",
+    "text": "Izraelio kariuomenė nustatė, kad 18 metų seržantą Tamirą Nimrodį, Hamas pagrobtą 2023 m. spalio 7 d., greičiausiai nužudė Izraelio oro pajėgų smūgis.",
+    "url": "https://www.aljazeera.com/news/2026/12/25/israeli-army-probe-finds-it-killed-its-own-soldier-in-gaza",
+    "body": [
+     "Izraelio kariuomenė paskelbė tyrimo išvadas dėl pagrobto kario Tamiro Nimrodžio mirties. Pasak kariuomenės, didelė tikimybė, kad jis žuvo per Izraelio oro pajėgų smūgį 2023 m. spalio 9 d. Tuo metu jis buvo laikomas pastate šiaurinėje Gazos dalyje.",
+     "Tyrimas baigtas šią savaitę, išvadas pristatė šeimai. Išvados paremtos smūgio eiga, žvalgybos duomenimis ir įvykių artumu laike. Hamas jį pagrobė iš bazės prie Beit Hanuno perėjos kartu su dviem kitais kariškiais.",
+     "Nimrodžio kūnas grąžintas į Izraelį 2025 m. spalio 14 d. pagal paliaubų ir įkaitų paleidimo susitarimą. Vyriausiasis štabo viršininkas Eyalas Zamiras išvadas priėmė. Incidentą jis pavadino sunkiu ir tragišku, įvykusiu pirmosiomis karo dienomis, kai kariuomenė dar aiškinosi, kur laikomi įkaitai.",
+     "Gazos sveikatos apsaugos institucijų duomenimis, nuo 2023 m. spalio 7 d. Gazoje nužudyta daugiau nei 74 968 palestiniečiai. Nuo 2025 m. spalio paliaubų žuvo 1 829."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Peru",
+    "text": "Pietų Peru nuošliaužos žuvusiųjų skaičius išaugo iki 64. Gelbėtojai tebeieško, anksčiau pranešta apie daugiau nei 100 sužeistųjų.",
+    "url": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue",
+    "body": [
+     "Pietų Peru nuošliaužos aukų skaičius pasiekė 64. Tai patvirtino regiono valdžia, o vietos prokuroras skaičių patvirtino ketvirtadienį. Nuošliauža pirmadienį užgriuvo Andų regione, Karabajos provincijoje, netoli Čakanekės kaimo.",
+     "Ji užblokavo daugiau nei 200 metrų greitkelio, jungiančio Peru su Brazilija. Keli automobiliai nunešti į upės vagą. Eismas tarp Puno ir Madre de Dioso regionų nutrūko.",
+     "Anksčiau buvo pranešta apie daugiau nei 100 sužeistųjų. Prokuroras Emilis Mamani vėliau teigė, kad mažiausiai 61 žmogus gydomas. Jis taip pat sakė, kad nustatyta 51 aukos tapatybė, šeši iš jų greičiausiai vaikai. Paieškos tęsiasi, dalyvauja civilinė gynyba, policija, kariuomenė ir kelio bendrovė.",
+     "Tai antra tokia nuošliauža iš eilės. Praėjusią savaitę Vankavelikos regione žuvo mažiausiai 25 žmonės, tarp jų aštuoni vaikai. Šalyje paskelbta nacionalinė ekstremalioji padėtis. Finansų ministras Elmeras Cuba perspėjo, kad El Niño poveikis kitąmet gali siekti iki 1,5 proc. BVP."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Japonija",
+    "text": "Japonija penkeriems metams skyrė rekordinius 1,66 trln. jenų, apie 10,25 mlrd. JAV dolerių, JAV karių Japonijoje išlaikymui.",
+    "url": "https://www.aljazeera.com/news/2026/12/25/japan-boosts-five-year-spending-on-us-troops-to-record-10-25bn",
+    "body": [
+     "Japonijos vyriausybė penktadienį paskelbė, kad 2027 to 2031 finansiniais metais JAV karių išlaikymui skirs rekordinius 1,66 trln. jenų, apie 10,25 mlrd. dolerių. Ankstesnį penkerių metų laikotarpį suma siekė 1,1 trln. jenų, apie 6,5 mlrd. dolerių. Padidėjimas viršija 50 proc.",
+     "Lėšos skiriamos komunalinėms paslaugoms, priežiūrai ir japonų personalo JAV bazėse atlyginimams. Jos taip pat apima naują JAV pajėgų Japonijoje štabo pastatą, kuris bus statomas 2030 to 2034 m. Trumpo administracija iš pradžių siekė iki 3 trln. jenų, apie 18,5 mlrd. dolerių. Deryboms prireikė mėnesių.",
+     "Paskelbta po to, kai vyriausybė patvirtino rekordinį 151,66 trln. jenų 2027 m. biudžetą. Jame gynybos išlaidos didėja 50 proc. Užsienio reikalų ministras Toshimitsu Motegi sakė, kad būtina išlaikyti stabilią JAV karinę buvimą Japonijoje, nes saugumo aplinka sunkėja."
+    ]
+   }
+  ]
+ }
 }
