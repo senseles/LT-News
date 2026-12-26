@@ -963,5 +963,76 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Pasaulis",
+    "label": "Ukraina",
+    "text": "Rusija smogė Kijevui iškart po Kalėdų paliaubų pabaigos. Žuvo vienas žmogus, sužeisti mažiausiai 13.",
+    "why": "Paliaubos truko tik 48 valandas, o kitos dvi dar tik planuojamos.",
+    "url": "https://abcnews.com/International/wireStory/russia-hits-kyiv-after-christmas-truce-ends-finland-139184061",
+    "body": [
+     "Rusijos raketų smūgis Kijevui nusinešė vieno žmogaus gyvybę. Ukrainos tarnybos teigia, kad dar 13 žmonių paguldyta į ligonines. Smūgis įvyko netrukus po to, kai pasibaigė 48 valandų Kalėdų paliaubos.",
+     "Paliaubos baigėsi penktadienį 23.01 val. Vilniaus laiku. Apie valandą vėliau Kijevo meras Vitalijus Kličko pranešė apie smūgius. Jo teigimu, dėl atakų dingo vandens tiekimas kairiajame Dniepro krante ir dalyje dešiniojo kranto.",
+     "Per naktį Rusija paleido balistinių raketų ir 73 dronus. Ukrainos oro pajėgos teigia numušusios 56 dronus. Kiek raketų paleista ir kiek pasiekė taikinius, jos nepasakė. Rusijos gynybos ministerija tvirtina, kad smogė šilumos ir elektros jėgainei, kuri esą tiekė energiją Ukrainos kariuomenei.",
+     "Maskva ir Kijevas kaltina viena kitą daugybe paliaubų pažeidimų. Dar dvi paliaubos planuojamos sausio 6–8 dienomis ir gruodžio 31 d.–sausio 2 d. Jos laikomos preliminariu pažangos ženklu Baltųjų rūmų vadovaujamose derybose."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Suomija",
+    "text": "Suomija patvirtino, kad numuštas objektas „labai tikėtina“ buvo Rusijos sparnuotoji raketa su sprogmenimis. Penktadienio vakarą šalis tiria dar vieną įtariamą Rusijos lėktuvo oro erdvės pažeidimą.",
+    "why": "Tai pirmas toks numušimas Šiaurės ir Baltijos regione per šį karą.",
+    "url": "https://www.sbs.com.au/news/article/reckless-and-dangerous-shot-down-object-highly-likely-to-be-russian-missile-finland-says/fqohvrtc5",
+    "body": [
+     "Suomijos prezidentas Alexanderis Stubbas pranešė, kad trečiadienį numuštas objektas „labai tikėtina“ buvo Rusijos sparnuotoji raketa su sprogmenimis. Jis įtaria, kad tai lėktuvo paleista raketa Kh-101. Pasak SBS, tai pirmas toks pranešamas numušimas Šiaurės ir Baltijos regione per Rusijos karą Ukrainoje.",
+     "Raketa įskrido iš Rusijos ir buvo numušta maždaug už 30 km nuo Haapajärvi amunicijos sandėlio. Prieš pat tai Sankt Peterburgo regioninė oro eismo kontrolė perspėjo Suomiją apie nežinomą objektą. Tai teigia oro pajėgų vadas Timo Herranenas.",
+     "Stubbas sakė, kad Suomijai tiesioginė karinė grėsmė negresia, tačiau incidentas labai rimtas. Jo žodžiais, nėra pagrindo manyti, kad tai tyčinis veiksmas prieš Suomiją, bent kol kas. Tyrimas tęsiasi.",
+     "Gynybos ministras Antti Häkkänenas pranešė apie dar vieną įtariamą pažeidimą. Įtariama, kad Rusijos karinis lėktuvas penktadienio vakarą pažeidė Suomijos oro erdvę Suomijos įlankoje netoli Porvoo. Tyrimas pradėtas iš karto. Maskva iki penktadienio nekomentavo.",
+     "Europos Komisijos vadovė Ursula von der Leyen pagyrė Suomijos reakciją. ES vyriausioji diplomatė Kaja Kallas tai pavadino dar viena provokacija iš ilgėjančio provokacijų sąrašo. NATO vadovas Markas Rutte pažadėjo toliau stiprinti rytinio flango gynybą."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Ebola",
+    "text": "Kongo Demokratinėje Respublikoje nuo Ebolos mirė jau 7021 žmogus, patvirtinta 13 946 atvejų. Tai sparčiausiai augantis Ebolos protrūkis per visą užfiksuotą istoriją.",
+    "why": "Nėra patvirtintos vakcinos ar specifinio gydymo.",
+    "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347",
+    "body": [
+     "Kongo Demokratinėje Respublikoje nuo Ebolos mirusiųjų skaičius viršijo 7000, šeštadienį parodė vyriausybės duomenys. Sveikatos apsaugos ministerija pranešė apie 7021 mirtį iš 13 946 patvirtintų atvejų.",
+     "Tai sparčiausiai augantis Ebolos protrūkis per visą užfiksuotą istoriją. Jį sukėlė retas Bundibugyo virusas, kuriam nėra patvirtintos vakcinos ar specifinio gydymo.",
+     "Kovą su virusu trukdo smurtas rytų Konge, kur vyriausybės pajėgos kovoja su sukilėlių grupuotėmis. Užpuolimų aukomis tapo ir civiliai, ir sveikatos darbuotojai.",
+     "Pasaulio sveikatos organizacijos vadovas Tedrosas Adhanomas Ghebreyesusas praėjusį savaitgalį lankėsi Bunijoje ir kituose Ebolos židiniuose. Jis paragino paskelbti paliaubas, kad sveikatos darbuotojai galėtų saugiai dirbti regione."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Čadas",
+    "text": "Čado armija teigia, kad per „Boko Haram“ ataką prie Nigerio sienos žuvo mažiausiai 56 kariai, sužeisti 145.",
+    "why": "Tai viena mirtingiausių pastarojo meto tarpvalstybinių šios grupuotės atakų.",
+    "url": "https://www.aljazeera.com/news/2026/12/26/chad-says-56-soldiers-killed-in-boko-haram-attack",
+    "body": [
+     "Čado armija pranešė, kad per „Boko Haram“ ataką Čado ežero regione žuvo mažiausiai 56 kariai. Dar 145 sužeisti, tarp jų ir vietos vadas generolas Baradine Souleymane Ahmatas. Pranešimą kariuomenė paskelbė vėlai penktadienį.",
+     "Ataka įvyko ketvirtadienį netoli Nigerio sienos ir truko beveik penkias valandas. Pasak armijos, taikinys buvo karių patrulis. Generolas Chanane Issakha Acheikhas per televiziją sakė gedįs 56 kritusių karių.",
+     "Acheikhas teigė, kad kovotojų žuvo daugiau nei 200, sužeista 79. Armijos atstovas sakė, kad tarp žuvusiųjų yra keturi vyresnieji grupuotės vadovai. Tai armijos pateikti skaičiai.",
+     "Afrikos Sąjungos Komisijos vadovas Mahmoudas Ali Youssoufas pasmerkė ataką ir paragino stiprinti regioninį atsaką. Prancūzijos prezidentas Emmanuelis Macronas pareiškė solidarumą su Čadu. Gegužę per panašią ataką tame pačiame regione žuvo 23 kariai."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Brazilija",
+    "text": "Pietų Brazilijoje, Porto Belo mieste, per gaisrą senelių namuose žuvo mažiausiai 14 žmonių, mažiausiai aštuoni sužeisti.",
+    "why": "Santa Katarinos valstijos gubernatorius žada paskelbti septynių dienų gedulą.",
+    "url": "https://www.aljazeera.com/news/2026/12/26/at-least-14-people-killed-in-retirement-home-fire-in-southern-brazil",
+    "body": [
+     "Porto Belo mieste, Santa Katarinos valstijoje, per gaisrą senelių namuose žuvo mažiausiai 14 žmonių. Dar mažiausiai aštuoni sužeisti ir išvežti į skirtingas regiono ligonines. Ugniagesiai į gaisrą reagavo Kalėdų dieną, penktadienį 19.24 val. vietos laiku.",
+     "Žuvusiųjų tapatybės neskelbiamos, neaišku, ar jie buvo pagyvenę žmonės. Ugniagesių atstovas agentūrai AFP sakė, kad tikimybė tai esant labai didelė. Televizija „Globo“ pranešė, kad gaisras jau suvaldytas, tačiau pastatui tebegresia griūtis.",
+     "Savivaldybė teigė, kad ugniagesiai į pastatą įėjo atsargiai, nes kai kurios patalpos tebėra pavojingos. Meras Joelis Orlando Lucinda sakė, kad artimiesiems prie netoliese esančios bažnyčios padeda psichologai.",
+     "Valstijos vyriausybė žada teismo ekspertizę, kuri nustatytų gaisro priežastį ir galimą atsakomybę. Gubernatorius Jorginho Mello pranešė, kad valstijoje paskelbs septynių dienų gedulą."
+    ]
+   }
+  ]
+ }
 }
