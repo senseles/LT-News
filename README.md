@@ -10,7 +10,7 @@ Apie 14 val. `update.yml` prie dienos numerio prideda 3–8 naujas naujienas. Cl
 
 Dienos numeris `issues/<data>.json` būna kasdien, ir šeštadienį. Šeštadienį 10 val. atskiru paleidimu dar parašoma savaitės apžvalga `issues/<data>-savaite.json`.
 
-Visus paleidimus pradeda Cloudflare Worker cron `push-worker/wrangler.toml`. GitHub schedule tik atsarginis.
+Visus paleidimus pradeda Cloudflare Worker cron `push-worker/wrangler.toml`. GitHub schedule tik atsarginis. Kas dvi valandas, nuo 08:15 iki 20:15 žiemą, Worker patikrina svetainę ir, jei šiandienos numerio nėra, paleidžia jį iš naujo.
 
 Rankinis paleidimas: Actions, "Dienos naujienos" arba "Popietinis papildymas", Run workflow.
 

@@ -4,6 +4,7 @@
 // and sends the notifications itself with pywebpush (see notify.py).
 
 const ORIGIN = 'https://senseles.github.io';
+const SITE = `${ORIGIN}/LT-News/`;
 const PUSH_HOSTS = [
   'fcm.googleapis.com',
   'updates.push.services.mozilla.com',
@@ -53,6 +54,25 @@ function workflowFor(cron) {
   return { workflow: 'daily.yml', inputs: { auto: 'true' } };
 }
 
+// The cron with several hours only repairs: it starts the daily run when the site does not show today's issue yet.
+const isCheck = cron => String(cron || '').split(' ')[1]?.includes(',') ?? false;
+
+// Any doubt counts as "not out": an extra automatic run skips by itself when the issue exists.
+async function issueIsOut(now) {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Vilnius' }).format(now);
+  try {
+    const r = await fetch(`${SITE}?check=${now}`, { headers: { 'User-Agent': 'naujienos-push' } });
+    return r.ok && (await r.text()).includes(`data-latest="${today}`);
+  } catch {
+    return false;
+  }
+}
+
+async function runCron(env, cron, now) {
+  if (isCheck(cron) && (await issueIsOut(now))) return;
+  await startWorkflow(env, workflowFor(cron));
+}
+
 async function startWorkflow(env, { workflow, inputs }) {
   const r = await fetch(`https://api.github.com/repos/senseles/LT-News/actions/workflows/${workflow}/dispatches`, {
     method: 'POST',
@@ -68,7 +88,7 @@ async function startWorkflow(env, { workflow, inputs }) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(startWorkflow(env, workflowFor(event.cron)));
+    ctx.waitUntil(runCron(env, event.cron, event.scheduledTime));
   },
 
   async fetch(req, env) {

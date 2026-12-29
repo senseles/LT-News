@@ -2,13 +2,15 @@ name = "naujienos-push"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 # Cron is UTC: 05:30 = 07:30 Vilnius in winter, 08:30 in summer. A run takes about 25 minutes,
-# so the issue is out near 08:00. The 06:15 run is a backup; the workflow skips it when the issue exists.
+# so the issue is out near 08:00. The entry with several hours checks the site every two hours, 08:15 to 20:15
+# Vilnius in winter, and starts the daily run again only when today's issue is missing. The evening checks matter
+# on Sundays: the Claude weekly limit resets at 18:00 Vilnius. Keep one entry, a free account allows few crons.
 # 12:00 = 14:00 Vilnius in winter starts the afternoon update (update.yml), 12:30 is its backup.
 # worker.js sends crons from 10:00 UTC on to update.yml.
 # Saturday 08:00 = 10:00 Vilnius in winter starts the weekly review, after that day's daily issue.
 # Use SAT, not a number: Cloudflare counts 1 = Sunday.
 [triggers]
-crons = ["30 5 * * *", "15 6 * * *", "0 12 * * *", "30 12 * * *", "0 8 * * SAT"]
+crons = ["30 5 * * *", "15 6,8,10,12,14,16,18 * * *", "0 12 * * *", "30 12 * * *", "0 8 * * SAT"]
 
 # setup_push.py appends the SUBS kv_namespaces block after creating the namespace.
 
