@@ -1230,5 +1230,60 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Pasaulis",
+    "label": "Kuba",
+    "text": "Kubos prezidentas Miguelis Díaz-Canelis pažadėjo nedaryti nuolaidų po JAV smūgio laivų statyklai Havanoje. Pasak Al Jazeera, Havana nutraukė ryšius su Vašingtonu.",
+    "why": "Donaldas Trumpas tolesnius karinius veiksmus prieš Kubą paliko galimus.",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail",
+    "body": [
+     "Kubos prezidentas Miguelis Díaz-Canelis pareiškė, kad jo vyriausybė nedarys nuolaidų dėl JAV spaudimo. Tai jis pasakė po to, kai JAV pajėgos subombardavo karinio jūrų laivyno laivų statyklą Havanoje.",
+     "Pasak Al Jazeera tiesioginės transliacijos, Havana nutraukė ryšius su Vašingtonu.",
+     "Prezidentas Donaldas Trumpas tolesnį karinį veiksmą prieš Kubą paliko galimą. Smūgis sukėlė protestų socialiniuose tinkluose visame pasaulyje."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Hormuzo sąsiauris",
+    "text": "Hormuzo sąsiauryje pirmadienį kelių nežinomų objektų pataikytas Kataro dujovežis „Bu Samra“. Įgulos nariai nenukentėjo.",
+    "why": "Tai ketvirtas incidentas su Kataro dujovežiu Persijos įlankoje per šį mėnesį.",
+    "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz",
+    "body": [
+     "Kataro suskystintų dujų tanklaivį „Bu Samra“ plaukiant per Hormuzo sąsiaurį pirmadienį pataikė keli nenustatyti objektai. Laivą valdo bendrovė „Nakilat“. Antradienį ji pranešė, kad niekas iš įgulos nenukentėjo.",
+     "Bendrovė teigė koordinuojanti veiksmus su laivo valdytoju ir įgula. Ji ketina įvertinti galimą taršą ar žalą aplinkai. „Nakilat“ pasmerkė bet kokius veiksmus, keliančius pavojų jūrininkų ir prekybinių laivų saugumui.",
+     "Tai jau ketvirtas toks incidentas su Kataro dujovežiu Persijos įlankos vandenyse šį mėnesį. Gruodžio 22 d. buvo pataikytas dujovežis „Al Shamal“. Jis apgadintas, bet žmonės nenukentėjo. Praėjusį penktadienį Kataras išsiuntė JT du laiškus, kuriuose Irano veiksmus prieš šį laivą pavadino priešiška akcija."
+    ]
+   },
+   {
+    "section": "Darbas ir karjera",
+    "label": "Poundstretcher",
+    "text": "Žemų kainų mažmenos tinklas „Poundstretcher“ pranešė ketinantis skirti administratorius. Rizikuoja apie 3000 darbo vietų Jungtinėje Karalystėje.",
+    "why": "Bendrovė teigia, kad pardavimo procesas tęsiasi, o parduotuvės dirba kaip įprasta.",
+    "url": "https://www.theguardian.com/business/2026/dec/29/poundstretcher-puts-administrators-on-notice-with-3000-jobs-at-risk",
+    "body": [
+     "Mažmenos tinklo „Poundstretcher“ direktoriai antradienį pateikė pranešimą apie ketinimą skirti administratorius. Taip nutiko nepavykus rasti pirkėjo. Tinklą valdo JAV privataus kapitalo fondas „Fortress“.",
+     "Bendrovės valdyba teigė, kad žingsnis žengtas visiškai palaikant akcininką. Rizikuoja apie 3000 darbo vietų visoje šalyje. Nuo lapkričio pirkėjų ieškojo restruktūrizavimo konsultantai „Teneo“.",
+     "Pranešimo pateikimas pradeda dešimties darbo dienų moratoriumą, per kurį kreditoriai negali reikalauti skolų. Per tą laiką tęsiamos naujo savininko paieškos.",
+     "Pasak „The Guardian“, vartotojai taupo dėl gyvenimo brangumo. Prieš kelias savaites konkurentas „Poundland“ buvo išgelbėtas paskutinę minutę sudarius sandorį."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Ukraina",
+    "text": "Ukraina ir Rusija ruošiasi apsikeisti 700 karo belaisvių. Kijevas perspėja apie didelį Rusijos raketų smūgį prieš naujametinį paliaubų laikotarpį.",
+    "why": "Mainai vyksta be didesnių taikos derybų proveržių.",
+    "url": "https://abcnews.com/International/wireStory/russia-ukraine-set-swap-700-pows-kyiv-braces-139229104",
+    "body": [
+     "Ukrainos valdančiosios partijos frakcijos vadovas Davydas Arachamija antradienį pranešė, kad trečiadienį bus apsikeista 700 karo belaisvių. Rusijos pareigūnas sakė, kad procesas tęsis ir ketvirtadienį. Rusijos vyriausiasis derybininkas Vladimiras Medinskis nurodė mainus gruodžio 30 ir 31 dienomis. Jis teigė, kad procesas nelengvas.",
+     "Mainai vyks po didžiausio karo metu apsikeitimo gruodžio viduryje. Tada per dvi dienas apsikeista kiek daugiau nei 2000 belaisvių.",
+     "Pirmosios 48 valandų paliaubos vyko apie Kalėdas. Kitos planuojamos gruodžio 31 d.–sausio 2 d. ir sausio 6–8 dienomis. Ukrainos gynybos ministerija skelbė užfiksavusi 7383 Rusijos paliaubų pažeidimus per pirmąsias paliaubas. Maskva ir Kijevas kaltina viena kitą.",
+     "Prezidentas Volodymyras Zelenskis pirmadienį sakė, kad žvalgyba mato Rusijos pasirengimą naujam masiniam smūgiui šią savaitę. Jis teigė, kad „NASAMS“ raketų tiekimas sustojo. Ukrainai itin trūksta priešlėktuvinės gynybos, ypač „Patriot“ sistemų."
+    ]
+   }
+  ]
+ }
 }
