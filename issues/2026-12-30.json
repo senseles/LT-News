@@ -1299,5 +1299,75 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Pasaulis",
+    "label": "Turkija ir S-400",
+    "text": "Turkijos gynybos ministerija paskelbė, kad rusiškos S-400 oro gynybos sistemos išvežtos iš šalies. Ankara siekia pašalinti kliūtį pirkti JAV naikintuvus F-35.",
+    "why": "Gali atsiverti kelias į ilgai blokuotą F-35 sandorį.",
+    "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country",
+    "body": [
+     "Turkijos gynybos ministerija trečiadienį pranešė, kad S-400 tolimojo nuotolio oro ir raketų gynybos sistemos „išvyko iš mūsų šalies“. Ministras apie tai parašė laišką JAV gynybos sekretoriui. Daugiau informacijos ministerija pažadėjo ketvirtadienį.",
+     "Ankara perduoda sistemų nuosavybę, nes nori pašalinti didžiausią kliūtį pirkti JAV naikintuvus F-35. Turkija S-400 įsigijo 2019 metais. Dėl to Vašingtonas įvedė sankcijas ir pašalino ją iš F-35 programos. JAV Kongresas priėmė įstatymą, draudžiantį parduoti šiuos lėktuvus, kol Turkija turi S-400.",
+     "Gruodžio viduryje prezidentas Recepas Tayyipas Erdoganas sakė, kad vyko derybos su Indonezija dėl sistemų pardavimo. Indonezija tai paneigė. Jos gynybos ministerijos atstovas Rico Ricardo Sirait teigė, kad šalis S-400 pirkti neplanuoja.",
+     "Sandoris dar nepasibaigęs. Valstybės sekretorius Marco Rubio turi patvirtinti Kongresui, kad Turkija S-400 nebeturi. Turkija jau turi šešis pagamintus F-35, kurie laikomi JAV. Jos pilotams ir techninei įgulai prireiktų papildomo mokymo."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Ukraina",
+    "text": "Rusijos smūgiai Ukrainoje paliko 223 šachtininkus po žeme Kryvyj Rihe. Kyjivo apylinkėse žuvo vienas žmogus. Naujųjų metų paliaubos prasideda trečiadienio vakarą.",
+    "why": "Smūgiai nuvilnijo prieš pat 48 valandų paliaubas ir 700 belaisvių mainus.",
+    "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground",
+    "body": [
+     "Rusija trečiadienį keliomis bangomis smogė Ukrainai likus kelioms valandoms iki Naujųjų metų paliaubų. Kyjive girdėjosi keli sprogimai. Miesto meras Vitalijus Klyčko teigė, kad smūgiai pataikė į dvi vietas kairiajame Dniepro krante. Per naktį buvo sužeisti keturi žmonės, tarp jų 14 metų mergaitė.",
+     "Kyjivo apylinkėse, Boryspilyje, žuvo vienas žmogus, dar vienas buvo sužeistas. Smogė į sandėlį, kilo gaisras, apgadinti trys gyvenamieji namai. Operatorius „Ukrenergo“ pranešė apie avarinius elektros atjungimus Kyjive ir devyniuose regionuose.",
+     "Kryvyj Rihe dėl atakos visiškai dingo elektra. Po žeme įstrigo 223 šachtininkai. Regiono karinės administracijos vadovas Oleksandras Vilkulas sakė, kad sistemos perjungiamos į atsargines, vyksta gelbėjimo darbai. Jis paprašė gyventojų nevykti be reikalo.",
+     "Prezidentas Volodymyras Zelenskis perspėjo, kad Maskva ruošia dar vieną ataką. Jo teigimu, ši naktis ir kita diena gali būti labai sunkios. Paliaubos truks 48 valandas ir prasideda 21.01 GMT. Tai antros iš trijų Kalėdų ir Naujųjų metų paliaubų, kurias JAV suderino per derybas Jungtiniuose Arabų Emyratuose. Taip pat patvirtinta, kad bus apsikeista 700 karo belaisvių."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Vokietija",
+    "text": "Leverkuzene sugriuvus daugiabučiui žuvo aštuoni žmonės. Policija nori apklausti 56 metų vyrą, įtariamą panaudojus padegamąjį ar sprogstamąjį įtaisą.",
+    "why": "Pirmadienį įvykęs griūtis tebetiriama kaip galimas sprogimas.",
+    "url": "https://abcnews.com/International/wireStory/german-police-seek-question-hospitalized-man-explosion-building-139256419",
+    "body": [
+     "Vakarų Vokietijos mieste Leverkuzene pirmadienį sugriuvo daugiabutis namas. Žuvo aštuoni žmonės. Vienas gyventojas pabėgo, dar trys buvo ištraukti iš griuvėsių ir nugabenti į ligoninę.",
+     "Ugniagesiai dirbo nuo pirmadienio iki trečiadienio ankstyvo ryto, kol surado visų žuvusiųjų kūnus.",
+     "Pareigūnai tiria, ar griūtį galėjo sukelti sprogimas. Įtariamasis yra 56 metų vyras. Jis guli ligoninėje kritinės būklės ir nereaguoja, todėl jo apklausti nepavyksta. Jo tapatybė neskelbiama.",
+     "Kelno prokuratūros atstovas Sinanas Sengozas teigė, kad tyrėjai nori išsiaiškinti, ar vyras prie pastato naudojo padegamąjį ar sprogstamąjį įtaisą."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Irakas",
+    "text": "Irako premjeras Ali al Zaidi susitiko su Iranui artimos grupuotės „Kataib Hezbollah“ vadovu. Vyriausybė teigia, kad pasiekta pažanga, bet grupuotė neįsipareigojo nusiginkluoti.",
+    "why": "Nuo to priklauso, ar Irake pavyks išvengti kovų tarp valstybės pajėgų ir ginkluotų grupių.",
+    "url": "https://www.aljazeera.com/news/2026/12/30/iraq-says-progress-made-in-al-zaidis-talks-with-iran-aligned-armed-group",
+    "body": [
+     "Irako premjeras Ali al Zaidi antradienį susitiko su „Kataib Hezbollah“ vadovu Abu Hussein al Hamidawi. Tarpininkavo „Badr“ organizacijos vadovas Hadi al Amiri. Vyriausybė sako, kad pasiekta pažanga ir kad šalis priartėjo prie visų ginklų perdavimo valstybės kontrolei.",
+     "Ginkluotųjų pajėgų vado atstovas Sabahas al Numanas teigė, kad baigti svarbūs narių integravimo į Liaudies mobilizacijos pajėgas etapai. Pasak jo, su „Kataib Hezbollah“ ir „Harakat al Nujaba“ susijusios brigados jau integruotos. Premjeras taip pat įsakė kai kuriems daliniams nutraukti ryšius su „al Nujaba“.",
+     "Pati „Kataib Hezbollah“ pranešė apie teigiamus rezultatus ir tebepalaiko rugsėjo susitarimą dėl ginklų reguliavimo. Tačiau nusiginkluoti ji nesutiko ir ginklus vadina tautos nuosavybe. Al Jazeera korespondentas Mahmoudas Abdelwahedas situaciją pavadino ne tikru proveržiu.",
+     "Įtampa išaugo, kai grupuotė apkaltino vyriausybę areštuojant veteranus. Prieš dvi savaites premjeras paleido tris su ja susijusias brigadas. Irako pajėgos buvo pakeltos aukštesnei parengčiai. Per 2027 metus už saugumą visose provincijose atsakomybė pereis iš Gynybos ministerijos Vidaus reikalų ministerijai."
+    ]
+   },
+   {
+    "section": "Rinkos",
+    "label": "Kering",
+    "text": "„Gucci“ savininkės „Kering“ akcijos nukrito apie 4 proc. iki dešimties metų žemumos. Vadovas Luca de Meo palygino didžiausius klientus su karvėmis, kurios pamelžiamos iki išsekimo.",
+    "why": "„Bernstein“ analitikas mano, kad reakcija prieš „Gucci“ ir „Kering“ bus gana neigiama.",
+    "url": "https://www.theguardian.com/business/live/2026/dec/30/uk-house-price-growth-interest-rates-stock-markets-latest-news-updates",
+    "body": [
+     "Prabangos grupės „Kering“ akcijos trečiadienį nukrito apie 4 proc. ir pasiekė žemiausią lygį per dešimt metų. Priežastis yra nutekintas vaizdo įrašas. Jame bendrovės vadovas Luca de Meo savo labiausiai išleidžiančius klientus lygina su karvėmis, kurios pamelžiamos iki išsekimo.",
+     "Pagal „The Guardian“ pateiktas citatas, jis tuos klientus pavadino pamišėliais.",
+     "Investicijų valdytojas Flavio Cereda Parini iš „GAM“ sakė, kad „Kering“ padėtis blogėja kasdien. Jis abejoja, kaip bendrovė gali atsitraukti nuo šio „košmaro“. „Bernstein“ analitikas Luca Solca de Meo žodžius pavadino žalingais pačiai bendrovei.",
+     "Jis priminė 2018 metų „Dolce & Gabbana“ atvejį. Tada boikotas prasidėjo po pasisakymų, žeminusių kinų klientus."
+    ]
+   }
+  ]
+ }
 }
