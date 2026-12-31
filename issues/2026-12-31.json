@@ -1114,5 +1114,73 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Rinkos",
+    "label": "Nafta ir Iranas",
+    "text": "„Brent“ naftos kaina ketvirtadienį šoktelėjo daugiau nei 4,5 proc., virš 88 dolerių už barelį. „The New York Times“ ir „Axios“ rašo, kad D. Trumpas rimtai svarsto naujus smūgius Iranui.",
+    "why": "Nafta brangsta, nes rinka bijo naujos karo bangos aplink Hormuzo sąsiaurį.",
+    "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+    "body": [
+     "„Brent“ naftos kaina ketvirtadienį pakilo daugiau nei 4,5 proc. ir viršijo 88 dolerius už barelį. Kovo mėnesio ateities sandoriai ryte kainavo apie 87,87 dolerio. Šuolį sukėlo pranešimai, kad JAV prezidentas svarsto naujus smūgius Iranui.",
+     "Apie tai rašė „The New York Times“ ir „Axios“, remdamiesi nenurodytais JAV ir Izraelio pareigūnais. Trečiadienį D. Trumpas susitiko su vyresniaisiais pareigūnais ir aptarė naujos kovos galimybes. Laikraščio duomenimis, galutinio sprendimo dar nėra. Šiemet prezidentas ne kartą pasitraukė nuo planų atnaujinti smūgius.",
+     "Irano kariuomenė teigia, kad per naktį ties Hormuzo sąsiauriu į jūrų minas pateko septyni naftos tanklaiviai. Per dvi paras mina pažeistų laivų skaičius išaugo iki 13. Pro šį sąsiaurį paprastai keliauja apie penktadalis pasaulio naftos.",
+     "„Sparta Commodities“ analitikė June Goh pastebi, kad švenčių metu rinkoje mažai dalyvių. Jei D. Trumpas smogs, Iranas gali stipriau atsakyti laivybai sąsiauryje."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Kašmyras",
+    "text": "Indijos valdomame Kašmyre lavina palaidojo Gurezo slėnio kaimą. Ministras sako, kad žuvo bent 65 žmonės.",
+    "why": "Lavina užgriuvo kaimą po kelias dienas trukusio smarkaus sniego.",
+    "url": "https://abcnews.com/International/wireStory/60-trapped-after-avalanche-sweeps-himalayan-village-kashmir-139277140",
+    "body": [
+     "Indijos valdomame Kašmyre lavina palaidojo GG Šeicho kaimą Gurezo slėnyje. Indijos ministras Jitendra Singhas teigia, kad žuvo bent 65 žmonės. Kaime gyvena keli šimtai gyventojų. Jis yra netoli Kontrolės linijos su Pakistano valdomu Kašmyru.",
+     "Vienas buvęs kaimo vadovas pasakojo, kad bent 20 gyventojų išgyveno. Tikslus lavinos laikas nežinomas. Ją sukėlė kelias dienas trukęs smarkus sniegas.",
+     "Regioną užklupo smarkiausias sniegas per dešimtmetį. Jis sukėlė lavinas, staigius potvynius ir nuošliaužas. Dalis kaimų atkirsti, sutrikęs elektros ir ryšio tiekimas. Gurezas paprastai būna izoliuotas nuo lapkričio iki gegužės.",
+     "Gelbėtojai išsiųsti į vietą. Gynybos ministras Rajnathas Singhas pranešė, kad padeda ginkluotosios pajėgos. J. Singhas sako, kad blogas oras trukdo ištraukti kūnus. Gurezo gyventojai Srinagare protestavo dėl lėtos pagalbos. Be to, regione per kitus su sniegu susijusius incidentus žuvo daugiau nei 20 žmonių."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "JAV ir Kinija",
+    "text": "D. Trumpas pasirašė įstatymą, draudžiantį parduoti kiniškus automobilius JAV bent iki 2042 metų. Prekybos departamentas draudimą gali pratęsti.",
+    "why": "Kinija prieštarauja draudimui, nes automobilių eksportą laiko svarbia augimo atrama.",
+    "url": "https://www.sbs.com.au/news/article/trump-bans-chinese-cars-until-2042/4oe9iuxi2",
+    "body": [
+     "JAV prezidentas Donaldas Trumpas pasirašė įstatymą, kuris draudžia importuoti ir parduoti kiniškus automobilius bent iki 2042 metų. Prekybos departamentas gali draudimą pratęsti neribotam laikui. Sunkvežimiams ir autobusams iš Kinijos draudimas pratęstas iki 2032 metų.",
+     "Įstatymą parengė respublikonų senatorius Bernie Moreno ir demokratė senatorė Elissa Slotkin. Moreno sakė, kad pigių kiniškų prekių eros, žlugdančios Amerikos pramonę, pabaiga oficiali. Autorių teigimu, priežastys yra nacionalinis saugumas ir darbo vietos. Politikai teigia, kad kiniški automobiliai renka vairuotojų duomenis, o pigūs modeliai galėtų priversti uždaryti gamyklas.",
+     "Draudimą palaikė automobilių pramonės sąjunga, vienijanti GM, „Toyota“, „Volkswagen“, „Hyundai“ ir kitus gamintojus. Kritikai sako, kad JAV neteks pigių ir kokybiškų elektromobilių, nors vietos gamintojai atsisako dalies elektrinių modelių.",
+     "Kinija griežtai prieštaravo. Ji laiko automobilių eksportą svarbia augimo atrama. Pekinas neseniai iškvietė GM ir kitus JAV gamintojus pokalbiui dėl draudimo, kurį šie remia. Kiniški elektromobiliai JAV ir taip apmokestinti daugiau nei 100 proc. muitais."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Somalis",
+    "text": "D. Trumpas pasirašė įsakymą, draudžiantį pinigų pervedimus iš JAV į Somalį. Jis teigia, kad pinigai pasiekia grupuotę „al Shabab“.",
+    "why": "Pervedimai sudaro apie ketvirtadalį Somalio BVP.",
+    "url": "https://www.aljazeera.com/news/2026/12/31/trump-signs-order-banning-money-transfers-to-somalia-from-or-through-us",
+    "body": [
+     "D. Trumpas trečiadienį pasirašė vykdomąjį įsakymą, draudžiantį pervesti pinigus į Somalį iš JAV arba per ją. Draudimas taikomas JAV piliečiams, nuolatiniams gyventojams ir JAV įmonėms užsienyje. Išimtys numatytos valdžios reikalams, humanitarinei pagalbai ir Iždo leistai komercinei veiklai.",
+     "Prezidentas sako, kad iš JAV siunčiami pinigai finansuoja „al Shabab“, su „al Qaeda“ susijusią grupuotę. Konkrečių įrodymų jis nepateikė. Sandoriai, pradėti iki gruodžio 30 dienos, leidžiami. Komerciniai sandoriai leidžiami iki 2027 metų kovo 3 dienos.",
+     "Pernai Somalis gavo 3,13 mlrd. dolerių asmeninių pervedimų, tai 15 proc. daugiau nei 2024 metais. Suma lygi 24 proc. šalies BVP. Neaišku, kokia dalis atkeliavo iš JAV. Pasaulio banko cituojamais vertinimais, nuo 40 iki 60 proc. somaliečių namų ūkių gyvena iš artimųjų užsienyje pinigų.",
+     "Somalio centrinis bankas įspėjo, kad draudimas stums sandorius į sunkiau stebimus neformalius tinklus. Užsienio reikalų ministerija paragino Vašingtoną atsisakyti plano. Vyriausybių sąjunga IGAD ragina pradėti derybas."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Turkija",
+    "text": "Rytų Turkijoje Erzurumo provincijoje nuo kelio nuvažiavus autobusui žuvo bent 23 žmonės, 25 sužeisti.",
+    "url": "https://www.aljazeera.com/news/2026/12/31/bus-crash-in-eastern-turkiye-kills-at-least-23-people-injures-25",
+    "body": [
+     "Rytų Turkijoje, Erzurumo provincijos Tortumo rajone, nuo greitkelio nuvažiavo ir apvirto autobusas. Vidaus reikalų ministras Mustafa Ciftci pranešė, kad žuvo bent 23 žmonės. Dar 25 sužeisti ir išvežti į ligoninę. Vienas žmogus yra sunkios būklės.",
+     "Nelaimė įvyko apie 2.30 val. vietos laiku. Autobusas nukrito apie 50 metrų. Jame buvo 48 žmonės, iš jų 45 keleiviai ir trys įgulos nariai. Jis važiavo septynių transporto priemonių kolonoje iš Diyarbakiro į Tbilisį Gruzijoje.",
+     "Vietos žiniasklaida skelbė, kad vairuotojas nesuvaldė autobuso ant ledo. Gubernatorius Aydinas Barusas sakė, kad vairuota netinkamai pagal kelio ir oro sąlygas. Kelią dengė plikledis. Į vietą išsiųsti policijos, gelbėjimo, medikų ir ugniagesių būriai."
+    ]
+   }
+  ]
+ }
 }
