@@ -1201,5 +1201,58 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Pasaulis",
+    "label": "Iranas",
+    "text": "Teheranas perspėja apie greitą atsaką, jei Trumpas nuspręstų smogti. Šią savaitę į Teheraną turėtų atvykti penkių šalių užsienio reikalų ministrai, o prie Hormuzo sąsiaurio sprogo keturi tanklaiviai.",
+    "why": "Sprogimai Hormuzo sąsiauryje liečia naftos tanklaivius.",
+    "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes",
+    "body": [
+     "Pranešimuose teigiama, kad Donaldas Trumpas svarsto galimus smūgius Iranui. Teheranas perspėjo, kad į tai atsakytų nedelsdamas.",
+     "Irano užsienio reikalų ministerijos atstovas Esmaeilis Baghaei teigė, kad šią savaitę į Teheraną turėtų atvykti Pakistano, Turkijos, Egipto, Saudo Arabijos ir Kataro užsienio reikalų ministrai. Pokalbių tikslas esą aptarti regiono saugumą.",
+     "Irano karinio jūrų laivyno duomenimis, prie Hormuzo sąsiaurio po sprogimų nuo minų sprogo keturi naftos tanklaiviai. Trys buvo sąsiaurio rytuose, vienas į šiaurę nuo Omano Ghanamo salos."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Kašmyras",
+    "text": "Gurezo slėnyje po lavinos rasta apie 30 žuvusiųjų, dar 25–28 žmonės dingę. Anksčiau skelbtas 65 žuvusiųjų skaičius kol kas nepasitvirtino.",
+    "why": "Skaičiai dar keisis, kai baigsis paieška.",
+    "url": "https://www.euronews.com/2027/01/01/search-operation-underway-after-avalanche-buries-village-in-kashmir-amid-conflicting-repor",
+    "body": [
+     "Indijos valdomame Kašmyre gelbėtojai penktadienį toliau kasė storą sniegą GG Sheikh kaime Gurezo slėnyje. Regiono vyriausiasis ministras Omaras Abdullah sakė, kad išimta apie 30 kūnų. Dingusiais laikomi 25 ar 28 žmonės.",
+     "Vienas berniukas rastas gyvas. Anksčiau federalinis ministras Jitendra Singhas sakė, kad bent 65 žmonės gali būti žuvę. Skaičiai tarpusavyje nesutampa, todėl Abdullah perspėjo, kad tikslus aukų skaičius paaiškės tik pasibaigus paieškai.",
+     "Lavina kaimą užklupo sekmadienį ir nutraukė visą ryšį. Valdžia apie nelaimę sužinojo tik ketvirtadienį, kai gyventojai pasiekė vietą su mobiliojo ryšio signalu. Regione snigti pradėjo gruodžio 26 d. Kai kur sniego danga siekia nuo 3,7 iki 4,3 metro.",
+     "Paieškoje dalyvauja Indijos kariuomenė ir kaimyninių kaimų gyventojai."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Kongas",
+    "text": "Kongo vyriausybė ir sukilėlių aljansas susitarė dėl vieno mėnesio „humanitarinės pauzės“ rytinėje šalies dalyje. Konfliktas trukdė suvaldyti Ebolos protrūkį.",
+    "why": "Pagalbos organizacijos skundėsi, kad kovos trukdo teikti pagalbą.",
+    "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+    "body": [
+     "Kongo Demokratinės Respublikos vyriausybė ir sukilėlių aljansas Tautos atkūrimo frontas susitarė dėl mėnesio paliaubų. Jos įsigaliojo ketvirtadienio vakarą. Paliaubos apima Šiaurės Kivu ir Pietų Kivu provincijų teritorijas.",
+     "Sukilėliai, kuriuos esą remia kaimyninė Ruanda (Ruanda tai neigia), 2025 metų pradžioje užėmė du iš didžiausių šio turtingo mineralų regiono miestus. Dėl konflikto perkelta daugiau nei 5 mln. žmonių.",
+     "Nuo protrūkio pradžios gegužę patvirtinta 14 172 Ebolos atvejai ir 7 143 mirtys. Daugiausia atvejų užfiksuota šiauriau esančioje Ituri provincijoje. Beveik trečdalis jų Šiaurės Kivu, kur pagalbos organizacijos skundėsi kovų keliamais sunkumais."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Kinija",
+    "text": "Mirė gydytojas Tan Qindongas, 2017 metais kalintas už tradicinio vaisto kritiką. Jo mirtis Kinijos socialiniuose tinkluose sukėlė skausmo ir pykčio bangą.",
+    "url": "https://www.theguardian.com/world/2027/jan/01/tan-qindong-death-chinese-doctor-outpouring-sadness-china",
+    "body": [
+     "Kinijoje mirė buvęs anesteziologas iš Guangdongo provincijos Tan Qindongas. Jam buvo 47 metai. Žmona socialiniame tinkle paskelbė, kad jis šią savaitę mirė nuo širdies sustojimo po sunkios ligos. Jis paliko 13 metų dukrą.",
+     "2017 metų pabaigoje Tan internete sukritikavo vaistinį gėrimą „Hongmao“. Už tai beveik 100 dienų praleido kalėjime. Daugeliui ši byla tapo paprastų žmonių bejėgiškumo prieš susijusius valdžios ir verslo interesus simboliu.",
+     "Žinia po beveik devynerių metų vėl sukėlė pasipiktinimą. Platformoje „Weibo“ dešimtys su tuo susijusių žymų surinko po dešimtis milijonų peržiūrų. Atrodo, kad gėrimo prekės ženklo svetainė buvo nulaužta ir joje rodoma Tan istorija."
+    ]
+   }
+  ]
+ }
 }
