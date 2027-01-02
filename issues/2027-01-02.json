@@ -889,5 +889,60 @@
     }
    ]
   }
- ]
+ ],
+ "update": {
+  "time": "14:00",
+  "items": [
+   {
+    "section": "Pasaulis",
+    "label": "Iranas ir Persijos įlanka",
+    "text": "Iranas atsakė į JAV ir Izraelio smūgius raketomis ir dronais prieš Persijos įlankos šalis. Iškritę nuolaužos pražudė žmonių Dubajuje ir Kuveite.",
+    "why": "Karas plečiasi, todėl kyla grėsmė naftos tiekimui ir keliavimui regione.",
+    "url": "https://www.aljazeera.com/news/2027/1/2/alerts-issued-as-iran-attacks-gulf-nations-in-response-to-us-israel-strikes",
+    "body": [
+     "Iranas šeštadienį smogė JAV objektams visoje Persijos įlankoje. Taip jis atsakė į naujus JAV ir Izraelio smūgius. Revoliucijos sargybos teigė taikiusios į JAV bazes ir radiolokacinę stotį keturiose šalyse.",
+     "Jungtiniuose Arabų Emyratuose Dubajaus valdžia pranešė apie vieną žuvusį Indijos pilietį ir 12 sužeistų. Juos pasiekė perimtų raketų nuolaužos. Kuveitas pranešė apie tris žuvusius Egipto piliečius. Saudo Arabijos gynybos ministerija teigė numušusi penkias balistines raketas, skrendančias į Al Charjo apylinkes. Jordanijos kariuomenė numušė septynias raketas. Kataras pranešė apie dronų išpuolius prieš JAV ambasadą Dohoje ir logistikos zoną. Žuvusiųjų ten nebuvo.",
+     "Sargybos uždraudė naftos tanklaiviams švartuotis naftos terminaluose Persijos įlankoje ir Omano įlankoje. Jie pagrasino, kad pažeidėjai taps teisėtu taikiniu. QatarEnergy sustabdė uosto veiklą ir liepė laivams išplaukti iš Ras Lafano ir Mesaiedo uostų. JAV Valstybės departamentas pakėlė kelionių įspėjimą dėl Emyratų iki ketvirto lygio.",
+     "Skrydžius taip pat sutrikdė. Saudia laikinai atšaukė visus skrydžius į Kuveitą, Abu Dabį, Dubajų, Dohą ir Bahreiną iki sekmadienio 08:00 GMT. Emirates atnaujino registraciją skrydžiams iš pagrindinio Dubajaus oro uosto, nors anksčiau dalinis oro erdvės uždarymas sukėlė vėlavimų ir atšaukimų."
+    ]
+   },
+   {
+    "section": "Lietuva",
+    "label": "E. valdžios vartai",
+    "text": "Sekmadienį nuo 17 val. gyventojai galės patikrinti, ar buvo pavogti jų duomenys iš e. valdžios vartų. Pavogti duomenys apie maždaug 2,7 mln. asmenų ir 200 tūkst. juridinių asmenų paskyrų.",
+    "why": "Tokie duomenys tinka sukčiams apsimesti institucijomis.",
+    "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3163033/ministras-griksas-sekmadieni-gyventojai-gales-pasitikrinti-ar-ju-duomenys-buvo-pavogti",
+    "body": [
+     "Ekonomikos ir inovacijų ministras Edvinas Grikšas paskelbė, kad sekmadienį nuo 17 val. e. valdžios vartuose bus galima pasitikrinti. Sistema parodys, ar duomenys pavogti, kokie jie ir ką daryti toliau.",
+     "Valstybės skaitmeninių sprendimų agentūros duomenimis, paimti duomenys apie maždaug 2,7 mln. fizinių asmenų ir 200 tūkst. juridinių asmenų paskyrų. Asmenims paimti vardas, pavardė, asmens kodas ir gimimo data. Taip pat paimta apie 200 tūkst. sąskaitų numerių, dešimtys tūkstančių adresų ir dalis telefono numerių.",
+     "Agentūros direktoriaus pavaduotojas Arminas Rakauskas paaiškino, kad įsilaužėliai pateko į Geologijos tarnybos tinklą. Per jį jie pasiekė vidinį vartų komponentą. Pažeidžiamumui rasti, jo teigimu, naudoti dirbtinio intelekto įrankiai. Ataka sustabdyta atjungus tos tarnybos tinklą.",
+     "Rakauskas sakė, kad su šiais duomenimis prisijungti prie bankų ar sistemų neįmanoma. Tačiau jais galima apgaudinėti, pavyzdžiui, apsimetant institucijomis ar policija. Gyventojai raginami būti itin budrūs. Nacionalinis kibernetinio saugumo centras pakėlė pavojaus lygį iki aukščiausio, ketvirto. Nutarta sudaryti IT incidentų greitojo reagavimo grupę, kuri peržiūrės visą valstybės IT infrastruktūrą."
+    ]
+   },
+   {
+    "section": "Lietuva",
+    "label": "LRT taryba",
+    "text": "Žurnalistų profesionalų asociacija rengia protestą Katedros aikštėje. Ji reikalauja trauktis aštuoniems LRT tarybos nariams. Tarybos pirmininkas Mindaugas Jurkynas atsistatydinimą atmeta.",
+    "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3163057/jurkynas-atmeta-raginimus-atsistatydinti-daliai-lrt-tarybos-toks-klausimas-nesvarstomas",
+    "body": [
+     "Žurnalistų profesionalų asociacija rengia protesto akciją Katedros aikštėje Vilniuje. Jos vadovė Birutė Davidonytė paskelbė, kad bus reikalaujama trauktis aštuoniems LRT tarybos nariams. Asociacija taip pat rengia peticiją tarybos nariams.",
+     "Tarybos pirmininkas Mindaugas Jurkynas sakė, kad atsistatydinimo klausimas nesvarstomas. Jo žodžiais, tai demokratija ir žmonės turi teisę reikšti nuomonę. Jis tvirtino, kad taryba veikia pagal įstatymus ir procedūrų nepažeidė.",
+     "Trečiadienį aštuoni iš dvylikos tarybos narių slaptu balsavimu atleido generalinę direktorę Moniką Garbačiauskaitę Budrienę dėl pasitikėjimo praradimo. Keturi nariai nebalsavo. Atleistoji kreipėsi į teismą dėl laikinųjų apsaugos priemonių ir sakė, kad taryba piktnaudžiavo teisėmis.",
+     "Laikinąja generaline direktore paskirta Rūta Putnikienė. Taryba sausio 15 d. rinksis aptarti naujo vadovo konkurso skelbimo."
+    ]
+   },
+   {
+    "section": "Pasaulis",
+    "label": "Audra Éric",
+    "text": "Audra Éric Prancūzijoje paliko be elektros daugiau kaip 550 tūkst. namų ūkių. Dviem pietvakarių departamentams paskelbtas raudonas įspėjimas.",
+    "url": "https://www.aljazeera.com/news/2027/1/2/france-reels-as-unprecedented-storm-eric-leaves-550000-without-power",
+    "body": [
+     "Audra Éric smarkiai nukentėjo Prancūzija. Premjeras Sébastienas Lecornu pranešė, kad be elektros liko daugiau kaip 550 tūkst. namų ūkių. Jis ragino labai saugotis. Labiausiai nukentėjo rytinė, šiaurinė ir šiaurės vakarinė šalies dalys, teigė tinklo operatorius Enedis.",
+     "Sužeisti bent trys žmonės, du iš jų sunkiai. Manšo regione 55 metų vyras nukrito nuo stogo. Žirondoje medis užvirto ant nameliuko ant ratų. Manšo gelbėtojai iki 19 val. sulaukė 282 iškvietimų.",
+     "Landų ir Žirondos departamentuose galiojo aukščiausio lygio raudonas įspėjimas dėl liūčių ir potvynių iki šeštadienio ryto. Žirondos valdžia audrą pavadino precedento neturinčia. Apie 40 kelių buvo užlieti ar uždaryti. Bordo atidarė nakvynės vietą gyventojams. Geležinkelio eismas visoje šalyje labai sutrikęs.",
+     "Meteorologai 25 kitus departamentus įspėjo oranžiniu lygiu dėl vėjo gūsių, galinčių viršyti 100 km per valandą. Vairuotojams patarta nevažiuoti iki sekmadienio."
+    ]
+   }
+  ]
+ }
 }
